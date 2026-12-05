@@ -1,0 +1,20 @@
+{
+  "posicao": 0,
+  "posicaoArte": 75,
+  "posicaoFinalArte": 25,
+  "escalaArte": 100,
+  "escalaFinalArte": 100,
+  "velocidadeDeslizamento": 0.3,
+  "velocidadeDeslizamentoFinal": 0.5,
+  "velocidadeFadeOut": 0.5,
+  "velocidadeClique": 0.15,
+  "intensidadeClique": 10,
+  "velocidadeFade": 0.5,
+  "pixelsPorClique": 1,
+  "imagem": null,
+  "textoFinal": "",
+  "posicaoHorizontalTextoFinal": 50,
+  "posicaoVerticalTextoFinal": 50,
+  "tamanhoTextoFinal": 24,
+  "velocidadeFadeTextoFinal": 0.5
+}
