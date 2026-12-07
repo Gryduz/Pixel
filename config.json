@@ -1,0 +1,52 @@
+{
+  "posicao": 30,
+  "posicaoArte": 70,
+  "posicaoFinalArte": 30,
+  "escalaArte": 125,
+  "escalaFinalArte": 200,
+  "velocidadeDeslizamento": 1.805,
+  "velocidadeDeslizamentoFinal": 1.064,
+  "velocidadeFadeOut": 1,
+  "velocidadeClique": 0.4025,
+  "intensidadeClique": 2,
+  "velocidadeFade": 0.8495000000000001,
+  "pixelsPorClique": 2,
+  "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAKtJREFUOI2tlVESgCAIRJem+1+ZfqIBWhQt/qLluSGaqKoCgIgIPoRxjhv2JHZh5uew5C7UwwJwB5phAHBmkUGtp3kBn2dtfwGz01xU5YfAUcFsGAKQtY84HGpOL2Sr+3xHI1Vzd0JVo0P/Cfm5qwlz+EeEk1K5XdGEXe70cqYZTv1K3DstdLC7x5mZeDLZZTVz7J25C0AG7YSHvYBoHH4PArnpy6rZvVj9Mi6rRYg5UrcueQAAAABJRU5ErkJggg==",
+  "imagensColecao": [
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAFNJREFUOI1jYBjsgBFd4P/////hkoyMGPLEqsFQSCwgRw91ACGbcckzUdMwFAMpCQuUSIJx8MYWiYZSJaYwzPgPBeQYhOJlgjYRAJQG1SgYBbQAAPE5S8y+UoghAAAAAElFTkSuQmCC",
+      "titulo": "Sr. Sorrisa",
+      "corpo": "O Sr. Sorrisa está feliz em te ver.",
+      "credito": "- Grydüz"
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAGpJREFUOI1jYBjsgBGf5P////+jKGZkxKseL0A3DJcYOmAix2CKDCQVsBByDanhhuFCRigg04GYsYzsSnSDKYp1YiKDpAgjVjHVDSU1WeHVgDVVUGIoRVkR2WB8rqZtTsEF8BUUFHt76AMAV1BP5DZDahEAAAAASUVORK5CYII=",
+      "titulo": "No tempo dos Embu",
+      "corpo": "Nunca vi um embu cê tão gostoso.",
+      "credito": "- Ilustracella"
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHNJREFUOI21lEkOACEIBGX+/+f2MgdDFEqInDRAU+AyBjRJorG1hI4oKXaMWR36za8rBREtHpMP1GLXYhlF67Sz9VY8IvCJVy37OVE6JEyFkHjWFiaLRNvXJkto0+327edGqT5KbmZGAVLnk78yslJBmjQB3hEq6o4on8oAAAAASUVORK5CYII=",
+      "titulo": "Astro-rei",
+      "corpo": "Ele ilumina seus dias, você queira ou não, não adianta se esconder, renda-se.",
+      "credito": "- Grydüz"
+    }
+  ],
+  "tituloTextoFinal": "Gato Primordial",
+  "corpoTextoFinal": "É o Gato Primordial, é primordial pois vem primeiro.",
+  "creditoTextoFinal": "- Grydüz",
+  "tamanhoTituloTextoFinal": 36,
+  "tamanhoCorpoTextoFinal": 24,
+  "tamanhoCreditoTextoFinal": 14,
+  "textoFinal": "Gato Primordial\n\nÉ o Gato Primordial, é primordial pois vem primeiro.",
+  "posicaoHorizontalTextoFinal": 70,
+  "posicaoVerticalTextoFinal": 50,
+  "larguraCaixaTextoFinal": 40,
+  "alturaCaixaTextoFinal": 40,
+  "velocidadeFadeTextoFinal": 0.5,
+  "esperaBotaoFinal": 1,
+  "tamanhoTextoFinal": 40,
+  "posicaoFinal": 30,
+  "velocidadeFinal": 1,
+  "escalaFinal": 2
+}
