@@ -291,15 +291,15 @@ textarea:focus {
     <section class="conteudo-aba" id="pixelart">
 
         <div class="grupo">
-            <h2>IMAGEM</h2>
+            <h2>IMAGEM INICIAL FIXA</h2>
 
             <p class="explicacao">
-                Selecione uma imagem PNG de 20 × 20 pixels.
+                Esta imagem sempre aparece primeiro em cada sessão. Selecione um arquivo PNG de 20 × 20 pixels.
                 Apenas os pixels brancos serão revelados durante o jogo.
             </p>
 
             <div class="botoes-imagem">
-                <label for="arquivo" class="botao">ESCOLHER IMAGEM</label>
+                <label for="arquivo" class="botao">ESCOLHER IMAGEM INICIAL</label>
                 <input type="file" id="arquivo" accept="image/png">
 
                 <button class="botao" id="removerImagem">
@@ -312,6 +312,22 @@ textarea:focus {
             </div>
 
             <div id="mensagem"></div>
+        </div>
+
+        <div class="grupo">
+            <h2>COLEÇÃO DE IMAGENS SORTEADAS</h2>
+            <p class="explicacao">
+                A imagem inicial acima aparece sempre primeiro. Adicione aqui as imagens
+                que serão sorteadas depois dela. Cada imagem pode ter seu próprio título,
+                corpo e crédito. As três primeiras imagens sorteadas serão diferentes,
+                desde que existam pelo menos três imagens nesta coleção.
+            </p>
+            <div class="botoes-imagem">
+                <label for="arquivoColecao" class="botao">ADICIONAR IMAGEM À COLEÇÃO</label>
+                <input type="file" id="arquivoColecao" accept="image/png">
+            </div>
+            <div id="mensagemColecao" role="status" style="color:#aaa;font-size:12px;margin-top:12px;line-height:1.5;"></div>
+            <div id="listaColecao" style="margin-top:20px;"></div>
         </div>
 
         <div class="grupo">
@@ -467,13 +483,23 @@ textarea:focus {
 
             <div class="controle">
                 <div class="controle-cabecalho">
-                    <label for="textoFinal">Texto exibido na tela</label>
+                    <label for="tituloTextoFinal">Título</label>
                 </div>
+                <textarea id="tituloTextoFinal" placeholder="Digite o título..."></textarea>
+            </div>
 
-                <textarea
-                    id="textoFinal"
-                    placeholder="Digite seu texto aqui..."
-                ></textarea>
+            <div class="controle">
+                <div class="controle-cabecalho">
+                    <label for="corpoTextoFinal">Corpo</label>
+                </div>
+                <textarea id="corpoTextoFinal" placeholder="Digite o texto principal..."></textarea>
+            </div>
+
+            <div class="controle">
+                <div class="controle-cabecalho">
+                    <label for="creditoTextoFinal">Crédito</label>
+                </div>
+                <textarea id="creditoTextoFinal" placeholder="Digite o crédito ou autoria..."></textarea>
             </div>
         </div>
 
@@ -522,19 +548,64 @@ textarea:focus {
 
             <div class="controle">
                 <div class="controle-cabecalho">
-                    <label for="tamanhoTextoFinal">
-                        Tamanho da fonte
+                    <label for="tamanhoTituloTextoFinal">Tamanho do título</label>
+                    <span class="valor" id="valor-tamanhoTituloTextoFinal"></span>
+                </div>
+                <input type="range" id="tamanhoTituloTextoFinal" min="12" max="100" step="1">
+                <div class="limites"><span>Pequeno</span><span>Grande</span></div>
+            </div>
+
+            <div class="controle">
+                <div class="controle-cabecalho">
+                    <label for="tamanhoCorpoTextoFinal">Tamanho do corpo</label>
+                    <span class="valor" id="valor-tamanhoCorpoTextoFinal"></span>
+                </div>
+                <input type="range" id="tamanhoCorpoTextoFinal" min="8" max="80" step="1">
+                <div class="limites"><span>Pequeno</span><span>Grande</span></div>
+            </div>
+
+            <div class="controle">
+                <div class="controle-cabecalho">
+                    <label for="tamanhoCreditoTextoFinal">Tamanho do crédito</label>
+                    <span class="valor" id="valor-tamanhoCreditoTextoFinal"></span>
+                </div>
+                <input type="range" id="tamanhoCreditoTextoFinal" min="8" max="50" step="1">
+                <div class="limites"><span>Pequeno</span><span>Grande</span></div>
+            </div>
+
+            <div class="controle">
+                <div class="controle-cabecalho">
+                    <label for="larguraCaixaTextoFinal">
+                        Largura da caixa de texto
                     </label>
-                    <span class="valor" id="valor-tamanhoTextoFinal"></span>
+                    <span class="valor" id="valor-larguraCaixaTextoFinal"></span>
                 </div>
 
                 <input type="range"
-                    id="tamanhoTextoFinal"
-                    min="8" max="100" step="1">
+                    id="larguraCaixaTextoFinal"
+                    min="10" max="100" step="1">
 
                 <div class="limites">
-                    <span>Pequeno</span>
-                    <span>Grande</span>
+                    <span>Estreita</span>
+                    <span>Larga</span>
+                </div>
+            </div>
+
+            <div class="controle">
+                <div class="controle-cabecalho">
+                    <label for="alturaCaixaTextoFinal">
+                        Altura da caixa de texto
+                    </label>
+                    <span class="valor" id="valor-alturaCaixaTextoFinal"></span>
+                </div>
+
+                <input type="range"
+                    id="alturaCaixaTextoFinal"
+                    min="10" max="100" step="1">
+
+                <div class="limites">
+                    <span>Baixa</span>
+                    <span>Alta</span>
                 </div>
             </div>
 
@@ -553,6 +624,24 @@ textarea:focus {
                 <div class="limites">
                     <span>Lento</span>
                     <span>Rápido</span>
+                </div>
+            </div>
+
+            <div class="controle">
+                <div class="controle-cabecalho">
+                    <label for="esperaBotaoFinal">
+                        Tempo para aparecer o botão
+                    </label>
+                    <span class="valor" id="valor-esperaBotaoFinal"></span>
+                </div>
+
+                <input type="range"
+                    id="esperaBotaoFinal"
+                    min="0" max="60" step="1">
+
+                <div class="limites">
+                    <span>Imediatamente</span>
+                    <span>60 segundos</span>
                 </div>
             </div>
         </div>
@@ -592,12 +681,21 @@ const configuracaoPadrao = {
     velocidadeFade: 0.5,
     pixelsPorClique: 1,
     imagem: null,
+    imagensColecao: [],
 
+    tituloTextoFinal: "",
+    corpoTextoFinal: "",
+    creditoTextoFinal: "",
+    tamanhoTituloTextoFinal: 36,
+    tamanhoCorpoTextoFinal: 24,
+    tamanhoCreditoTextoFinal: 14,
     textoFinal: "",
     posicaoHorizontalTextoFinal: 50,
     posicaoVerticalTextoFinal: 50,
-    tamanhoTextoFinal: 24,
-    velocidadeFadeTextoFinal: 0.5
+    larguraCaixaTextoFinal: 80,
+    alturaCaixaTextoFinal: 50,
+    velocidadeFadeTextoFinal: 0.5,
+    esperaBotaoFinal: 2
 };
 
 let configuracao = { ...configuracaoPadrao };
@@ -691,8 +789,13 @@ const controles = [
     "pixelsPorClique",
     "posicaoHorizontalTextoFinal",
     "posicaoVerticalTextoFinal",
-    "tamanhoTextoFinal",
-    "velocidadeFadeTextoFinal"
+    "tamanhoTituloTextoFinal",
+    "tamanhoCorpoTextoFinal",
+    "tamanhoCreditoTextoFinal",
+    "larguraCaixaTextoFinal",
+    "alturaCaixaTextoFinal",
+    "velocidadeFadeTextoFinal",
+    "esperaBotaoFinal"
 ];
 
 const controlesDeTempo = [
@@ -737,8 +840,11 @@ function atualizarInterface() {
                 unidade = valor === 1 ? " pixel" : " pixels";
             }
 
-            if (id === "tamanhoTextoFinal") {
+            if (id.startsWith("tamanho") && id.includes("TextoFinal")) {
                 unidade = " px";
+            }
+            if (id === "esperaBotaoFinal") {
+                unidade = valor === 1 ? " segundo" : " segundos";
             }
 
             document.getElementById("valor-" + id).textContent =
@@ -746,10 +852,13 @@ function atualizarInterface() {
         }
     });
 
-    document.getElementById("textoFinal").value =
-        configuracao.textoFinal || "";
+    document.getElementById("tituloTextoFinal").value = configuracao.tituloTextoFinal || "";
+    document.getElementById("corpoTextoFinal").value = configuracao.corpoTextoFinal || configuracao.textoFinal || "";
+    document.getElementById("creditoTextoFinal").value = configuracao.creditoTextoFinal || "";
 
+    if (!Array.isArray(configuracao.imagensColecao)) configuracao.imagensColecao = [];
     atualizarPreview();
+    renderizarColecao();
 }
 
 function atualizarPreview() {
@@ -798,8 +907,11 @@ function configurarControle(id) {
                 unidade = valor === 1 ? " pixel" : " pixels";
             }
 
-            if (id === "tamanhoTextoFinal") {
+            if (id.startsWith("tamanho") && id.includes("TextoFinal")) {
                 unidade = " px";
+            }
+            if (id === "esperaBotaoFinal") {
+                unidade = valor === 1 ? " segundo" : " segundos";
             }
 
             document.getElementById("valor-" + id).textContent =
@@ -812,10 +924,12 @@ function configurarControle(id) {
 
 controles.forEach(configurarControle);
 
-/* Campo de texto */
-document.getElementById("textoFinal").addEventListener("input", function() {
-    configuracao.textoFinal = this.value;
-    salvarConfiguracao();
+/* Campos do texto final */
+["tituloTextoFinal", "corpoTextoFinal", "creditoTextoFinal"].forEach(id => {
+    document.getElementById(id).addEventListener("input", function() {
+        configuracao[id] = this.value;
+        salvarConfiguracao();
+    });
 });
 
 /* Navegação entre abas */
@@ -891,6 +1005,127 @@ document.getElementById("removerImagem").addEventListener("click", function() {
 
     document.getElementById("arquivo").value = "";
     document.getElementById("mensagem").textContent = "Imagem removida.";
+});
+
+
+/* Coleção de imagens sorteadas */
+function renderizarColecao() {
+    const lista = document.getElementById("listaColecao");
+    const imagens = Array.isArray(configuracao.imagensColecao) ? configuracao.imagensColecao : [];
+    lista.replaceChildren();
+
+    if (imagens.length === 0) {
+        const vazio = document.createElement("p");
+        vazio.className = "explicacao";
+        vazio.textContent = "Nenhuma imagem adicionada à coleção ainda.";
+        lista.appendChild(vazio);
+        return;
+    }
+
+    imagens.forEach((item, indice) => {
+        const card = document.createElement("div");
+        card.style.cssText = "border:1px solid #555;padding:14px;margin-bottom:14px;";
+
+        const cabecalho = document.createElement("div");
+        cabecalho.style.cssText = "display:flex;align-items:center;gap:12px;margin-bottom:14px;";
+
+        const miniatura = document.createElement("img");
+        miniatura.src = item.imagem;
+        miniatura.alt = "Prévia da imagem " + (indice + 1);
+        miniatura.style.cssText = "width:80px;height:80px;object-fit:contain;image-rendering:pixelated;background:#171717;";
+        cabecalho.appendChild(miniatura);
+
+        const nome = document.createElement("strong");
+        nome.textContent = "IMAGEM " + (indice + 1);
+        nome.style.cssText = "font-size:12px;font-weight:normal;letter-spacing:1px;";
+        cabecalho.appendChild(nome);
+
+        const remover = document.createElement("button");
+        remover.type = "button";
+        remover.className = "botao";
+        remover.textContent = "REMOVER";
+        remover.style.marginLeft = "auto";
+        remover.addEventListener("click", () => {
+            configuracao.imagensColecao.splice(indice, 1);
+            salvarConfiguracao();
+            renderizarColecao();
+            document.getElementById("mensagemColecao").textContent = "Imagem removida da coleção.";
+        });
+        cabecalho.appendChild(remover);
+        card.appendChild(cabecalho);
+
+        const campos = [
+            ["Título", "titulo", "Digite o título...", false],
+            ["Corpo", "corpo", "Digite o texto principal...", true],
+            ["Crédito", "credito", "Digite o crédito ou autoria...", false]
+        ];
+
+        campos.forEach(([rotulo, propriedade, placeholder, grande]) => {
+            const grupo = document.createElement("div");
+            grupo.style.marginBottom = "12px";
+            const label = document.createElement("label");
+            label.textContent = rotulo;
+            label.style.cssText = "display:block;font-size:12px;margin-bottom:7px;";
+            const campo = document.createElement(grande ? "textarea" : "input");
+            if (!grande) campo.type = "text";
+            if (grande) campo.style.minHeight = "90px";
+            campo.placeholder = placeholder;
+            campo.value = item[propriedade] || "";
+            campo.style.cssText += ";width:100%;padding:12px;background:#111;border:1px solid #555;color:#fff;font-family:Arial,sans-serif;font-size:13px;outline:none;";
+            campo.addEventListener("focus", () => { campo.style.borderColor = "#fff"; });
+            campo.addEventListener("blur", () => { campo.style.borderColor = "#555"; });
+            campo.addEventListener("input", () => {
+                configuracao.imagensColecao[indice][propriedade] = campo.value;
+                salvarConfiguracao();
+            });
+            grupo.append(label, campo);
+            card.appendChild(grupo);
+        });
+
+        lista.appendChild(card);
+    });
+}
+
+document.getElementById("arquivoColecao").addEventListener("change", function(evento) {
+    const arquivo = evento.target.files[0];
+    const mensagem = document.getElementById("mensagemColecao");
+    if (!arquivo) return;
+
+    if (arquivo.type !== "image/png") {
+        mensagem.textContent = "Selecione um arquivo PNG.";
+        evento.target.value = "";
+        return;
+    }
+
+    const leitor = new FileReader();
+    leitor.onload = function(e) {
+        const imagem = new Image();
+        imagem.onload = function() {
+            if (imagem.width !== 20 || imagem.height !== 20) {
+                mensagem.textContent = "A imagem precisa ter exatamente 20 × 20 pixels.";
+                evento.target.value = "";
+                return;
+            }
+
+            if (!Array.isArray(configuracao.imagensColecao)) configuracao.imagensColecao = [];
+            configuracao.imagensColecao.push({
+                imagem: e.target.result,
+                titulo: "",
+                corpo: "",
+                credito: ""
+            });
+            salvarConfiguracao();
+            renderizarColecao();
+            mensagem.textContent = "Imagem adicionada. Preencha os textos dela abaixo.";
+            evento.target.value = "";
+        };
+        imagem.onerror = function() {
+            mensagem.textContent = "Não foi possível abrir a imagem.";
+            evento.target.value = "";
+        };
+        imagem.src = e.target.result;
+    };
+    leitor.readAsDataURL(arquivo);
 });
 
 /* Exportar configurações para publicar no site */
