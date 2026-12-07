@@ -181,7 +181,6 @@ body {
 <button id="botao-continuar" type="button">CONTINUAR</button>
 
 <script>
-const CHAVE_CONFIG_PESSOAL = "pixelmaniaConfigPessoal";
 const ARQUIVO_CONFIG_PUBLICA = "config.json";
 
 const configuracaoPadrao = {
@@ -238,40 +237,30 @@ let temporizadorTexto = null;
 let temporizadorBotao = null;
 
 async function carregarConfiguracao() {
-    let configuracaoPublicada = {};
-
     try {
-        const resposta = await fetch(ARQUIVO_CONFIG_PUBLICA + "?v=" + Date.now());
-        if (resposta.ok) {
-            configuracaoPublicada = await resposta.json();
-        }
-    } catch (erro) {
-        console.warn("Não foi possível carregar config.json. Usando os padrões.", erro);
-    }
+        // O jogo usa exclusivamente a configuração publicada no GitHub.
+        // O parâmetro único e o cache "no-store" impedem reutilizar uma cópia antiga.
+        const resposta = await fetch(ARQUIVO_CONFIG_PUBLICA + "?v=" + Date.now(), {
+            cache: "no-store"
+        });
 
-    try {
-        // Migra configurações pessoais da versão anterior, se existirem.
-        const legado = localStorage.getItem("pixelmaniaConfig");
-        const pessoalSalva = localStorage.getItem(CHAVE_CONFIG_PESSOAL);
-
-        if (!pessoalSalva && legado) {
-            localStorage.setItem(CHAVE_CONFIG_PESSOAL, legado);
+        if (!resposta.ok) {
+            throw new Error("Não foi possível carregar config.json: HTTP " + resposta.status);
         }
 
-        const dadosPessoais = JSON.parse(
-            localStorage.getItem(CHAVE_CONFIG_PESSOAL) || "null"
-        );
+        const configuracaoPublicada = await resposta.json();
+
+        if (!configuracaoPublicada || typeof configuracaoPublicada !== "object" || Array.isArray(configuracaoPublicada)) {
+            throw new Error("O arquivo config.json não contém um objeto de configurações válido.");
+        }
 
         configuracao = {
             ...configuracaoPadrao,
-            ...(configuracaoPublicada || {}),
-            ...(dadosPessoais || {})
+            ...configuracaoPublicada
         };
     } catch (erro) {
-        configuracao = {
-            ...configuracaoPadrao,
-            ...(configuracaoPublicada || {})
-        };
+        console.error("Falha ao carregar config.json. O jogo usará as configurações padrão.", erro);
+        configuracao = { ...configuracaoPadrao };
     }
 }
 
@@ -667,23 +656,6 @@ document.addEventListener("click", function(evento) {
 
     if (imagemConcluida()) {
         iniciarMovimentoFinal();
-    }
-});
-
-window.addEventListener("storage", function(evento) {
-    if (evento.key !== CHAVE_CONFIG_PESSOAL) return;
-
-    const imagemAnterior = configuracao.imagem;
-
-    carregarConfiguracao();
-    if (!Array.isArray(configuracao.imagensColecao)) configuracao.imagensColecao = [];
-    aplicarConfiguracao();
-
-    if (configuracao.imagem !== imagemAnterior) {
-        conteudoImagemAtual = configuracao;
-        sorteiosRealizados = 0;
-        indicesJaSorteados = [];
-        carregarImagem(configuracao.imagem);
     }
 });
 
