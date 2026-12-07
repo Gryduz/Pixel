@@ -269,9 +269,9 @@ async function carregarConfiguracao() {
         };
     } catch (erro) {
         configuracao = {
-        configuracaoPadrao,
-        (dadosPessoais || {}),
-        (configuracaoPublicada || {})
+            ...configuracaoPadrao,
+            ...(configuracaoPublicada || {})
+        };
     }
 }
 
