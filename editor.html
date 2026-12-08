@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -181,6 +180,13 @@ textarea:focus {
     border-color: #fff;
 }
 
+.dialogo-editor-item {
+    margin: 0 0 18px;
+    padding: 14px;
+    border: 1px solid #444;
+    background: #090909;
+}
+
 .voltar {
     display: inline-block;
     margin-top: 30px;
@@ -200,453 +206,567 @@ textarea:focus {
 
     <h1>PIXELMANIA</h1>
 
-    <div class="abas">
 
-        <button class="aba ativo" data-aba="visuais">
-            ELEMENTOS VISUAIS
-        </button>
 
-        <button class="aba" data-aba="pixelart">
-            PIXEL ART
-        </button>
+       <div class="abas">
 
-        <button class="aba" data-aba="movimento">
-            MOVIMENTO FINAL
-        </button>
+    <button class="aba ativo" data-aba="elementos">
+        ELEMENTOS
+    </button>
 
-        <button class="aba" data-aba="revelacao">
-            REVELAÇÃO
-        </button>
+    <button class="aba" data-aba="colecao">
+        COLEÇÃO
+    </button>
 
-        <button class="aba" data-aba="texto">
-            TEXTO FINAL
-        </button>
+    <button class="aba" data-aba="revelacao">
+        REVELAÇÃO
+    </button>
 
+    <button class="aba" data-aba="animacoes">
+        ANIMAÇÕES
+    </button>
+
+    <button class="aba" data-aba="dialogos">
+        DIÁLOGOS
+    </button>
+
+    <button class="aba" data-aba="textospixelarts">
+        TEXTOS DAS PIXEL ARTS
+    </button>
+
+    <button class="aba" data-aba="galeria">
+        GALERIA
+    </button>
+
+</div>
+
+    
+<!-- ELEMENTOS -->
+<section class="conteudo-aba ativo" id="elementos">
+
+    <div class="grupo">
+        <h2>QUADRADO</h2>
+
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="posicao">Posição horizontal</label>
+                <span class="valor" id="valor-posicao"></span>
+            </div>
+            <input type="range" id="posicao" min="0" max="100" step="1">
+            <div class="limites">
+                <span>Esquerda</span>
+                <span>Direita</span>
+            </div>
+        </div>
     </div>
 
-    <!-- ELEMENTOS VISUAIS -->
-    <section class="conteudo-aba ativo" id="visuais">
+    <div class="grupo">
+        <h2>ANIMAÇÃO DO CLIQUE</h2>
 
-        <div class="grupo">
-            <h2>QUADRADO</h2>
-
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="posicao">Posição horizontal</label>
-                    <span class="valor" id="valor-posicao"></span>
-                </div>
-                <input type="range" id="posicao" min="0" max="100" step="1">
-                <div class="limites">
-                    <span>Esquerda</span>
-                    <span>Direita</span>
-                </div>
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="velocidadeClique">
+                    Duração da animação do clique
+                </label>
+                <span class="valor" id="valor-velocidadeClique"></span>
             </div>
-
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="velocidadeDeslizamento">
-                        Velocidade do deslizamento
-                    </label>
-                    <span class="valor" id="valor-velocidadeDeslizamento"></span>
-                </div>
-                <input type="range" id="velocidadeDeslizamento" min="0" max="100" step="1">
-                <div class="limites">
-                    <span>Lento</span>
-                    <span>Rápido</span>
-                </div>
-            </div>
-
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="velocidadeClique">
-                        Velocidade da animação do clique
-                    </label>
-                    <span class="valor" id="valor-velocidadeClique"></span>
-                </div>
-                <input type="range" id="velocidadeClique" min="0" max="100" step="1">
-                <div class="limites">
-                    <span>Lento</span>
-                    <span>Rápido</span>
-                </div>
-            </div>
-
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="intensidadeClique">
-                        Intensidade da animação do clique
-                    </label>
-                    <span class="valor" id="valor-intensidadeClique"></span>
-                </div>
-                <input type="range" id="intensidadeClique" min="0" max="50" step="1">
-                <div class="limites">
-                    <span>Fraca</span>
-                    <span>Forte</span>
-                </div>
+            <input type="range" id="velocidadeClique" min="0" max="100" step="1">
+            <div class="limites">
+                <span>Longa</span>
+                <span>Curta</span>
             </div>
         </div>
 
-    </section>
-
-    <!-- PIXEL ART -->
-    <section class="conteudo-aba" id="pixelart">
-
-        <div class="grupo">
-            <h2>IMAGEM INICIAL FIXA</h2>
-
-            <p class="explicacao">
-                Esta imagem sempre aparece primeiro em cada sessão. Selecione um arquivo PNG de 20 × 20 pixels.
-                Apenas os pixels brancos serão revelados durante o jogo.
-            </p>
-
-            <div class="botoes-imagem">
-                <label for="arquivo" class="botao">ESCOLHER IMAGEM INICIAL</label>
-                <input type="file" id="arquivo" accept="image/png">
-
-                <button class="botao" id="removerImagem">
-                    REMOVER IMAGEM
-                </button>
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="intensidadeClique">
+                    Intensidade da animação do clique
+                </label>
+                <span class="valor" id="valor-intensidadeClique"></span>
             </div>
-
-            <div id="previewContainer">
-                <img id="preview" alt="Pré-visualização da pixel art">
+            <input type="range" id="intensidadeClique" min="0" max="50" step="1">
+            <div class="limites">
+                <span>Fraca</span>
+                <span>Forte</span>
             </div>
+        </div>
+    </div>
 
-            <div id="mensagem"></div>
+</section>
+
+
+<!-- COLEÇÃO -->
+<section class="conteudo-aba" id="colecao">
+
+    <div class="grupo">
+        <h2>COLEÇÃO DE PIXEL ART</h2>
+
+        <p class="explicacao">
+            Todas as imagens ficam nesta lista. A primeira imagem inicia cada sessão,
+            mas também pode ser sorteada novamente. Cada imagem possui seu próprio
+            título, corpo e crédito. As três primeiras imagens sorteadas após a inicial
+            serão diferentes entre si, sempre que houver imagens suficientes.
+            Selecione arquivos PNG de 20 × 20 pixels.
+        </p>
+
+        <div class="botoes-imagem">
+            <label for="arquivoColecao" class="botao">ADICIONAR IMAGEM</label>
+            <input type="file" id="arquivoColecao" accept="image/png">
         </div>
 
-        <div class="grupo">
-            <h2>COLEÇÃO DE IMAGENS SORTEADAS</h2>
-            <p class="explicacao">
-                A imagem inicial acima aparece sempre primeiro. Adicione aqui as imagens
-                que serão sorteadas depois dela. Cada imagem pode ter seu próprio título,
-                corpo e crédito. As três primeiras imagens sorteadas serão diferentes,
-                desde que existam pelo menos três imagens nesta coleção.
-            </p>
-            <div class="botoes-imagem">
-                <label for="arquivoColecao" class="botao">ADICIONAR IMAGEM À COLEÇÃO</label>
-                <input type="file" id="arquivoColecao" accept="image/png">
-            </div>
-            <div id="mensagemColecao" role="status" style="color:#aaa;font-size:12px;margin-top:12px;line-height:1.5;"></div>
-            <div id="listaColecao" style="margin-top:20px;"></div>
+        <div id="mensagemColecao" role="status"
+            style="color:#aaa;font-size:12px;margin-top:12px;line-height:1.5;">
         </div>
 
-        <div class="grupo">
-            <h2>POSIÇÃO E ESCALA INICIAL</h2>
+        <div id="listaColecao" style="margin-top:20px;"></div>
+    </div>
 
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="posicaoArte">Posição inicial da imagem</label>
-                    <span class="valor" id="valor-posicaoArte"></span>
-                </div>
-                <input type="range" id="posicaoArte" min="0" max="100" step="1">
-                <div class="limites">
-                    <span>Esquerda</span>
-                    <span>Direita</span>
-                </div>
+    <div class="grupo">
+        <h2>APRESENTAÇÃO INICIAL</h2>
+
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="posicaoArte">Posição inicial da imagem</label>
+                <span class="valor" id="valor-posicaoArte"></span>
             </div>
-
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="escalaArte">Escala inicial da imagem</label>
-                    <span class="valor" id="valor-escalaArte"></span>
-                </div>
-                <input type="range" id="escalaArte" min="10" max="300" step="1">
-                <div class="limites">
-                    <span>10%</span>
-                    <span>300%</span>
-                </div>
-            </div>
-
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="velocidadeFade">Velocidade do fade in</label>
-                    <span class="valor" id="valor-velocidadeFade"></span>
-                </div>
-                <input type="range" id="velocidadeFade" min="0" max="100" step="1">
-                <div class="limites">
-                    <span>Lento</span>
-                    <span>Rápido</span>
-                </div>
+            <input type="range" id="posicaoArte" min="0" max="100" step="1">
+            <div class="limites">
+                <span>Esquerda</span>
+                <span>Direita</span>
             </div>
         </div>
 
-    </section>
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="escalaArte">Tamanho inicial da pixel art</label>
+                <span class="valor" id="valor-escalaArte"></span>
+            </div>
+            <input type="range" id="escalaArte" min="10" max="300" step="1">
+            <div class="limites">
+                <span>10%</span>
+                <span>300%</span>
+            </div>
+        </div>
+    </div>
 
-    <!-- MOVIMENTO FINAL -->
-    <section class="conteudo-aba" id="movimento">
+</section>
 
-        <div class="grupo">
-            <h2>MOVIMENTO FINAL</h2>
 
-            <p class="explicacao">
-                Depois que todos os pixels forem revelados, o próximo
-                clique fará a imagem deslizar e mudar de tamanho.
-                Ao mesmo tempo, o quadrado desaparecerá gradualmente.
-            </p>
+<!-- REVELAÇÃO -->
+<section class="conteudo-aba" id="revelacao">
 
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="posicaoFinalArte">Posição final da imagem</label>
-                    <span class="valor" id="valor-posicaoFinalArte"></span>
-                </div>
-                <input type="range" id="posicaoFinalArte" min="0" max="100" step="1">
-                <div class="limites">
-                    <span>Esquerda</span>
-                    <span>Direita</span>
-                </div>
+    <div class="grupo">
+        <h2>QUANTIDADE DE PIXELS</h2>
+
+        <p class="explicacao">
+            Escolha quantos pixels brancos serão revelados a cada clique.
+            Aumente esse valor para testar o movimento final mais rapidamente.
+        </p>
+
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="pixelsPorClique">
+                    Pixels revelados por clique
+                </label>
+                <span class="valor" id="valor-pixelsPorClique"></span>
             </div>
 
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="velocidadeDeslizamentoFinal">
-                        Velocidade do deslizamento final
-                    </label>
-                    <span class="valor" id="valor-velocidadeDeslizamentoFinal"></span>
-                </div>
-                <input type="range" id="velocidadeDeslizamentoFinal" min="0" max="100" step="1">
-                <div class="limites">
-                    <span>Lento</span>
-                    <span>Rápido</span>
-                </div>
+            <input type="range" id="pixelsPorClique"
+                min="1" max="100" step="1">
+
+            <div class="limites">
+                <span>1 pixel</span>
+                <span>100 pixels</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="grupo">
+        <h2>ANIMAÇÃO DOS PIXELS</h2>
+
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="velocidadeFade">
+                    Duração do fade in dos pixels
+                </label>
+                <span class="valor" id="valor-velocidadeFade"></span>
             </div>
 
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="escalaFinalArte">Escala final da imagem</label>
-                    <span class="valor" id="valor-escalaFinalArte"></span>
-                </div>
-                <input type="range" id="escalaFinalArte" min="10" max="300" step="1">
-                <div class="limites">
-                    <span>10%</span>
-                    <span>300%</span>
-                </div>
+            <input type="range" id="velocidadeFade"
+                min="0" max="100" step="1">
+
+            <div class="limites">
+                <span>Longa</span>
+                <span>Curta</span>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ANIMAÇÕES -->
+<section class="conteudo-aba" id="animacoes">
+
+    <div class="grupo">
+        <h2>MOVIMENTO DO QUADRADO</h2>
+
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="velocidadeDeslizamento">
+                    Duração do deslizamento
+                </label>
+                <span class="valor" id="valor-velocidadeDeslizamento"></span>
             </div>
 
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="velocidadeFadeOut">
-                        Velocidade do fade out do quadrado
-                    </label>
-                    <span class="valor" id="valor-velocidadeFadeOut"></span>
-                </div>
-                <input type="range" id="velocidadeFadeOut" min="0" max="100" step="1">
-                <div class="limites">
-                    <span>Lento</span>
-                    <span>Rápido</span>
-                </div>
+            <input type="range" id="velocidadeDeslizamento"
+                min="0" max="100" step="1">
+
+            <div class="limites">
+                <span>Longa</span>
+                <span>Curta</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="grupo">
+        <h2>MOVIMENTO FINAL DA PIXEL ART</h2>
+
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="posicaoFinalArte">Posição final da imagem</label>
+                <span class="valor" id="valor-posicaoFinalArte"></span>
+            </div>
+
+            <input type="range" id="posicaoFinalArte"
+                min="0" max="100" step="1">
+
+            <div class="limites">
+                <span>Esquerda</span>
+                <span>Direita</span>
             </div>
         </div>
 
-    </section>
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="velocidadeDeslizamentoFinal">
+                    Duração do deslizamento final
+                </label>
+                <span class="valor" id="valor-velocidadeDeslizamentoFinal"></span>
+            </div>
 
-    <!-- REVELAÇÃO -->
-    <section class="conteudo-aba" id="revelacao">
+            <input type="range" id="velocidadeDeslizamentoFinal"
+                min="0" max="100" step="1">
 
-        <div class="grupo">
-            <h2>QUANTIDADE DE PIXELS</h2>
-
-            <p class="explicacao">
-                Escolha quantos pixels brancos serão revelados a cada clique.
-                Aumente esse valor para testar o movimento final mais rapidamente.
-            </p>
-
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="pixelsPorClique">
-                        Pixels revelados por clique
-                    </label>
-                    <span class="valor" id="valor-pixelsPorClique"></span>
-                </div>
-
-                <input type="range" id="pixelsPorClique"
-                    min="1" max="100" step="1">
-
-                <div class="limites">
-                    <span>1 pixel</span>
-                    <span>100 pixels</span>
-                </div>
+            <div class="limites">
+                <span>Longa</span>
+                <span>Curta</span>
             </div>
         </div>
 
-    </section>
-
-    <!-- TEXTO FINAL -->
-    <section class="conteudo-aba" id="texto">
-
-        <div class="grupo">
-            <h2>CONTEÚDO</h2>
-
-            <p class="explicacao">
-                Escreva a mensagem que aparecerá depois que a imagem
-                terminar seu movimento final.
-            </p>
-
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="tituloTextoFinal">Título</label>
-                </div>
-                <textarea id="tituloTextoFinal" placeholder="Digite o título..."></textarea>
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="escalaFinalArte">Tamanho final da pixel art</label>
+                <span class="valor" id="valor-escalaFinalArte"></span>
             </div>
 
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="corpoTextoFinal">Corpo</label>
-                </div>
-                <textarea id="corpoTextoFinal" placeholder="Digite o texto principal..."></textarea>
+            <input type="range" id="escalaFinalArte"
+                min="10" max="300" step="1">
+
+            <div class="limites">
+                <span>10%</span>
+                <span>300%</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="grupo">
+        <h2>DESAPARECIMENTO</h2>
+
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="velocidadeFadeOut">
+                    Duração do fade out do quadrado
+                </label>
+                <span class="valor" id="valor-velocidadeFadeOut"></span>
             </div>
 
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="creditoTextoFinal">Crédito</label>
-                </div>
-                <textarea id="creditoTextoFinal" placeholder="Digite o crédito ou autoria..."></textarea>
+            <input type="range" id="velocidadeFadeOut"
+                min="0" max="100" step="1">
+
+            <div class="limites">
+                <span>Longa</span>
+                <span>Curta</span>
             </div>
         </div>
 
-        <div class="grupo">
-            <h2>POSIÇÃO DO TEXTO</h2>
-
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="posicaoHorizontalTextoFinal">
-                        Posição horizontal
-                    </label>
-                    <span class="valor" id="valor-posicaoHorizontalTextoFinal"></span>
-                </div>
-
-                <input type="range"
-                    id="posicaoHorizontalTextoFinal"
-                    min="0" max="100" step="1">
-
-                <div class="limites">
-                    <span>Esquerda</span>
-                    <span>Direita</span>
-                </div>
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="velocidadeFadeImagemRepetida">
+                    Duração do fade out de imagens repetidas
+                </label>
+                <span class="valor" id="valor-velocidadeFadeImagemRepetida"></span>
             </div>
 
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="posicaoVerticalTextoFinal">
-                        Posição vertical
-                    </label>
-                    <span class="valor" id="valor-posicaoVerticalTextoFinal"></span>
-                </div>
+            <input type="range" id="velocidadeFadeImagemRepetida"
+                min="0" max="100" step="1">
 
-                <input type="range"
-                    id="posicaoVerticalTextoFinal"
-                    min="0" max="100" step="1">
+            <div class="limites">
+                <span>Longa</span>
+                <span>Curta</span>
+            </div>
+        </div>
+    </div>
 
-                <div class="limites">
-                    <span>Topo</span>
-                    <span>Base</span>
-                </div>
+</section>
+
+
+<!-- DIÁLOGOS -->
+<section class="conteudo-aba" id="dialogos">
+        <div class="grupo">
+        <h2>MENSAGEM DA SEGUNDA IMAGEM</h2>
+
+        <p class="explicacao">
+            Esta mensagem aparece quando pelo menos 3 pixels da segunda
+            imagem forem revelados. Ela aparece apenas uma vez por sessão.
+        </p>
+
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="posicaoHorizontalBotaoSegundaImagem">Posicao horizontal do botao</label>
+                <span class="valor" id="valor-posicaoHorizontalBotaoSegundaImagem"></span>
+            </div>
+            <input type="range" id="posicaoHorizontalBotaoSegundaImagem" min="0" max="100" step="1">
+            <div class="limites"><span>Esquerda</span><span>Direita</span></div>
+        </div>
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="posicaoVerticalBotaoSegundaImagem">Posicao vertical do botao</label>
+                <span class="valor" id="valor-posicaoVerticalBotaoSegundaImagem"></span>
+            </div>
+            <input type="range" id="posicaoVerticalBotaoSegundaImagem" min="0" max="100" step="1">
+            <div class="limites"><span>Topo</span><span>Base</span></div>
+        </div>
+        <h2>SEQUENCIA DE DIALOGOS</h2>
+        <p class="explicacao">Adicione as mensagens na ordem em que devem aparecer. Depois de cada texto, o botao avanca para o proximo.</p>
+        <div id="listaDialogos"></div>
+        <button id="adicionarDialogo" type="button" class="botao">ADICIONAR MENSAGEM</button>
+        <h2 style="margin-top:28px;">SEQUENCIA DE DIALOGOS DA GALERIA (PRIMEIRA VISITA)</h2>
+        <div id="listaDialogosGaleria"></div>
+        <button id="adicionarDialogoGaleria" type="button" class="botao">ADICIONAR MENSAGEM</button>
+    </div>
+        </section>
+
+<!-- TEXTOS DAS PIXEL ARTS -->
+<section class="conteudo-aba" id="textospixelarts">
+    <div class="grupo">
+<h2>POSIÇÃO DO TEXTO</h2>
+
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="posicaoHorizontalTextoFinal">
+                    Posição horizontal
+                </label>
+                <span class="valor" id="valor-posicaoHorizontalTextoFinal"></span>
+            </div>
+
+            <input type="range"
+                id="posicaoHorizontalTextoFinal"
+                min="0" max="100" step="1">
+
+            <div class="limites">
+                <span>Esquerda</span>
+                <span>Direita</span>
             </div>
         </div>
 
-        <div class="grupo">
-            <h2>APARÊNCIA</h2>
-
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="tamanhoTituloTextoFinal">Tamanho do título</label>
-                    <span class="valor" id="valor-tamanhoTituloTextoFinal"></span>
-                </div>
-                <input type="range" id="tamanhoTituloTextoFinal" min="12" max="100" step="1">
-                <div class="limites"><span>Pequeno</span><span>Grande</span></div>
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="posicaoVerticalTextoFinal">
+                    Posição vertical
+                </label>
+                <span class="valor" id="valor-posicaoVerticalTextoFinal"></span>
             </div>
 
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="tamanhoCorpoTextoFinal">Tamanho do corpo</label>
-                    <span class="valor" id="valor-tamanhoCorpoTextoFinal"></span>
-                </div>
-                <input type="range" id="tamanhoCorpoTextoFinal" min="8" max="80" step="1">
-                <div class="limites"><span>Pequeno</span><span>Grande</span></div>
+            <input type="range"
+                id="posicaoVerticalTextoFinal"
+                min="0" max="100" step="1">
+
+            <div class="limites">
+                <span>Topo</span>
+                <span>Base</span>
             </div>
+        </div>
+    </div>
 
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="tamanhoCreditoTextoFinal">Tamanho do crédito</label>
-                    <span class="valor" id="valor-tamanhoCreditoTextoFinal"></span>
-                </div>
-                <input type="range" id="tamanhoCreditoTextoFinal" min="8" max="50" step="1">
-                <div class="limites"><span>Pequeno</span><span>Grande</span></div>
+    <div class="grupo">
+        <h2>TIPOGRAFIA</h2>
+
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="tamanhoTituloTextoFinal">Tamanho do título</label>
+                <span class="valor" id="valor-tamanhoTituloTextoFinal"></span>
             </div>
-
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="larguraCaixaTextoFinal">
-                        Largura da caixa de texto
-                    </label>
-                    <span class="valor" id="valor-larguraCaixaTextoFinal"></span>
-                </div>
-
-                <input type="range"
-                    id="larguraCaixaTextoFinal"
-                    min="10" max="100" step="1">
-
-                <div class="limites">
-                    <span>Estreita</span>
-                    <span>Larga</span>
-                </div>
-            </div>
-
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="alturaCaixaTextoFinal">
-                        Altura da caixa de texto
-                    </label>
-                    <span class="valor" id="valor-alturaCaixaTextoFinal"></span>
-                </div>
-
-                <input type="range"
-                    id="alturaCaixaTextoFinal"
-                    min="10" max="100" step="1">
-
-                <div class="limites">
-                    <span>Baixa</span>
-                    <span>Alta</span>
-                </div>
-            </div>
-
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="velocidadeFadeTextoFinal">
-                        Velocidade do fade in
-                    </label>
-                    <span class="valor" id="valor-velocidadeFadeTextoFinal"></span>
-                </div>
-
-                <input type="range"
-                    id="velocidadeFadeTextoFinal"
-                    min="0" max="100" step="1">
-
-                <div class="limites">
-                    <span>Lento</span>
-                    <span>Rápido</span>
-                </div>
-            </div>
-
-            <div class="controle">
-                <div class="controle-cabecalho">
-                    <label for="esperaBotaoFinal">
-                        Tempo para aparecer o botão
-                    </label>
-                    <span class="valor" id="valor-esperaBotaoFinal"></span>
-                </div>
-
-                <input type="range"
-                    id="esperaBotaoFinal"
-                    min="0" max="60" step="1">
-
-                <div class="limites">
-                    <span>Imediatamente</span>
-                    <span>60 segundos</span>
-                </div>
+            <input type="range" id="tamanhoTituloTextoFinal"
+                min="12" max="100" step="1">
+            <div class="limites">
+                <span>Pequeno</span>
+                <span>Grande</span>
             </div>
         </div>
 
-    </section>
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="tamanhoCorpoTextoFinal">Tamanho do corpo</label>
+                <span class="valor" id="valor-tamanhoCorpoTextoFinal"></span>
+            </div>
+            <input type="range" id="tamanhoCorpoTextoFinal"
+                min="8" max="80" step="1">
+            <div class="limites">
+                <span>Pequeno</span>
+                <span>Grande</span>
+            </div>
+        </div>
+
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="tamanhoCreditoTextoFinal">Tamanho do crédito</label>
+                <span class="valor" id="valor-tamanhoCreditoTextoFinal"></span>
+            </div>
+            <input type="range" id="tamanhoCreditoTextoFinal"
+                min="8" max="50" step="1">
+            <div class="limites">
+                <span>Pequeno</span>
+                <span>Grande</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="grupo">
+        <h2>CAIXA DE TEXTO</h2>
+
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="larguraCaixaTextoFinal">
+                    Largura da caixa de texto
+                </label>
+                <span class="valor" id="valor-larguraCaixaTextoFinal"></span>
+            </div>
+
+            <input type="range" id="larguraCaixaTextoFinal"
+                min="10" max="100" step="1">
+
+            <div class="limites">
+                <span>Estreita</span>
+                <span>Larga</span>
+            </div>
+        </div>
+
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="alturaCaixaTextoFinal">
+                    Altura da caixa de texto
+                </label>
+                <span class="valor" id="valor-alturaCaixaTextoFinal"></span>
+            </div>
+
+            <input type="range" id="alturaCaixaTextoFinal"
+                min="10" max="100" step="1">
+
+            <div class="limites">
+                <span>Baixa</span>
+                <span>Alta</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="grupo">
+        <h2>APRESENTAÇÃO</h2>
+
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="velocidadeFadeTextoFinal">
+                    Duração do fade in do texto
+                </label>
+                <span class="valor" id="valor-velocidadeFadeTextoFinal"></span>
+            </div>
+
+            <input type="range" id="velocidadeFadeTextoFinal"
+                min="0" max="100" step="1">
+
+            <div class="limites">
+                <span>Longa</span>
+                <span>Curta</span>
+            </div>
+        </div>
+
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="esperaBotaoFinal">
+                    Atraso do botão CONTINUAR
+                </label>
+                <span class="valor" id="valor-esperaBotaoFinal"></span>
+            </div>
+
+            <input type="range" id="esperaBotaoFinal"
+                min="0" max="60" step="1">
+
+            <div class="limites">
+                <span>Imediatamente</span>
+                <span>60 segundos</span>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- GALERIA -->
+<section class="conteudo-aba" id="galeria">
+    <div class="grupo">
+<h2 style="margin-top:28px;">BOTAO GALERIA</h2>
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="posicaoHorizontalBotaoGaleria">Posicao horizontal</label>
+                <span class="valor" id="valor-posicaoHorizontalBotaoGaleria"></span>
+            </div>
+            <input type="range" id="posicaoHorizontalBotaoGaleria" min="0" max="100" step="1">
+            <div class="limites"><span>Esquerda</span><span>Direita</span></div>
+        </div>
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="posicaoVerticalBotaoGaleria">Posicao vertical</label>
+                <span class="valor" id="valor-posicaoVerticalBotaoGaleria"></span>
+            </div>
+            <input type="range" id="posicaoVerticalBotaoGaleria" min="0" max="100" step="1">
+            <div class="limites"><span>Topo</span><span>Base</span></div>
+        </div>
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="tamanhoBotaoGaleria">Tamanho</label>
+                <span class="valor" id="valor-tamanhoBotaoGaleria"></span>
+            </div>
+            <input type="range" id="tamanhoBotaoGaleria" min="50" max="200" step="1">
+            <div class="limites"><span>50%</span><span>200%</span></div>
+        </div>
+        <h2 style="margin-top:28px;">OBRAS DA GALERIA</h2>
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="tamanhoObraGaleria">Tamanho das imagens</label>
+                <span class="valor" id="valor-tamanhoObraGaleria"></span>
+            </div>
+            <input type="range" id="tamanhoObraGaleria" min="80" max="1000" step="10">
+            <div class="limites"><span>Pequeno</span><span>Grande</span></div>
+        </div>
+        <div class="controle">
+            <div class="controle-cabecalho">
+                <label for="espacamentoObrasGaleria">Espaçamento entre imagens</label>
+                <span class="valor" id="valor-espacamentoObrasGaleria"></span>
+            </div>
+            <input type="range" id="espacamentoObrasGaleria" min="0" max="100" step="1">
+            <div class="limites"><span>0 px</span><span>100 px</span></div>
+        </div>
+    </div>
+</section>
 
     <div class="grupo" style="margin-top: 36px; padding-top: 24px; border-top: 1px solid #444;">
         <h2>PUBLICAR CONFIGURAÇÕES</h2>
@@ -657,6 +777,7 @@ textarea:focus {
         </p>
         <button class="botao" id="exportarConfiguracoes">EXPORTAR CONFIGURAÇÕES</button>
         <div id="mensagemExportacao" role="status" style="color:#aaa;font-size:12px;margin-top:12px;line-height:1.5;"></div>
+        <div id="mensagemModo" role="status" style="color:#aaa;font-size:12px;margin-top:10px;line-height:1.5;"></div>
     </div>
 
     <a href="index.html" class="voltar">← VOLTAR AO JOGO</a>
@@ -665,6 +786,7 @@ textarea:focus {
 
 <script>
 const CHAVE_CONFIG_PESSOAL = "pixelmaniaConfigPessoal";
+const MODO_DESENVOLVIMENTO = ["localhost", "127.0.0.1", "::1"].includes(location.hostname);
 const ARQUIVO_CONFIG_PUBLICA = "config.json";
 
 const configuracaoPadrao = {
@@ -676,12 +798,32 @@ const configuracaoPadrao = {
     velocidadeDeslizamento: 0.3,
     velocidadeDeslizamentoFinal: 0.5,
     velocidadeFadeOut: 0.5,
+    velocidadeFadeImagemRepetida: 1,
+    tamanhoObraGaleria: 180,
+    espacamentoObrasGaleria: 10,
     velocidadeClique: 0.15,
     intensidadeClique: 10,
     velocidadeFade: 0.5,
     pixelsPorClique: 1,
     imagem: null,
     imagensColecao: [],
+    dialogosSegundaImagem: [],
+    gifsDialogosSegundaImagem: [],
+    tamanhosGifsDialogosSegundaImagem: [],
+    dialogosGaleriaPrimeiraVisita: [],
+    gifsDialogosGaleriaPrimeiraVisita: [],
+    tamanhosGifsDialogosGaleriaPrimeiraVisita: [],
+    gifsPersonagensGaleria: [],
+    gifSegundaImagem: "",
+    gifGaleriaPrimeiraVisita: "",
+    textoSegundaImagem: "",
+    textoProximaEtapa: "",
+    textoExplicacaoGaleria: "Ol\u00e1! Bem-vindo \u00e0 galeria. Aqui voc\u00ea pode rever as pixel arts que descobriu durante o jogo. Volte sempre para encontrar novas imagens!",
+    posicaoHorizontalBotaoSegundaImagem: 50,
+    posicaoVerticalBotaoSegundaImagem: 90,
+    posicaoHorizontalBotaoGaleria: 5,
+    posicaoVerticalBotaoGaleria: 5,
+    tamanhoBotaoGaleria: 100,
 
     tituloTextoFinal: "",
     corpoTextoFinal: "",
@@ -700,6 +842,56 @@ const configuracaoPadrao = {
 
 let configuracao = { ...configuracaoPadrao };
 
+function normalizarDialogosSegundaImagem() {
+    let dialogos = Array.isArray(configuracao.dialogosSegundaImagem)
+        ? configuracao.dialogosSegundaImagem.map(texto => String(texto ?? ""))
+        : [];
+
+    if (dialogos.length === 0) {
+        dialogos = [configuracao.textoSegundaImagem, configuracao.textoProximaEtapa]
+            .map(texto => String(texto || "").trim())
+            .filter(Boolean);
+    }
+
+    configuracao.dialogosSegundaImagem = dialogos;
+    let gifs = Array.isArray(configuracao.gifsDialogosSegundaImagem)
+        ? configuracao.gifsDialogosSegundaImagem.map(gif => String(gif || ""))
+        : [];
+    if (gifs.length === 0 && configuracao.gifSegundaImagem && dialogos.length) gifs[0] = configuracao.gifSegundaImagem;
+    configuracao.gifsDialogosSegundaImagem = dialogos.map((_, indice) => gifs[indice] || "");
+    const tamanhos = Array.isArray(configuracao.tamanhosGifsDialogosSegundaImagem) ? configuracao.tamanhosGifsDialogosSegundaImagem : [];
+    configuracao.tamanhosGifsDialogosSegundaImagem = dialogos.map((_, indice) => Number(tamanhos[indice]) || 96);
+    configuracao.textoSegundaImagem = dialogos[0] || "";
+    configuracao.textoProximaEtapa = dialogos[1] || "";
+    delete configuracao.gifSegundaImagem;
+}
+
+function normalizarDialogosGaleria() {
+    let dialogos = Array.isArray(configuracao.dialogosGaleriaPrimeiraVisita)
+        ? configuracao.dialogosGaleriaPrimeiraVisita.map(texto => String(texto ?? ""))
+        : [];
+    if (dialogos.length === 0 && String(configuracao.textoExplicacaoGaleria || "").trim()) {
+        dialogos = [String(configuracao.textoExplicacaoGaleria)];
+    }
+    configuracao.dialogosGaleriaPrimeiraVisita = dialogos;
+    let gifs = Array.isArray(configuracao.gifsDialogosGaleriaPrimeiraVisita)
+        ? configuracao.gifsDialogosGaleriaPrimeiraVisita.map(gif => String(gif || ""))
+        : [];
+    configuracao.textoExplicacaoGaleria = dialogos[0] || "";
+    if (gifs.length === 0 && configuracao.gifGaleriaPrimeiraVisita && dialogos.length) gifs[0] = configuracao.gifGaleriaPrimeiraVisita;
+    if (gifs.length === 0 && Array.isArray(configuracao.gifsPersonagensGaleria)) {
+        const legado = configuracao.gifsPersonagensGaleria.find(item => item.imagem === configuracao.personagemGaleriaSelecionado);
+        if (legado?.gif && dialogos.length) gifs[0] = legado.gif;
+    }
+    configuracao.gifsDialogosGaleriaPrimeiraVisita = dialogos.map((_, indice) => gifs[indice] || "");
+    const tamanhos = Array.isArray(configuracao.tamanhosGifsDialogosGaleriaPrimeiraVisita) ? configuracao.tamanhosGifsDialogosGaleriaPrimeiraVisita : [];
+    configuracao.tamanhosGifsDialogosGaleriaPrimeiraVisita = dialogos.map((_, indice) => Number(tamanhos[indice]) || 96);
+    delete configuracao.gifGaleriaPrimeiraVisita;
+    configuracao.gifsPersonagensGaleria = [];
+    delete configuracao.personagemGaleriaSelecionado;
+    delete configuracao.personagemSegundaImagem;
+}
+
 function posicaoParaTempo(valor, minimo, maximo) {
     return maximo - (valor / 100) * (maximo - minimo);
 }
@@ -713,40 +905,54 @@ async function carregarConfiguracao() {
 
     try {
         const resposta = await fetch(ARQUIVO_CONFIG_PUBLICA + "?v=" + Date.now());
-        if (resposta.ok) {
-            configuracaoPublicada = await resposta.json();
-        }
+        if (resposta.ok) configuracaoPublicada = await resposta.json();
     } catch (erro) {
         console.warn("Não foi possível carregar config.json. Usando os padrões.", erro);
     }
 
     try {
-        // Migra automaticamente as configurações salvas pela versão anterior.
         const legado = localStorage.getItem("pixelmaniaConfig");
         const pessoalSalva = localStorage.getItem(CHAVE_CONFIG_PESSOAL);
-
-        if (!pessoalSalva && legado) {
-            localStorage.setItem(CHAVE_CONFIG_PESSOAL, legado);
-        }
-
-        const dadosPessoais = JSON.parse(
-            localStorage.getItem(CHAVE_CONFIG_PESSOAL) || "null"
-        );
-
+        if (!pessoalSalva && legado) localStorage.setItem(CHAVE_CONFIG_PESSOAL, legado);
+        const dadosPessoais = JSON.parse(localStorage.getItem(CHAVE_CONFIG_PESSOAL) || "null");
         configuracao = {
             ...configuracaoPadrao,
             ...(configuracaoPublicada || {}),
             ...(dadosPessoais || {})
         };
     } catch (erro) {
-        configuracao = {
-            ...configuracaoPadrao,
-            ...(configuracaoPublicada || {})
-        };
+        configuracao = { ...configuracaoPadrao, ...(configuracaoPublicada || {}) };
     }
+
+    if (!Array.isArray(configuracao.imagensColecao)) configuracao.imagensColecao = [];
+    normalizarDialogosSegundaImagem();
+    normalizarDialogosGaleria();
+
+    // Migra a antiga imagem separada para o início da lista unificada, sem duplicá-la.
+    if (configuracao.imagem) {
+        const indiceImagemInicial = configuracao.imagensColecao.findIndex(
+            item => item && item.imagem === configuracao.imagem
+        );
+        if (indiceImagemInicial > 0) {
+            const [imagemInicial] = configuracao.imagensColecao.splice(indiceImagemInicial, 1);
+            configuracao.imagensColecao.unshift(imagemInicial);
+        } else if (indiceImagemInicial < 0) {
+            configuracao.imagensColecao.unshift({
+                imagem: configuracao.imagem,
+                titulo: configuracao.tituloTextoFinal || "",
+                corpo: configuracao.corpoTextoFinal || configuracao.textoFinal || "",
+                credito: configuracao.creditoTextoFinal || ""
+            });
+        }
+    }
+
+    sincronizarImagemInicialLegada();
 }
 
 function salvarConfiguracao() {
+    normalizarDialogosSegundaImagem();
+    normalizarDialogosGaleria();
+    sincronizarImagemInicialLegada();
     localStorage.setItem(
         CHAVE_CONFIG_PESSOAL,
         JSON.stringify(configuracao)
@@ -786,9 +992,17 @@ const controles = [
     "velocidadeDeslizamentoFinal",
     "escalaFinalArte",
     "velocidadeFadeOut",
+    "velocidadeFadeImagemRepetida",
     "pixelsPorClique",
     "posicaoHorizontalTextoFinal",
     "posicaoVerticalTextoFinal",
+    "posicaoHorizontalBotaoSegundaImagem",
+    "posicaoVerticalBotaoSegundaImagem",
+    "posicaoHorizontalBotaoGaleria",
+    "posicaoVerticalBotaoGaleria",
+    "tamanhoBotaoGaleria",
+    "tamanhoObraGaleria",
+    "espacamentoObrasGaleria",
     "tamanhoTituloTextoFinal",
     "tamanhoCorpoTextoFinal",
     "tamanhoCreditoTextoFinal",
@@ -804,6 +1018,7 @@ const controlesDeTempo = [
     "velocidadeFade",
     "velocidadeDeslizamentoFinal",
     "velocidadeFadeOut",
+    "velocidadeFadeImagemRepetida",
     "velocidadeFadeTextoFinal"
 ];
 
@@ -843,6 +1058,8 @@ function atualizarInterface() {
             if (id.startsWith("tamanho") && id.includes("TextoFinal")) {
                 unidade = " px";
             }
+            if (id === "tamanhoObraGaleria") unidade = " px";
+            if (id === "espacamentoObrasGaleria") unidade = " px";
             if (id === "esperaBotaoFinal") {
                 unidade = valor === 1 ? " segundo" : " segundos";
             }
@@ -852,27 +1069,208 @@ function atualizarInterface() {
         }
     });
 
-    document.getElementById("tituloTextoFinal").value = configuracao.tituloTextoFinal || "";
-    document.getElementById("corpoTextoFinal").value = configuracao.corpoTextoFinal || configuracao.textoFinal || "";
-    document.getElementById("creditoTextoFinal").value = configuracao.creditoTextoFinal || "";
-
     if (!Array.isArray(configuracao.imagensColecao)) configuracao.imagensColecao = [];
-    atualizarPreview();
     renderizarColecao();
+    normalizarDialogosSegundaImagem();
+    renderizarDialogosSegundaImagem();
+    normalizarDialogosGaleria();
+    renderizarDialogosGaleria();
 }
 
-function atualizarPreview() {
-    const preview = document.getElementById("preview");
+function criarControleGifMensagem(propriedadeGifs, propriedadeTamanhos, indice) {
+    const area = document.createElement("div");
+    area.style.marginTop = "12px";
+    const rotulo = document.createElement("label");
+    rotulo.textContent = "GIF desta mensagem";
+    rotulo.style.cssText = "display:block;font-size:12px;margin-bottom:8px;";
 
-    if (configuracao.imagem) {
-        preview.src = configuracao.imagem;
-        preview.style.display = "block";
-    } else {
-        preview.removeAttribute("src");
-        preview.style.display = "none";
+    const botoes = document.createElement("div");
+    botoes.className = "botoes-imagem";
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/gif,.gif";
+    input.id = "gif-dialogo-" + propriedadeGifs + "-" + indice;
+    const escolher = document.createElement("label");
+    escolher.className = "botao";
+    escolher.htmlFor = input.id;
+    escolher.textContent = "ESCOLHER GIF";
+    const remover = document.createElement("button");
+    remover.type = "button";
+    remover.className = "botao";
+    remover.textContent = "REMOVER GIF";
+    botoes.append(escolher, input, remover);
+
+    const previa = document.createElement("div");
+    previa.style.cssText = "display:flex;align-items:center;gap:12px;margin-top:10px;color:#aaa;font-size:12px;";
+    const controleTamanho = document.createElement("div");
+    controleTamanho.style.cssText = "margin-top:10px;";
+    const cabecalhoTamanho = document.createElement("div");
+    cabecalhoTamanho.className = "controle-cabecalho";
+    const rotuloTamanho = document.createElement("label");
+    rotuloTamanho.textContent = "Tamanho do GIF";
+    const valorTamanho = document.createElement("span");
+    valorTamanho.className = "valor";
+    const sliderTamanho = document.createElement("input");
+    sliderTamanho.type = "range";
+    sliderTamanho.min = "32";
+    sliderTamanho.max = "240";
+    sliderTamanho.step = "1";
+    sliderTamanho.value = configuracao[propriedadeTamanhos][indice] || 96;
+    valorTamanho.textContent = sliderTamanho.value + " px";
+    cabecalhoTamanho.append(rotuloTamanho, valorTamanho);
+    controleTamanho.append(cabecalhoTamanho, sliderTamanho);
+
+    function atualizarPrevia() {
+        previa.replaceChildren();
+        const gif = configuracao[propriedadeGifs][indice] || "";
+        remover.style.display = gif ? "inline-block" : "none";
+        if (!gif) {
+            previa.textContent = "Nenhum GIF associado.";
+            return;
+        }
+        const imagem = document.createElement("img");
+        imagem.src = gif;
+        imagem.alt = "Prévia do GIF desta mensagem";
+        imagem.style.cssText = "width:" + Math.min(Number(sliderTamanho.value), 120) + "px;height:" + Math.min(Number(sliderTamanho.value), 120) + "px;object-fit:contain;image-rendering:pixelated;background:#171717;";
+        previa.appendChild(imagem);
     }
+
+    sliderTamanho.addEventListener("input", function() {
+        configuracao[propriedadeTamanhos][indice] = Number(sliderTamanho.value);
+        valorTamanho.textContent = sliderTamanho.value + " px";
+        salvarConfiguracao();
+        atualizarPrevia();
+    });
+
+    input.addEventListener("change", function(evento) {
+        const arquivo = evento.target.files[0];
+        if (!arquivo) return;
+        if (arquivo.type !== "image/gif" && !arquivo.name.toLowerCase().endsWith(".gif")) {
+            previa.textContent = "Selecione um arquivo GIF.";
+            evento.target.value = "";
+            return;
+        }
+        const leitor = new FileReader();
+        leitor.onload = function() {
+            configuracao[propriedadeGifs][indice] = leitor.result;
+            salvarConfiguracao();
+            atualizarPrevia();
+            evento.target.value = "";
+        };
+        leitor.readAsDataURL(arquivo);
+    });
+
+    remover.addEventListener("click", function() {
+        configuracao[propriedadeGifs][indice] = "";
+        salvarConfiguracao();
+        atualizarPrevia();
+    });
+
+    area.append(rotulo, botoes, previa, controleTamanho);
+    atualizarPrevia();
+    return area;
 }
 
+function renderizarDialogosSegundaImagem() {
+    const lista = document.getElementById("listaDialogos");
+    lista.replaceChildren();
+
+    configuracao.dialogosSegundaImagem.forEach((texto, indice) => {
+        const item = document.createElement("div");
+        item.className = "dialogo-editor-item";
+        const cabecalho = document.createElement("div");
+        cabecalho.className = "controle-cabecalho";
+        const rotulo = document.createElement("label");
+        rotulo.textContent = "Mensagem " + (indice + 1);
+        const remover = document.createElement("button");
+        remover.type = "button";
+        remover.className = "botao";
+        remover.textContent = "REMOVER";
+        cabecalho.append(rotulo, remover);
+
+        const campo = document.createElement("textarea");
+        campo.rows = 4;
+        campo.value = texto;
+        campo.placeholder = "Escreva a mensagem " + (indice + 1) + "...";
+        campo.addEventListener("input", function() {
+            configuracao.dialogosSegundaImagem[indice] = campo.value;
+            normalizarDialogosSegundaImagem();
+            salvarConfiguracao();
+        });
+        remover.addEventListener("click", function() {
+            configuracao.dialogosSegundaImagem.splice(indice, 1);
+            configuracao.gifsDialogosSegundaImagem.splice(indice, 1);
+            configuracao.tamanhosGifsDialogosSegundaImagem.splice(indice, 1);
+            if (configuracao.dialogosSegundaImagem.length === 0) {
+                configuracao.textoSegundaImagem = "";
+                configuracao.textoProximaEtapa = "";
+            }
+            normalizarDialogosSegundaImagem();
+            renderizarDialogosSegundaImagem();
+            salvarConfiguracao();
+        });
+        item.append(cabecalho, campo, criarControleGifMensagem("gifsDialogosSegundaImagem", "tamanhosGifsDialogosSegundaImagem", indice));
+        lista.appendChild(item);
+    });
+}
+
+document.getElementById("adicionarDialogo").addEventListener("click", function() {
+    configuracao.dialogosSegundaImagem.push("");
+    configuracao.gifsDialogosSegundaImagem.push("");
+    configuracao.tamanhosGifsDialogosSegundaImagem.push(96);
+    renderizarDialogosSegundaImagem();
+    salvarConfiguracao();
+});
+
+function renderizarDialogosGaleria() {
+    const lista = document.getElementById("listaDialogosGaleria");
+    lista.replaceChildren();
+
+    configuracao.dialogosGaleriaPrimeiraVisita.forEach((texto, indice) => {
+        const item = document.createElement("div");
+        item.className = "dialogo-editor-item";
+        const cabecalho = document.createElement("div");
+        cabecalho.className = "controle-cabecalho";
+        const rotulo = document.createElement("label");
+        rotulo.textContent = "Mensagem " + (indice + 1);
+        const remover = document.createElement("button");
+        remover.type = "button";
+        remover.className = "botao";
+        remover.textContent = "REMOVER";
+        cabecalho.append(rotulo, remover);
+
+        const campo = document.createElement("textarea");
+        campo.rows = 4;
+        campo.value = texto;
+        campo.placeholder = "Escreva a fala da galeria " + (indice + 1) + "...";
+        campo.addEventListener("input", function() {
+            configuracao.dialogosGaleriaPrimeiraVisita[indice] = campo.value;
+            normalizarDialogosGaleria();
+            salvarConfiguracao();
+        });
+        remover.addEventListener("click", function() {
+            configuracao.dialogosGaleriaPrimeiraVisita.splice(indice, 1);
+            configuracao.gifsDialogosGaleriaPrimeiraVisita.splice(indice, 1);
+            configuracao.tamanhosGifsDialogosGaleriaPrimeiraVisita.splice(indice, 1);
+            if (configuracao.dialogosGaleriaPrimeiraVisita.length === 0) {
+                configuracao.textoExplicacaoGaleria = "";
+            }
+            normalizarDialogosGaleria();
+            renderizarDialogosGaleria();
+            salvarConfiguracao();
+        });
+        item.append(cabecalho, campo, criarControleGifMensagem("gifsDialogosGaleriaPrimeiraVisita", "tamanhosGifsDialogosGaleriaPrimeiraVisita", indice));
+        lista.appendChild(item);
+    });
+}
+
+document.getElementById("adicionarDialogoGaleria").addEventListener("click", function() {
+    configuracao.dialogosGaleriaPrimeiraVisita.push("");
+    configuracao.gifsDialogosGaleriaPrimeiraVisita.push("");
+    configuracao.tamanhosGifsDialogosGaleriaPrimeiraVisita.push(96);
+    renderizarDialogosGaleria();
+    salvarConfiguracao();
+});
 function configurarControle(id) {
     const input = document.getElementById(id);
 
@@ -910,6 +1308,8 @@ function configurarControle(id) {
             if (id.startsWith("tamanho") && id.includes("TextoFinal")) {
                 unidade = " px";
             }
+            if (id === "tamanhoObraGaleria") unidade = " px";
+            if (id === "espacamentoObrasGaleria") unidade = " px";
             if (id === "esperaBotaoFinal") {
                 unidade = valor === 1 ? " segundo" : " segundos";
             }
@@ -923,14 +1323,6 @@ function configurarControle(id) {
 }
 
 controles.forEach(configurarControle);
-
-/* Campos do texto final */
-["tituloTextoFinal", "corpoTextoFinal", "creditoTextoFinal"].forEach(id => {
-    document.getElementById(id).addEventListener("input", function() {
-        configuracao[id] = this.value;
-        salvarConfiguracao();
-    });
-});
 
 /* Navegação entre abas */
 document.querySelectorAll(".aba").forEach(botao => {
@@ -951,76 +1343,64 @@ document.querySelectorAll(".aba").forEach(botao => {
     });
 });
 
-/* Upload da imagem */
-document.getElementById("arquivo").addEventListener("change", function(evento) {
-    const arquivo = evento.target.files[0];
-    const mensagem = document.getElementById("mensagem");
-
-    if (!arquivo) return;
-
-    if (arquivo.type !== "image/png") {
-        mensagem.textContent = "Selecione um arquivo PNG.";
-        evento.target.value = "";
-        return;
-    }
-
-    const leitor = new FileReader();
-
-    leitor.onload = function(e) {
-        const imagem = new Image();
-
-        imagem.onload = function() {
-            if (imagem.width !== 20 || imagem.height !== 20) {
-                mensagem.textContent =
-                    "A imagem precisa ter exatamente 20 × 20 pixels.";
-
-                evento.target.value = "";
-                return;
-            }
-
-            configuracao.imagem = e.target.result;
-
-            salvarConfiguracao();
-            atualizarPreview();
-
-            mensagem.textContent = "Imagem carregada com sucesso.";
-        };
-
-        imagem.onerror = function() {
-            mensagem.textContent = "Não foi possível abrir a imagem.";
-        };
-
-        imagem.src = e.target.result;
-    };
-
-    leitor.readAsDataURL(arquivo);
-});
-
-/* Remover imagem */
-document.getElementById("removerImagem").addEventListener("click", function() {
-    configuracao.imagem = null;
-
-    salvarConfiguracao();
-    atualizarPreview();
-
-    document.getElementById("arquivo").value = "";
-    document.getElementById("mensagem").textContent = "Imagem removida.";
-});
-
+/* Lista única de imagens: a primeira é o ponto de partida e também participa dos sorteios. */
+function sincronizarImagemInicialLegada() {
+    const primeira = Array.isArray(configuracao.imagensColecao) ? configuracao.imagensColecao[0] : null;
+    configuracao.imagem = primeira?.imagem || null;
+    configuracao.tituloTextoFinal = primeira?.titulo || "";
+    configuracao.corpoTextoFinal = primeira?.corpo || "";
+    configuracao.creditoTextoFinal = primeira?.credito || "";
+}
 
 /* Coleção de imagens sorteadas */
+
 function renderizarColecao() {
     const lista = document.getElementById("listaColecao");
-    const imagens = Array.isArray(configuracao.imagensColecao) ? configuracao.imagensColecao : [];
+    const imagens = Array.isArray(configuracao.imagensColecao)
+        ? configuracao.imagensColecao
+        : [];
+
     lista.replaceChildren();
 
     if (imagens.length === 0) {
         const vazio = document.createElement("p");
         vazio.className = "explicacao";
-        vazio.textContent = "Nenhuma imagem adicionada à coleção ainda.";
+        vazio.textContent = "Nenhuma imagem adicionada ainda. Adicione uma imagem para iniciar o jogo.";
         lista.appendChild(vazio);
         return;
     }
+
+    // Cria as quatro coleções.
+    const faixas = [
+        { titulo: "0 – 99 PIXELS VÁLIDOS", minimo: 0, maximo: 99 },
+        { titulo: "100 – 199 PIXELS VÁLIDOS", minimo: 100, maximo: 199 },
+        { titulo: "200 – 299 PIXELS VÁLIDOS", minimo: 200, maximo: 299 },
+        { titulo: "300 – 400 PIXELS VÁLIDOS", minimo: 300, maximo: 400 }
+    ];
+
+    const grupos = faixas.map(faixa => {
+        const grupo = document.createElement("div");
+        grupo.style.marginBottom = "30px";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = faixa.titulo;
+        titulo.style.cssText = `
+            font-size: 11px;
+            font-weight: normal;
+            letter-spacing: 1px;
+            color: #aaa;
+            border-bottom: 1px solid #444;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        `;
+
+        const conteudo = document.createElement("div");
+
+        grupo.append(titulo, conteudo);
+        lista.appendChild(grupo);
+
+        return conteudo;
+    });
 
     imagens.forEach((item, indice) => {
         const card = document.createElement("div");
@@ -1033,24 +1413,102 @@ function renderizarColecao() {
         miniatura.src = item.imagem;
         miniatura.alt = "Prévia da imagem " + (indice + 1);
         miniatura.style.cssText = "width:80px;height:80px;object-fit:contain;image-rendering:pixelated;background:#171717;";
+
         cabecalho.appendChild(miniatura);
+
+        const identificacao = document.createElement("div");
+        identificacao.style.cssText = "display:flex;flex-direction:column;gap:6px;";
 
         const nome = document.createElement("strong");
         nome.textContent = "IMAGEM " + (indice + 1);
         nome.style.cssText = "font-size:12px;font-weight:normal;letter-spacing:1px;";
-        cabecalho.appendChild(nome);
+        identificacao.appendChild(nome);
+
+        if (indice === 0) {
+            const inicial = document.createElement("span");
+            inicial.textContent = "INICIA A SESSÃO";
+            inicial.style.cssText = "font-size:9px;letter-spacing:1px;color:#aaa;";
+            identificacao.appendChild(inicial);
+        }
+
+        const contagem = document.createElement("span");
+        contagem.textContent = "Calculando pixels...";
+        contagem.style.cssText = "font-size:10px;color:#aaa;";
+        identificacao.appendChild(contagem);
+
+        miniatura.onload = function() {
+            try {
+                const canvas = document.createElement("canvas");
+                canvas.width = 20;
+                canvas.height = 20;
+
+                const contexto = canvas.getContext("2d", {
+                    willReadFrequently: true
+                });
+
+                contexto.drawImage(miniatura, 0, 0, 20, 20);
+
+                const dados = contexto.getImageData(0, 0, 20, 20).data;
+                let quantidade = 0;
+
+                // Utiliza exatamente o critério de pixels válidos do jogo.
+                for (let i = 0; i < dados.length; i += 4) {
+                    const vermelho = dados[i];
+                    const verde = dados[i + 1];
+                    const azul = dados[i + 2];
+                    const alfa = dados[i + 3];
+
+                    const brilho = (vermelho + verde + azul) / 3;
+
+                    if (alfa > 0 && brilho > 127) {
+                        quantidade++;
+                    }
+                }
+
+                contagem.textContent =
+                    quantidade + " pixels válidos / 400";
+
+                // Determina automaticamente a coleção.
+                const indiceGrupo = Math.min(
+                    3,
+                    Math.floor(quantidade / 100)
+                );
+
+                grupos[indiceGrupo].appendChild(card);
+
+            } catch (erro) {
+                contagem.textContent = "Não foi possível contar os pixels.";
+                console.warn("Erro ao contar os pixels:", erro);
+
+                lista.appendChild(card);
+            }
+        };
+
+        miniatura.onerror = function() {
+            contagem.textContent = "Erro ao carregar imagem.";
+            lista.appendChild(card);
+        };
+
+        cabecalho.appendChild(identificacao);
 
         const remover = document.createElement("button");
         remover.type = "button";
         remover.className = "botao";
         remover.textContent = "REMOVER";
         remover.style.marginLeft = "auto";
+
         remover.addEventListener("click", () => {
             configuracao.imagensColecao.splice(indice, 1);
+            sincronizarImagemInicialLegada();
             salvarConfiguracao();
             renderizarColecao();
-            document.getElementById("mensagemColecao").textContent = "Imagem removida da coleção.";
+
+            document.getElementById("mensagemColecao").textContent =
+                indice === 0
+                    ? "Imagem inicial removida. A próxima imagem da lista iniciará as sessões."
+                    : "Imagem removida da coleção.";
         });
+
         cabecalho.appendChild(remover);
         card.appendChild(cabecalho);
 
@@ -1063,26 +1521,40 @@ function renderizarColecao() {
         campos.forEach(([rotulo, propriedade, placeholder, grande]) => {
             const grupo = document.createElement("div");
             grupo.style.marginBottom = "12px";
+
             const label = document.createElement("label");
             label.textContent = rotulo;
             label.style.cssText = "display:block;font-size:12px;margin-bottom:7px;";
+
             const campo = document.createElement(grande ? "textarea" : "input");
+
             if (!grande) campo.type = "text";
             if (grande) campo.style.minHeight = "90px";
+
             campo.placeholder = placeholder;
             campo.value = item[propriedade] || "";
+
             campo.style.cssText += ";width:100%;padding:12px;background:#111;border:1px solid #555;color:#fff;font-family:Arial,sans-serif;font-size:13px;outline:none;";
-            campo.addEventListener("focus", () => { campo.style.borderColor = "#fff"; });
-            campo.addEventListener("blur", () => { campo.style.borderColor = "#555"; });
+
+            campo.addEventListener("focus", () => {
+                campo.style.borderColor = "#fff";
+            });
+
+            campo.addEventListener("blur", () => {
+                campo.style.borderColor = "#555";
+            });
+
             campo.addEventListener("input", () => {
                 configuracao.imagensColecao[indice][propriedade] = campo.value;
+
+                if (indice === 0) sincronizarImagemInicialLegada();
+
                 salvarConfiguracao();
             });
+
             grupo.append(label, campo);
             card.appendChild(grupo);
         });
-
-        lista.appendChild(card);
     });
 }
 
@@ -1114,6 +1586,7 @@ document.getElementById("arquivoColecao").addEventListener("change", function(ev
                 corpo: "",
                 credito: ""
             });
+            sincronizarImagemInicialLegada();
             salvarConfiguracao();
             renderizarColecao();
             mensagem.textContent = "Imagem adicionada. Preencha os textos dela abaixo.";
@@ -1132,7 +1605,15 @@ document.getElementById("arquivoColecao").addEventListener("change", function(ev
 document.getElementById("exportarConfiguracoes").addEventListener("click", exportarConfiguracoes);
 
 /* Inicialização */
-carregarConfiguracao().then(atualizarInterface);
+carregarConfiguracao().then(function() {
+    atualizarInterface();
+    const aviso = document.getElementById("mensagemModo");
+    if (aviso) {
+        aviso.textContent = MODO_DESENVOLVIMENTO
+            ? "MODO DESENVOLVIMENTO: as alterações são salvas neste navegador e aparecem automaticamente no jogo aberto pelo Live Server."
+            : "As alterações ficam salvas neste navegador. Para publicar para todos, exporte o config.json e envie ao GitHub.";
+    }
+});
 </script>
 
 </body>
