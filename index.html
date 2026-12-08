@@ -551,6 +551,11 @@ body {
         height: min(200px, 58vw);
     }
 
+    /* Reserve a top zone for the forming artwork; keep the source square behind it. */
+    #container { top: 76%; z-index: 1; }
+    #arte-container { left: 50% !important; top: 27%; z-index: 2; }
+    #arte { position: relative; z-index: 2; }
+
     #cabecalho-galeria { padding: 12px 12px 6px; font-size: 14px; }
     #contagem-galeria { margin-top: 7px; font-size: 8px; }
 
@@ -575,23 +580,32 @@ body {
 
     #dialogo-primeira-galeria {
         left: 50%;
-        bottom: max(76px, calc(env(safe-area-inset-bottom) + 68px));
+        bottom: max(88px, calc(env(safe-area-inset-bottom) + 78px));
         width: 92vw;
         max-width: 92vw;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
     }
 
     #personagem-falando-galeria,
     #personagem-segunda-imagem {
-        width: clamp(56px, 18vw, 76px);
-        height: clamp(56px, 18vw, 76px);
+        position: static;
+        align-self: center;
+        flex: 0 0 auto;
+        width: clamp(48px, 14vw, 64px) !important;
+        height: clamp(48px, 14vw, 64px) !important;
+        object-fit: contain;
     }
 
     #texto-intro-galeria,
     #mensagem-segunda-imagem .texto-mensagem {
-        padding-left: clamp(66px, 22vw, 90px);
+        padding-left: 0;
         font-size: clamp(12px, 3.8vw, 18px);
         line-height: 1.5;
     }
+
+    #texto-intro-galeria { text-align: left; }
 
     #botao-avancar-intro-galeria,
     #botao-continuar-segunda {
@@ -605,17 +619,21 @@ body {
     }
 
     #mensagem-segunda-imagem {
-        bottom: max(76px, calc(env(safe-area-inset-bottom) + 68px));
+        bottom: max(88px, calc(env(safe-area-inset-bottom) + 78px));
         width: 92vw;
         max-height: 42vh;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        text-align: left;
     }
 
     #texto-final {
         left: 50% !important;
-        top: 57% !important;
+        top: 68% !important;
         width: 92vw !important;
-        height: 38vh !important;
-        gap: 10px;
+        height: 23vh !important;
+        gap: 8px;
     }
 
     #texto-final .texto-titulo,
@@ -638,11 +656,15 @@ body {
 
     #detalhes-apresentacao-galeria {
         left: 50% !important;
-        top: 70% !important;
+        top: 67% !important;
         width: 92vw !important;
-        height: 26vh !important;
+        height: 27vh !important;
         gap: 8px;
     }
+
+    #corpo-apresentacao-galeria,
+    #titulo-apresentacao-galeria,
+    #credito-apresentacao-galeria { text-align: left; }
 }
 </style>
 </head>
@@ -1633,7 +1655,7 @@ async function apresentarObraDaGaleria(obra, retanguloInicial) {
     detalhesApresentacaoGaleria.style.opacity = "1";
     detalhesApresentacaoGaleria.style.pointerEvents = "auto";
     botaoContinuarApresentacaoGaleria.style.opacity = "1";
-    const centroFinalY = mobile ? window.innerHeight * 0.22 : window.innerHeight / 2;
+    const centroFinalY = mobile ? window.innerHeight * 0.25 : window.innerHeight / 2;
     const animacaoObra = imagemApresentacaoGaleria.animate([
         {
             left: (retanguloInicial.left + retanguloInicial.width / 2) + "px",
