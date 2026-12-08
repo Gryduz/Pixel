@@ -1078,17 +1078,25 @@ function aplicarConfiguracao() {
         ? configuracao.posicao + "%"
         : "50%";
 
+    const mobile = window.matchMedia("(max-width: 640px)").matches;
     if (movimentoFinalIniciado) {
-        arteContainer.style.left = configuracao.posicaoFinalArte + "%";
+        arteContainer.style.left = mobile ? "50%" : configuracao.posicaoFinalArte + "%";
         arteContainer.style.transform =
-            `translate(-50%, -50%) scale(${configuracao.escalaFinalArte / 100})`;
+            `translate(-50%, -50%) scale(${obterEscalaResponsiva(configuracao.escalaFinalArte)})`;
     } else {
         arteContainer.style.left = configuracao.posicaoArte + "%";
         arteContainer.style.transform =
-            `translate(-50%, -50%) scale(${configuracao.escalaArte / 100})`;
+            `translate(-50%, -50%) scale(${obterEscalaResponsiva(configuracao.escalaArte)})`;
     }
 
     atualizarTextoFinal();
+}
+
+function obterEscalaResponsiva(escalaPercentual) {
+    const escala = (Number(escalaPercentual) || 100) / 100;
+    if (!window.matchMedia("(max-width: 640px)").matches) return escala;
+    // Reserva uma faixa livre entre a arte, o texto e o quadrado no celular.
+    return Math.min(escala, (window.innerWidth * 0.5) / 200, (window.innerHeight * 0.3) / 200);
 }
 
 function atualizarTextoFinal() {
@@ -1440,11 +1448,11 @@ function iniciarMovimentoFinal() {
     `;
 
     // Primeira aparição: mantém o comportamento original.
-    arteContainer.style.left =
-        configuracao.posicaoFinalArte + "%";
+    const mobile = window.matchMedia("(max-width: 640px)").matches;
+    arteContainer.style.left = mobile ? "50%" : configuracao.posicaoFinalArte + "%";
 
     arteContainer.style.transform =
-        `translate(-50%, -50%) scale(${configuracao.escalaFinalArte / 100})`;
+        `translate(-50%, -50%) scale(${obterEscalaResponsiva(configuracao.escalaFinalArte)})`;
 
     container.style.opacity = "0";
 
