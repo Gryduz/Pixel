@@ -552,7 +552,7 @@ body {
     }
 
     /* Reserve a top zone for the forming artwork; keep the source square behind it. */
-    #container { left: 50% !important; top: 76%; z-index: 0; }
+    #container { left: 50% !important; top: 50%; z-index: 0; }
     #arte-container { left: 50% !important; top: 27%; z-index: 2; }
     #arte { position: relative; z-index: 2; }
 
@@ -617,13 +617,14 @@ body {
 
     #botao-avancar-intro-galeria,
     #botao-continuar-segunda {
-        left: 50%;
-        top: auto;
+        left: 50% !important;
+        top: auto !important;
         bottom: max(14px, env(safe-area-inset-bottom));
         width: 54px;
         height: 54px;
         font-size: 24px;
         transform: translateX(-50%);
+        z-index: 6;
     }
 
     #mensagem-segunda-imagem {
