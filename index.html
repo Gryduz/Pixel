@@ -546,14 +546,21 @@ body {
         font-size: 9px;
     }
 
-    #container, #arte-container {
-        width: min(200px, 58vw);
-        height: min(200px, 58vw);
+    /* Keep the click square centered below the smaller forming art. */
+    #container {
+        left: 50% !important;
+        top: 76%;
+        width: min(72px, 18vw);
+        height: min(72px, 18vw);
+        z-index: 0;
     }
-
-    /* Keep the click square low and centered while the artwork forms above it. */
-    #container { left: 50% !important; top: 76%; z-index: 0; }
-    #arte-container { left: 50% !important; top: 27%; z-index: 2; }
+    #arte-container {
+        left: 50% !important;
+        top: 23%;
+        width: min(160px, 42vw);
+        height: min(160px, 42vw);
+        z-index: 2;
+    }
     #arte { position: relative; z-index: 2; }
 
     #cabecalho-galeria { padding: 12px 12px 6px; font-size: 14px; }
@@ -1123,8 +1130,11 @@ function aplicarConfiguracao() {
 function obterEscalaResponsiva(escalaPercentual) {
     const escala = (Number(escalaPercentual) || 100) / 100;
     if (!window.matchMedia("(max-width: 640px)").matches) return escala;
-    // Reserva uma faixa livre entre a arte, o texto e o quadrado no celular.
-    return Math.min(escala, (window.innerWidth * 0.5) / 200, (window.innerHeight * 0.3) / 200);
+    // Limita a arte ao espaço superior reservado no layout mobile.
+    const tamanhoBase = Math.min(160, window.innerWidth * 0.42);
+    const larguraMaxima = (window.innerWidth * 0.34) / tamanhoBase;
+    const alturaMaxima = (window.innerHeight * 0.16) / tamanhoBase;
+    return Math.min(escala, larguraMaxima, alturaMaxima);
 }
 
 function atualizarTextoFinal() {
