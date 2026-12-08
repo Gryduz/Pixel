@@ -34,6 +34,305 @@ body {
 
 #botao-editor:hover { opacity: 0.6; }
 
+#botao-galeria {
+    position: fixed;
+    top: 5%;
+    left: 5%;
+    z-index: 10;
+    display: none;
+    padding: 14px 20px;
+    border: 2px solid #fff;
+    background: #000;
+    color: #fff;
+    font-family: "Press Start 2P", cursive;
+    font-size: 10px;
+    cursor: pointer;
+    transform: scale(var(--gallery-scale, 1));
+    transform-origin: top left;
+    box-shadow: 0 4px 0 #fff, 0 6px 0 #fff, 0 9px 12px rgba(255, 255, 255, 0.16);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+#botao-galeria:hover {
+    background: #fff;
+    color: #000;
+    transform: scale(var(--gallery-scale, 1)) translateY(-2px);
+    box-shadow: 0 6px 0 #fff, 0 8px 0 #fff, 0 12px 16px rgba(255, 255, 255, 0.2);
+}
+
+#botao-galeria:active {
+    transform: scale(var(--gallery-scale, 1)) translateY(5px);
+    box-shadow: 0 1px 0 #fff, 0 2px 0 #fff, 0 3px 5px rgba(255, 255, 255, 0.12);
+}
+
+#botao-galeria.pulsando {
+    animation: pulso-galeria 1s ease-in-out infinite alternate;
+}
+
+@keyframes pulso-galeria {
+    from { background: #000; color: #fff; }
+    to { background: #fff; color: #000; }
+}
+
+#tela-galeria {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    background: #000;
+    opacity: 1;
+    transition: opacity 0.5s linear;
+}
+
+#apresentacao-obra-galeria {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    pointer-events: none;
+    background: transparent;
+    transition: background-color 0.25s linear;
+}
+
+#apresentacao-obra-galeria.ativa { background: #000; }
+
+#imagem-apresentacao-galeria {
+    position: fixed;
+    top: 50%;
+    width: 200px;
+    height: 200px;
+    transform: translate(-50%, -50%) scale(1);
+    image-rendering: pixelated;
+    transition: none;
+}
+
+#detalhes-apresentacao-galeria {
+    position: fixed;
+    left: var(--text-left, 50%);
+    top: var(--text-top, 50%);
+    transform: translate(-50%, -50%);
+    width: var(--text-box-width, 80vw);
+    height: var(--text-box-height, 50vh);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 16px;
+    overflow: auto;
+    color: #fff;
+    font-family: "Press Start 2P", cursive;
+    opacity: 0;
+    pointer-events: auto;
+    transition: opacity var(--text-fade-duration, 0.5s) linear;
+}
+
+#titulo-apresentacao-galeria {
+    margin: 0;
+    font-size: var(--title-font-size, 36px);
+    line-height: 1.2;
+    text-align: left;
+    white-space: pre-wrap;
+}
+
+#corpo-apresentacao-galeria {
+    margin: 0;
+    font-size: var(--body-font-size, 24px);
+    line-height: 1.5;
+    text-align: justify;
+    white-space: pre-wrap;
+}
+
+#credito-apresentacao-galeria {
+    margin: 0;
+    font-size: var(--credit-font-size, 14px);
+    line-height: 1.3;
+    text-align: right;
+    white-space: pre-wrap;
+}
+
+#botao-continuar-apresentacao-galeria {
+    position: fixed;
+    left: var(--text-left, 50%);
+    top: calc(var(--text-top, 50%) + var(--text-box-height, 50vh) / 2 + 20px);
+    transform: translate(-50%, 0);
+    z-index: 4;
+    display: block;
+    padding: 14px 20px;
+    border: 2px solid #fff;
+    background: #000;
+    color: #fff;
+    font-family: "Press Start 2P", cursive;
+    font-size: 10px;
+    cursor: pointer;
+    pointer-events: auto;
+    opacity: 0;
+    box-shadow: 0 4px 0 #fff, 0 6px 0 #fff, 0 9px 12px rgba(255, 255, 255, 0.16);
+    transition: opacity 0.4s linear, transform 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+#botao-continuar-apresentacao-galeria:hover {
+    background: #fff;
+    color: #000;
+    transform: translate(-50%, -2px);
+}
+
+#botao-continuar-apresentacao-galeria:active { transform: translate(-50%, 5px); }
+
+#botao-voltar-galeria {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    padding: 14px 20px;
+    border: 2px solid #fff;
+    background: #000;
+    color: #fff;
+    font-family: "Press Start 2P", cursive;
+    font-size: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #fff, 0 6px 0 #fff, 0 9px 12px rgba(255, 255, 255, 0.16);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+#botao-voltar-galeria:hover {
+    transform: translateY(-2px);
+    background: #fff;
+    color: #000;
+    box-shadow: 0 6px 0 #fff, 0 8px 0 #fff, 0 12px 16px rgba(255, 255, 255, 0.2);
+}
+
+#botao-voltar-galeria:active {
+    transform: translateY(5px);
+    box-shadow: 0 1px 0 #fff, 0 2px 0 #fff, 0 3px 5px rgba(255, 255, 255, 0.12);
+}
+
+#cabecalho-galeria {
+    margin: 0;
+    padding: 18px 24px 8px;
+    color: #fff;
+    font-family: "Press Start 2P", cursive;
+    font-size: 18px;
+    text-align: center;
+}
+
+#contagem-galeria {
+    display: block;
+    margin-top: 12px;
+    font-size: 10px;
+    font-weight: normal;
+    line-height: 1.5;
+    letter-spacing: 1px;
+}
+
+#grade-galeria {
+    position: absolute;
+    inset: 86px 24px 24px;
+    display: grid;
+    grid-template-columns: repeat(4, var(--gallery-item-size, 180px));
+    grid-auto-rows: var(--gallery-item-size, 180px);
+    direction: ltr;
+    justify-content: safe center;
+    justify-items: center;
+    align-content: flex-start;
+    gap: var(--gallery-item-gap, 10px);
+    overflow: auto;
+    padding: 8px;
+}
+
+.obra-galeria {
+    min-width: 0;
+    width: min(100%, var(--gallery-item-size, 180px));
+    aspect-ratio: 1 / 1;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.obra-galeria:hover { transform: scale(1.04); }
+
+.obra-galeria canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+}
+
+#dialogo-primeira-galeria {
+    position: absolute;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%);
+    width: min(80vw, 900px);
+    display: flex;
+    align-items: center;
+    color: #fff;
+    font-family: "Press Start 2P", cursive;
+}
+
+#personagem-falando-galeria {
+    display: none;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+#texto-intro-galeria {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    width: 100%;
+    padding-left: 120px;
+    margin: 0;
+    font-size: var(--body-font-size, 24px);
+    line-height: 1.5;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+#botao-avancar-intro-galeria {
+    position: absolute;
+    left: 50%;
+    top: 90%;
+    display: none;
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    border: 2px solid #fff;
+    background: #000;
+    color: #fff;
+    font-family: "Press Start 2P", cursive;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 0 #fff, 0 6px 0 #fff, 0 9px 12px rgba(255, 255, 255, 0.16);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+#botao-avancar-intro-galeria:hover {
+    transform: translate(-50%, calc(-50% - 2px));
+    background: #fff;
+    color: #000;
+    box-shadow: 0 6px 0 #fff, 0 8px 0 #fff, 0 12px 16px rgba(255, 255, 255, 0.2);
+}
+
+#botao-avancar-intro-galeria:active {
+    transform: translate(-50%, calc(-50% + 5px));
+    box-shadow: 0 1px 0 #fff, 0 2px 0 #fff, 0 3px 5px rgba(255, 255, 255, 0.12);
+}
+
 #container {
     position: fixed;
     width: 200px;
@@ -68,12 +367,11 @@ body {
     top: 50%;
     transform: translate(-50%, -50%) scale(1);
     transform-origin: center center;
-    transition:
-        left var(--final-slide-duration, 0.5s) ease-in-out,
-        transform var(--final-slide-duration, 0.5s) ease-in-out;
+    transition: none;
     pointer-events: none;
     z-index: 1;
     display: none;
+    opacity: 1;
 }
 
 #arte {
@@ -164,12 +462,118 @@ body {
     transform: translate(-50%, 5px);
     box-shadow: 0 1px 0 #fff, 0 2px 0 #fff, 0 3px 5px rgba(255, 255, 255, 0.12);
 }
+
+/* MENSAGEM INTERMEDIÁRIA DA SEGUNDA IMAGEM */
+#mensagem-segunda-imagem {
+    position: fixed;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%);
+    width: var(--text-box-width, 80vw);
+    max-height: 40vh;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    font-family: "Press Start 2P", cursive;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+    transition: opacity var(--text-fade-duration, 0.5s) linear;
+}
+
+#mensagem-segunda-imagem .texto-mensagem {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    margin: 0;
+    font-family: "Press Start 2P", cursive;
+    font-size: var(--body-font-size, 24px);
+    line-height: 1.5;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    width: 100%;
+    padding-left: 120px;
+}
+
+#personagem-segunda-imagem {
+    display: none;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+#mensagem-segunda-imagem.visivel {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#botao-continuar-segunda {
+    position: fixed;
+    left: 50%;
+    top: 90%;
+    display: none;
+    transform: translate(-50%, -50%);
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border: 2px solid #fff;
+    background: #000;
+    color: #fff;
+    font-family: "Press Start 2P", cursive;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 0 #fff, 0 6px 0 #fff, 0 9px 12px rgba(255, 255, 255, 0.16);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+#botao-continuar-segunda:hover {
+    background: #fff;
+    color: #000;
+    transform: translate(-50%, calc(-50% - 2px));
+    box-shadow: 0 6px 0 #fff, 0 8px 0 #fff, 0 12px 16px rgba(255, 255, 255, 0.2);
+}
+
+#botao-continuar-segunda:active {
+    transform: translate(-50%, calc(-50% + 5px));
+    box-shadow: 0 1px 0 #fff, 0 2px 0 #fff, 0 3px 5px rgba(255, 255, 255, 0.12);
+}
 </style>
 </head>
 
 <body>
 
 <a href="editor.html" id="botao-editor">EDITOR</a>
+<button id="botao-galeria" type="button">GALERIA</button>
+<div id="tela-galeria" aria-label="Galeria">
+    <button id="botao-voltar-galeria" type="button">VOLTAR</button>
+    <h1 id="cabecalho-galeria" style="display:none">GALERIA<span id="contagem-galeria">Obras reveladas: 0 / 0</span></h1>
+    <div id="grade-galeria" style="display:none" aria-label="Obras da galeria"></div>
+    <div id="dialogo-primeira-galeria" aria-live="polite">
+        <img id="personagem-falando-galeria" alt="">
+        <p id="texto-intro-galeria"></p>
+    </div>
+    <button id="botao-avancar-intro-galeria" type="button" aria-label="Continuar">&gt;</button>
+</div>
+
+<div id="apresentacao-obra-galeria" aria-live="polite">
+    <canvas id="imagem-apresentacao-galeria" width="20" height="20" aria-label="Obra selecionada"></canvas>
+    <section id="detalhes-apresentacao-galeria">
+        <div id="titulo-apresentacao-galeria"></div>
+        <p id="corpo-apresentacao-galeria"></p>
+        <p id="credito-apresentacao-galeria"></p>
+    </section>
+    <button id="botao-continuar-apresentacao-galeria" type="button">CONTINUAR</button>
+</div>
 
 <div id="arte-container">
     <canvas id="arte" width="20" height="20"></canvas>
@@ -180,8 +584,17 @@ body {
 <div id="texto-final"></div>
 <button id="botao-continuar" type="button">CONTINUAR</button>
 
+<div id="mensagem-segunda-imagem" aria-live="polite">
+    <img id="personagem-segunda-imagem" alt="">
+    <div class="texto-mensagem"></div>
+</div>
+<button id="botao-continuar-segunda" type="button" aria-label="Continuar para a próxima mensagem">&gt;</button>
+
 <script>
 const ARQUIVO_CONFIG_PUBLICA = "config.json";
+const MODO_DESENVOLVIMENTO = ["localhost", "127.0.0.1", "::1"].includes(location.hostname);
+const CHAVE_CONFIG_PESSOAL = "pixelmaniaConfigPessoal";
+try { localStorage.removeItem("pixelmaniaObrasDescobertas"); } catch {}
 
 const configuracaoPadrao = {
     posicao: 0,
@@ -189,9 +602,13 @@ const configuracaoPadrao = {
     posicaoFinalArte: 25,
     escalaArte: 100,
     escalaFinalArte: 100,
+    velocidadeDeslizamentoFinal: 0.5,
     velocidadeDeslizamento: 0.3,
     velocidadeDeslizamentoFinal: 0.5,
     velocidadeFadeOut: 0.5,
+    velocidadeFadeImagemRepetida: 1,
+    tamanhoObraGaleria: 180,
+    espacamentoObrasGaleria: 10,
     velocidadeClique: 0.15,
     intensidadeClique: 10,
     velocidadeFade: 0.5,
@@ -206,6 +623,23 @@ const configuracaoPadrao = {
     tamanhoCorpoTextoFinal: 24,
     tamanhoCreditoTextoFinal: 14,
     textoFinal: "",
+    dialogosSegundaImagem: [],
+    gifsDialogosSegundaImagem: [],
+    tamanhosGifsDialogosSegundaImagem: [],
+    dialogosGaleriaPrimeiraVisita: [],
+    gifsDialogosGaleriaPrimeiraVisita: [],
+    tamanhosGifsDialogosGaleriaPrimeiraVisita: [],
+    gifsPersonagensGaleria: [],
+    gifSegundaImagem: "",
+    gifGaleriaPrimeiraVisita: "",
+    textoSegundaImagem: "",
+    textoProximaEtapa: "",
+    textoExplicacaoGaleria: "Ol\u00e1! Bem-vindo \u00e0 galeria. Aqui voc\u00ea pode rever as pixel arts que descobriu durante o jogo. Volte sempre para encontrar novas imagens!",
+    posicaoHorizontalBotaoGaleria: 5,
+    posicaoVerticalBotaoGaleria: 5,
+    tamanhoBotaoGaleria: 100,
+    posicaoHorizontalBotaoSegundaImagem: 50,
+    posicaoVerticalBotaoSegundaImagem: 90,
     posicaoHorizontalTextoFinal: 50,
     posicaoVerticalTextoFinal: 50,
     larguraCaixaTextoFinal: 80,
@@ -218,6 +652,11 @@ let configuracao = { ...configuracaoPadrao };
 let conteudoImagemAtual = null;
 let sorteiosRealizados = 0;
 let indicesJaSorteados = [];
+let ultimoIndiceSorteado = -1;
+let imagensJaApresentadas = new Set();
+let obrasDescobertas = new Set();
+let imagemAtualDataURL = null;
+let temporizadorProximaImagem = null;
 
 const container = document.getElementById("container");
 const arteContainer = document.getElementById("arte-container");
@@ -225,7 +664,111 @@ const canvas = document.getElementById("arte");
 const ctx = canvas.getContext("2d");
 const textoFinal = document.getElementById("texto-final");
 const botaoContinuar = document.getElementById("botao-continuar");
+const mensagemSegundaImagem = document.getElementById("mensagem-segunda-imagem");
+const textoMensagemSegunda = mensagemSegundaImagem.querySelector(".texto-mensagem");
+const personagemSegundaImagem = document.getElementById("personagem-segunda-imagem");
+const botaoContinuarSegunda = document.getElementById("botao-continuar-segunda");
+const botaoGaleria = document.getElementById("botao-galeria");
+const telaGaleria = document.getElementById("tela-galeria");
+const botaoVoltarGaleria = document.getElementById("botao-voltar-galeria");
+const dialogoPrimeiraGaleria = document.getElementById("dialogo-primeira-galeria");
+const textoIntroGaleria = document.getElementById("texto-intro-galeria");
+const personagemFalandoGaleria = document.getElementById("personagem-falando-galeria");
+const botaoAvancarIntroGaleria = document.getElementById("botao-avancar-intro-galeria");
+const gradeGaleria = document.getElementById("grade-galeria");
+const cabecalhoGaleria = document.getElementById("cabecalho-galeria");
+const contagemGaleria = document.getElementById("contagem-galeria");
+const apresentacaoObraGaleria = document.getElementById("apresentacao-obra-galeria");
+const imagemApresentacaoGaleria = document.getElementById("imagem-apresentacao-galeria");
+const detalhesApresentacaoGaleria = document.getElementById("detalhes-apresentacao-galeria");
+const tituloApresentacaoGaleria = document.getElementById("titulo-apresentacao-galeria");
+const corpoApresentacaoGaleria = document.getElementById("corpo-apresentacao-galeria");
+const creditoApresentacaoGaleria = document.getElementById("credito-apresentacao-galeria");
+const botaoContinuarApresentacaoGaleria = document.getElementById("botao-continuar-apresentacao-galeria");
+let estadoVisibilidadeJogoGaleria = null;
+let obraApresentacaoGaleriaAtiva = false;
 
+function identificadorObra(imagem) {
+    let hash = 2166136261;
+    for (let indice = 0; indice < imagem.length; indice++) {
+        hash ^= imagem.charCodeAt(indice);
+        hash = Math.imul(hash, 16777619);
+    }
+    return imagem.length + "-" + (hash >>> 0).toString(16);
+}
+
+function registrarObraDescoberta(imagem) {
+    if (!imagem) return;
+    obrasDescobertas.add(identificadorObra(imagem));
+}
+
+function atualizarGradeGaleria() {
+    gradeGaleria.replaceChildren();
+    const obrasConfiguradas = new Map(
+        (Array.isArray(configuracao.imagensColecao) ? configuracao.imagensColecao : [])
+            .filter(obra => obra && obra.imagem)
+            .map(obra => [identificadorObra(obra.imagem), obra])
+    );
+    const obras = [...obrasDescobertas]
+        .map(identificador => obrasConfiguradas.get(identificador))
+        .filter(Boolean);
+    contagemGaleria.textContent = `Obras reveladas: ${obras.length} / ${obrasConfiguradas.size}`;
+
+    for (const obra of obras) {
+        const quadro = document.createElement("button");
+        quadro.type = "button";
+        quadro.className = "obra-galeria";
+        quadro.setAttribute("aria-label", obra.titulo || "Pixel art descoberta");
+        const miniatura = document.createElement("canvas");
+        miniatura.width = 80;
+        miniatura.height = 80;
+        const imagem = new Image();
+        imagem.onload = function() {
+            const escala = Math.min(80 / imagem.naturalWidth, 80 / imagem.naturalHeight);
+            const contextoMiniatura = miniatura.getContext("2d");
+            contextoMiniatura.imageSmoothingEnabled = false;
+            const largura = imagem.naturalWidth * escala;
+            const altura = imagem.naturalHeight * escala;
+            contextoMiniatura.clearRect(0, 0, 80, 80);
+            contextoMiniatura.drawImage(imagem, (80 - largura) / 2, (80 - altura) / 2, largura, altura);
+        };
+        imagem.src = obra.imagem;
+        quadro.appendChild(miniatura);
+        quadro.addEventListener("click", function(evento) {
+            evento.stopPropagation();
+            apresentarObraDaGaleria(obra, quadro.getBoundingClientRect());
+        });
+        gradeGaleria.appendChild(quadro);
+    }
+}
+
+function mostrarGradeGaleria() {
+    dialogoPrimeiraGaleria.style.display = "none";
+    botaoAvancarIntroGaleria.style.display = "none";
+    botaoVoltarGaleria.style.display = "block";
+    cabecalhoGaleria.style.display = "block";
+    gradeGaleria.style.display = "grid";
+    gradeGaleria.style.pointerEvents = "auto";
+    gradeGaleria.style.setProperty("--gallery-item-size", (Number(configuracao.tamanhoObraGaleria) || 180) + "px");
+    gradeGaleria.style.setProperty("--gallery-item-gap", (Number(configuracao.espacamentoObrasGaleria) || 0) + "px");
+    atualizarGradeGaleria();
+}
+
+let numeroImagemNaSessao = 1;
+let mensagemSegundaImagemExibida = false;
+let aguardandoContinuarSegundaImagem = false;
+let temporizadorMensagemSegunda = null;
+let textoSegundaImagemCompleto = false;
+let botaoSegundaPressionado = false;
+let cliqueSegundaIniciadoAposTextoCompleto = false;
+let etapaMensagemSegunda = 1;
+let galeriaJaPressionada = false;
+let galeriaVisitada = false;
+let temporizadorIntroGaleria = null;
+let introGaleriaCompleta = false;
+let introGaleriaPressionada = false;
+let cliqueIntroGaleriaIniciadoCompleto = false;
+let indiceDialogoGaleria = 0;
 let pixelsBrancos = [];
 let pixelsRevelados = [];
 let quantidadeRevelada = 0;
@@ -236,10 +779,129 @@ let animacaoFadeAtiva = false;
 let temporizadorTexto = null;
 let temporizadorBotao = null;
 
+function normalizarColecaoImagens() {
+    if (!Array.isArray(configuracao.imagensColecao)) configuracao.imagensColecao = [];
+
+    // Compatibilidade com config.json antigos, que guardavam a imagem inicial separadamente.
+    if (configuracao.imagem) {
+        const indiceImagemInicial = configuracao.imagensColecao.findIndex(
+            item => item && item.imagem === configuracao.imagem
+        );
+        if (indiceImagemInicial > 0) {
+            const [imagemInicial] = configuracao.imagensColecao.splice(indiceImagemInicial, 1);
+            configuracao.imagensColecao.unshift(imagemInicial);
+        } else if (indiceImagemInicial < 0) {
+            configuracao.imagensColecao.unshift({
+                imagem: configuracao.imagem,
+                titulo: configuracao.tituloTextoFinal || "",
+                corpo: configuracao.corpoTextoFinal || configuracao.textoFinal || "",
+                credito: configuracao.creditoTextoFinal || ""
+            });
+        }
+    }
+
+    const primeira = configuracao.imagensColecao.find(item => item && item.imagem);
+    configuracao.imagem = primeira?.imagem || null;
+    configuracao.tituloTextoFinal = primeira?.titulo || "";
+    configuracao.corpoTextoFinal = primeira?.corpo || "";
+    configuracao.creditoTextoFinal = primeira?.credito || "";
+    normalizarDialogosSegundaImagem();
+    normalizarDialogosGaleria();
+}
+
+function normalizarDialogosSegundaImagem() {
+    let dialogos = Array.isArray(configuracao.dialogosSegundaImagem)
+        ? configuracao.dialogosSegundaImagem.map(texto => String(texto ?? ""))
+        : [];
+
+    if (dialogos.length === 0) {
+        dialogos = [configuracao.textoSegundaImagem, configuracao.textoProximaEtapa]
+            .map(texto => String(texto || "").trim())
+            .filter(Boolean);
+    }
+
+    configuracao.dialogosSegundaImagem = dialogos;
+    let gifs = Array.isArray(configuracao.gifsDialogosSegundaImagem)
+        ? configuracao.gifsDialogosSegundaImagem.map(gif => String(gif || ""))
+        : [];
+    if (gifs.length === 0 && configuracao.gifSegundaImagem && dialogos.length) gifs[0] = configuracao.gifSegundaImagem;
+    configuracao.gifsDialogosSegundaImagem = dialogos.map((_, indice) => gifs[indice] || "");
+    const tamanhos = Array.isArray(configuracao.tamanhosGifsDialogosSegundaImagem) ? configuracao.tamanhosGifsDialogosSegundaImagem : [];
+    configuracao.tamanhosGifsDialogosSegundaImagem = dialogos.map((_, indice) => Number(tamanhos[indice]) || 96);
+    configuracao.textoSegundaImagem = dialogos[0] || "";
+    configuracao.textoProximaEtapa = dialogos[1] || "";
+    delete configuracao.gifSegundaImagem;
+}
+
+function normalizarDialogosGaleria() {
+    let dialogos = Array.isArray(configuracao.dialogosGaleriaPrimeiraVisita)
+        ? configuracao.dialogosGaleriaPrimeiraVisita.map(texto => String(texto ?? ""))
+        : [];
+    if (dialogos.length === 0 && String(configuracao.textoExplicacaoGaleria || "").trim()) {
+        dialogos = [String(configuracao.textoExplicacaoGaleria)];
+    }
+    configuracao.dialogosGaleriaPrimeiraVisita = dialogos;
+    let gifs = Array.isArray(configuracao.gifsDialogosGaleriaPrimeiraVisita)
+        ? configuracao.gifsDialogosGaleriaPrimeiraVisita.map(gif => String(gif || ""))
+        : [];
+    if (gifs.length === 0 && configuracao.gifGaleriaPrimeiraVisita && dialogos.length) gifs[0] = configuracao.gifGaleriaPrimeiraVisita;
+    if (gifs.length === 0 && Array.isArray(configuracao.gifsPersonagensGaleria)) {
+        const legado = configuracao.gifsPersonagensGaleria.find(item => item.imagem === configuracao.personagemGaleriaSelecionado);
+        if (legado?.gif && dialogos.length) gifs[0] = legado.gif;
+    }
+    configuracao.gifsDialogosGaleriaPrimeiraVisita = dialogos.map((_, indice) => gifs[indice] || "");
+    const tamanhos = Array.isArray(configuracao.tamanhosGifsDialogosGaleriaPrimeiraVisita) ? configuracao.tamanhosGifsDialogosGaleriaPrimeiraVisita : [];
+    configuracao.tamanhosGifsDialogosGaleriaPrimeiraVisita = dialogos.map((_, indice) => Number(tamanhos[indice]) || 96);
+    configuracao.textoExplicacaoGaleria = dialogos[0] || "";
+    delete configuracao.gifGaleriaPrimeiraVisita;
+    configuracao.gifsPersonagensGaleria = [];
+    delete configuracao.personagemGaleriaSelecionado;
+    delete configuracao.personagemSegundaImagem;
+}
+
+function obterDialogosComGif(chaveDialogos, chaveGifs, chaveTamanhos) {
+    const dialogos = Array.isArray(configuracao[chaveDialogos]) ? configuracao[chaveDialogos] : [];
+    const gifs = Array.isArray(configuracao[chaveGifs]) ? configuracao[chaveGifs] : [];
+    const tamanhos = Array.isArray(configuracao[chaveTamanhos]) ? configuracao[chaveTamanhos] : [];
+    return dialogos.map((texto, indice) => ({
+        texto: String(texto || "").trim(),
+        gif: String(gifs[indice] || ""),
+        tamanho: Number(tamanhos[indice]) || 96
+    })).filter(item => item.texto);
+}
+
+function atualizarImagemPersonagemDialogo(elemento, gif, tamanho = 96) {
+    if (!gif) {
+        elemento.removeAttribute("src");
+        elemento.style.display = "none";
+        return;
+    }
+    elemento.src = gif;
+    elemento.alt = "Personagem falando";
+    elemento.style.width = tamanho + "px";
+    elemento.style.height = tamanho + "px";
+    elemento.style.display = "block";
+}
+
 async function carregarConfiguracao() {
+    // No Live Server, o jogo acompanha as configurações salvas pelo editor.
+    // No GitHub Pages, usa exclusivamente o config.json publicado.
+    if (MODO_DESENVOLVIMENTO) {
+        try {
+            const dadosLocais = JSON.parse(
+                localStorage.getItem(CHAVE_CONFIG_PESSOAL) || "null"
+            );
+            if (dadosLocais && typeof dadosLocais === "object" && !Array.isArray(dadosLocais)) {
+                configuracao = { ...configuracaoPadrao, ...dadosLocais };
+                normalizarColecaoImagens();
+                return;
+            }
+        } catch (erro) {
+            console.warn("Não foi possível ler as configurações locais do editor.", erro);
+        }
+    }
+
     try {
-        // O jogo usa exclusivamente a configuração publicada no GitHub.
-        // O parâmetro único e o cache "no-store" impedem reutilizar uma cópia antiga.
         const resposta = await fetch(ARQUIVO_CONFIG_PUBLICA + "?v=" + Date.now(), {
             cache: "no-store"
         });
@@ -254,14 +916,13 @@ async function carregarConfiguracao() {
             throw new Error("O arquivo config.json não contém um objeto de configurações válido.");
         }
 
-        configuracao = {
-            ...configuracaoPadrao,
-            ...configuracaoPublicada
-        };
+        configuracao = { ...configuracaoPadrao, ...configuracaoPublicada };
     } catch (erro) {
         console.error("Falha ao carregar config.json. O jogo usará as configurações padrão.", erro);
         configuracao = { ...configuracaoPadrao };
     }
+
+    normalizarColecaoImagens();
 }
 
 function aplicarConfiguracao() {
@@ -295,13 +956,16 @@ function aplicarConfiguracao() {
         configuracao.velocidadeFadeTextoFinal + "s"
     );
 
-    if (!jaDeslizou) {
-        container.style.left = "50%";
-    }
+    container.style.left = jaDeslizou
+        ? configuracao.posicao + "%"
+        : "50%";
 
-    if (!movimentoFinalIniciado) {
+    if (movimentoFinalIniciado) {
+        arteContainer.style.left = configuracao.posicaoFinalArte + "%";
+        arteContainer.style.transform =
+            `translate(-50%, -50%) scale(${configuracao.escalaFinalArte / 100})`;
+    } else {
         arteContainer.style.left = configuracao.posicaoArte + "%";
-
         arteContainer.style.transform =
             `translate(-50%, -50%) scale(${configuracao.escalaArte / 100})`;
     }
@@ -345,6 +1009,15 @@ function atualizarTextoFinal() {
     textoFinal.style.setProperty("--text-top", configuracao.posicaoVerticalTextoFinal + "%");
     botaoContinuar.style.left = configuracao.posicaoHorizontalTextoFinal + "%";
     botaoContinuar.style.top = `calc(${configuracao.posicaoVerticalTextoFinal}% + ${configuracao.alturaCaixaTextoFinal / 2}vh + 20px)`;
+    botaoContinuarSegunda.style.left = configuracao.posicaoHorizontalBotaoSegundaImagem + "%";
+    botaoContinuarSegunda.style.top = configuracao.posicaoVerticalBotaoSegundaImagem + "%";
+    botaoAvancarIntroGaleria.style.left = configuracao.posicaoHorizontalBotaoSegundaImagem + "%";
+    botaoAvancarIntroGaleria.style.top = configuracao.posicaoVerticalBotaoSegundaImagem + "%";
+    botaoGaleria.style.left = configuracao.posicaoHorizontalBotaoGaleria + "%";
+    botaoGaleria.style.top = configuracao.posicaoVerticalBotaoGaleria + "%";
+    botaoGaleria.style.setProperty("--gallery-scale", configuracao.tamanhoBotaoGaleria / 100);
+    gradeGaleria.style.setProperty("--gallery-item-size", (Number(configuracao.tamanhoObraGaleria) || 180) + "px");
+    gradeGaleria.style.setProperty("--gallery-item-gap", (Number(configuracao.espacamentoObrasGaleria) || 0) + "px");
 }
 
 function animarClique() {
@@ -370,6 +1043,15 @@ function embaralhar(array) {
 }
 
 function carregarImagem(dataURL, preservarPosicaoQuadrado = false) {
+    imagemAtualDataURL = dataURL;
+
+    clearTimeout(temporizadorProximaImagem);
+    temporizadorProximaImagem = null;
+
+    // Desativa as transições da imagem anterior
+    arteContainer.style.transition = "none";
+
+    arteContainer.style.opacity = "1";
     pixelsBrancos = [];
     pixelsRevelados = [];
     quantidadeRevelada = 0;
@@ -385,6 +1067,7 @@ function carregarImagem(dataURL, preservarPosicaoQuadrado = false) {
 
     textoFinal.style.transition = "none";
     textoFinal.style.opacity = "0";
+    textoFinal.style.pointerEvents = "none";
     botaoContinuar.style.display = "none";
     botaoContinuar.style.opacity = "0";
     void textoFinal.offsetWidth;
@@ -463,6 +1146,7 @@ function carregarImagem(dataURL, preservarPosicaoQuadrado = false) {
     imagem.src = dataURL;
 }
 
+
 function desenharPixels() {
     ctx.clearRect(0, 0, 20, 20);
 
@@ -497,6 +1181,51 @@ function desenharPixels() {
     }
 }
 
+function digitarMensagemSegunda(mensagem) {
+    textoMensagemSegunda.textContent = "";
+    const caracteres = Array.from(mensagem);
+    let indiceCaractere = 0;
+    textoSegundaImagemCompleto = false;
+
+    clearTimeout(temporizadorMensagemSegunda);
+    function revelarProximoCaractere() {
+        if (indiceCaractere >= caracteres.length) {
+            temporizadorMensagemSegunda = null;
+            textoSegundaImagemCompleto = true;
+            return;
+        }
+
+        textoMensagemSegunda.textContent += caracteres[indiceCaractere];
+        indiceCaractere++;
+        temporizadorMensagemSegunda = setTimeout(
+            revelarProximoCaractere,
+            botaoSegundaPressionado ? 5 : 35
+        );
+    }
+    temporizadorMensagemSegunda = setTimeout(revelarProximoCaractere, 35);
+}
+
+function mostrarMensagemSegundaImagem() {
+    if (numeroImagemNaSessao !== 2) return;
+    if (mensagemSegundaImagemExibida) return;
+
+    const dialogos = obterDialogosComGif("dialogosSegundaImagem", "gifsDialogosSegundaImagem", "tamanhosGifsDialogosSegundaImagem");
+    const mensagem = dialogos[0];
+
+    if (!mensagem) return;
+
+    mensagemSegundaImagemExibida = true;
+    aguardandoContinuarSegundaImagem = true;
+    etapaMensagemSegunda = 0;
+    atualizarImagemPersonagemDialogo(personagemSegundaImagem, mensagem.gif, mensagem.tamanho);
+    digitarMensagemSegunda(mensagem.texto);
+
+    mensagemSegundaImagem.classList.add("visivel");
+    botaoContinuarSegunda.style.display = "flex";
+
+    console.log("Mensagem intermediária da segunda imagem exibida.");
+}
+
 function revelarPixels() {
     if (!imagemCarregada) return;
 
@@ -529,9 +1258,16 @@ function revelarPixels() {
         requestAnimationFrame(desenharPixels);
     }
 
-    console.log(
+        console.log(
         `Pixels revelados: ${quantidadeRevelada}/${pixelsBrancos.length}`
     );
+
+    if (
+        numeroImagemNaSessao === 2 &&
+        quantidadeRevelada >= 3
+    ) {
+        mostrarMensagemSegundaImagem();
+    }
 }
 
 function imagemConcluida() {
@@ -539,12 +1275,53 @@ function imagemConcluida() {
         quantidadeRevelada >= pixelsBrancos.length;
 }
 
+
+
 function iniciarMovimentoFinal() {
     if (!imagemConcluida()) return;
     if (movimentoFinalIniciado) return;
 
     movimentoFinalIniciado = true;
 
+    // Verifica se esta imagem já teve sua primeira aparição.
+    const jaFoiApresentada = imagensJaApresentadas.has(imagemAtualDataURL);
+
+    // Registra a imagem como apresentada.
+    imagensJaApresentadas.add(imagemAtualDataURL);
+    registrarObraDescoberta(imagemAtualDataURL);
+
+    // Se já apareceu antes, faz apenas fade out e passa para a próxima.
+    if (jaFoiApresentada) {
+        console.log("Imagem repetida: iniciando fade out.");
+
+        const tempoFade = Math.max(
+            0,
+            Number(configuracao.velocidadeFadeImagemRepetida) || 0
+        ) * 1000;
+
+        arteContainer.style.transition = `opacity ${tempoFade / 1000}s linear`;
+        arteContainer.style.opacity = "0";
+
+        temporizadorProximaImagem = setTimeout(function() {
+            const haOutraImagem = configuracao.imagensColecao.some(
+                item => item && item.imagem && item.imagem !== imagemAtualDataURL
+            );
+
+            if (haOutraImagem) {
+                reiniciarParaNovaImagem();
+            }
+        }, tempoFade);
+
+        return;
+    }
+
+    arteContainer.style.transition = `
+        left var(--final-slide-duration, 0.5s) ease-in-out,
+        transform var(--final-slide-duration, 0.5s) ease-in-out,
+        opacity var(--fade-out-duration, 0.5s) linear
+    `;
+
+    // Primeira aparição: mantém o comportamento original.
     arteContainer.style.left =
         configuracao.posicaoFinalArte + "%";
 
@@ -553,7 +1330,7 @@ function iniciarMovimentoFinal() {
 
     container.style.opacity = "0";
 
-    console.log("Movimento final e fade out iniciados.");
+    console.log("Primeira aparição: movimento final iniciado.");
 
     const tempoArte =
         configuracao.velocidadeDeslizamentoFinal * 1000;
@@ -565,54 +1342,84 @@ function iniciarMovimentoFinal() {
 
     temporizadorTexto = setTimeout(function() {
         const conteudo = conteudoImagemAtual || configuracao;
+
         const textosAtuais = [
             conteudo.tituloTextoFinal || conteudo.titulo,
             conteudo.corpoTextoFinal || conteudo.corpo || conteudo.textoFinal,
             conteudo.creditoTextoFinal || conteudo.credito
         ];
+
         if (!textosAtuais.some(texto => texto && texto.trim() !== "")) return;
 
         atualizarTextoFinal();
         textoFinal.style.opacity = "1";
+        textoFinal.style.pointerEvents = "auto";
 
         console.log("Texto final exibido.");
 
-        const esperaBotao = Math.max(0, Number(configuracao.esperaBotaoFinal) || 0) * 1000;
+        const esperaBotao =
+            Math.max(0, Number(configuracao.esperaBotaoFinal) || 0) * 1000;
+
         temporizadorBotao = setTimeout(function() {
             botaoContinuar.style.display = "block";
+
             requestAnimationFrame(() => {
                 botaoContinuar.style.opacity = "1";
             });
         }, configuracao.velocidadeFadeTextoFinal * 1000 + esperaBotao);
+
     }, espera);
 }
 
 function escolherProximaImagem() {
+        numeroImagemNaSessao++;
     const colecao = Array.isArray(configuracao.imagensColecao)
         ? configuracao.imagensColecao.filter(item => item && item.imagem)
         : [];
 
     if (colecao.length === 0) {
-        // Sem coleção cadastrada, mantém o comportamento anterior: reinicia a imagem fixa.
         conteudoImagemAtual = configuracao;
         carregarImagem(configuracao.imagem, true);
         return;
     }
 
-    let indiceEscolhido;
+    // Evita repetir a imagem imediatamente anterior.
+    let disponiveis = colecao
+        .map((_, indice) => indice)
+        .filter(indice => indice !== ultimoIndiceSorteado);
 
-    if (sorteiosRealizados < 3 && indicesJaSorteados.length < colecao.length) {
-        const disponiveis = colecao
-            .map((_, indice) => indice)
-            .filter(indice => !indicesJaSorteados.includes(indice));
-        indiceEscolhido = disponiveis[Math.floor(Math.random() * disponiveis.length)];
+    // Enquanto não houver três imagens diferentes apresentadas,
+    // prioriza imagens que ainda não apareceram.
+    const limiteIneditas = Math.min(4, colecao.length);
+
+    if (indicesJaSorteados.length < limiteIneditas) {
+        const ineditas = disponiveis.filter(
+            indice => !indicesJaSorteados.includes(indice)
+        );
+
+        if (ineditas.length > 0) {
+            disponiveis = ineditas;
+        }
+    }
+
+    // Sorteia entre as opções disponíveis.
+    const indiceEscolhido = disponiveis.length > 0
+        ? disponiveis[Math.floor(Math.random() * disponiveis.length)]
+        : 0;
+
+    ultimoIndiceSorteado = indiceEscolhido;
+
+    if (
+        indicesJaSorteados.length < limiteIneditas &&
+        !indicesJaSorteados.includes(indiceEscolhido)
+    ) {
         indicesJaSorteados.push(indiceEscolhido);
-    } else {
-        indiceEscolhido = Math.floor(Math.random() * colecao.length);
     }
 
     sorteiosRealizados++;
+
     const escolhida = colecao[indiceEscolhido];
+
     conteudoImagemAtual = {
         titulo: escolhida.titulo || "",
         corpo: escolhida.corpo || "",
@@ -631,6 +1438,308 @@ function reiniciarParaNovaImagem() {
     escolherProximaImagem();
 }
 
+function ocultarElementosJogoParaGaleria() {
+    if (estadoVisibilidadeJogoGaleria) return;
+    const elementos = [container, arteContainer, textoFinal, botaoContinuar, botaoContinuarSegunda, botaoGaleria, mensagemSegundaImagem];
+    estadoVisibilidadeJogoGaleria = elementos.map(elemento => ({ elemento, visibilidade: elemento.style.visibility }));
+    elementos.forEach(elemento => { elemento.style.visibility = "hidden"; });
+}
+
+function restaurarElementosJogoDaGaleria() {
+    if (!estadoVisibilidadeJogoGaleria) return;
+    estadoVisibilidadeJogoGaleria.forEach(({ elemento, visibilidade }) => {
+        elemento.style.visibility = visibilidade;
+    });
+    estadoVisibilidadeJogoGaleria = null;
+}
+
+function preencherDetalhesDaObraGaleria(obra) {
+    tituloApresentacaoGaleria.textContent = obra.titulo || "";
+    corpoApresentacaoGaleria.textContent = obra.corpo || "";
+    creditoApresentacaoGaleria.textContent = obra.credito || "";
+    tituloApresentacaoGaleria.style.display = obra.titulo ? "block" : "none";
+    corpoApresentacaoGaleria.style.display = obra.corpo ? "block" : "none";
+    creditoApresentacaoGaleria.style.display = obra.credito ? "block" : "none";
+    apresentacaoObraGaleria.style.setProperty("--title-font-size", (configuracao.tamanhoTituloTextoFinal || 36) + "px");
+    apresentacaoObraGaleria.style.setProperty("--body-font-size", (configuracao.tamanhoCorpoTextoFinal || 24) + "px");
+    apresentacaoObraGaleria.style.setProperty("--credit-font-size", (configuracao.tamanhoCreditoTextoFinal || 14) + "px");
+    apresentacaoObraGaleria.style.setProperty("--text-fade-duration", (Number(configuracao.velocidadeFadeTextoFinal) || 0.5) + "s");
+    apresentacaoObraGaleria.style.setProperty("--text-left", configuracao.posicaoHorizontalTextoFinal + "%");
+    apresentacaoObraGaleria.style.setProperty("--text-top", configuracao.posicaoVerticalTextoFinal + "%");
+    apresentacaoObraGaleria.style.setProperty("--text-box-width", configuracao.larguraCaixaTextoFinal + "vw");
+    apresentacaoObraGaleria.style.setProperty("--text-box-height", configuracao.alturaCaixaTextoFinal + "vh");
+}
+
+function desenharObraReveladaNaGaleria(obra) {
+    return new Promise(resolve => {
+        const original = new Image();
+        original.onload = function() {
+            const miniCanvas = document.createElement("canvas");
+            miniCanvas.width = 20;
+            miniCanvas.height = 20;
+            const miniContext = miniCanvas.getContext("2d");
+            miniContext.clearRect(0, 0, 20, 20);
+            miniContext.drawImage(original, 0, 0, 20, 20);
+            const dados = miniContext.getImageData(0, 0, 20, 20).data;
+            const contexto = imagemApresentacaoGaleria.getContext("2d");
+            contexto.clearRect(0, 0, 20, 20);
+            contexto.fillStyle = "#fff";
+            for (let indice = 0; indice < 400; indice++) {
+                const pixel = indice * 4;
+                const brilho = (dados[pixel] + dados[pixel + 1] + dados[pixel + 2]) / 3;
+                if (dados[pixel + 3] > 0 && brilho > 127) {
+                    contexto.fillRect(indice % 20, Math.floor(indice / 20), 1, 1);
+                }
+            }
+            resolve();
+        };
+        original.onerror = resolve;
+        original.src = obra.imagem;
+    });
+}
+
+async function apresentarObraDaGaleria(obra, retanguloInicial) {
+    if (apresentacaoObraGaleria.style.display === "block") return;
+    obraApresentacaoGaleriaAtiva = true;
+    botaoContinuarApresentacaoGaleria.disabled = false;
+    preencherDetalhesDaObraGaleria(obra);
+    ocultarElementosJogoParaGaleria();
+    imagemApresentacaoGaleria.style.transition = "none";
+    imagemApresentacaoGaleria.style.left = (retanguloInicial.left + retanguloInicial.width / 2) + "px";
+    imagemApresentacaoGaleria.style.top = (retanguloInicial.top + retanguloInicial.height / 2) + "px";
+    imagemApresentacaoGaleria.style.width = retanguloInicial.width + "px";
+    imagemApresentacaoGaleria.style.height = retanguloInicial.height + "px";
+    imagemApresentacaoGaleria.style.transform = "translate(-50%, -50%)";
+    imagemApresentacaoGaleria.style.opacity = "1";
+    detalhesApresentacaoGaleria.style.opacity = "0";
+    detalhesApresentacaoGaleria.style.pointerEvents = "none";
+    botaoContinuarApresentacaoGaleria.style.opacity = "0";
+    botaoContinuarApresentacaoGaleria.disabled = true;
+    apresentacaoObraGaleria.classList.remove("ativa");
+    apresentacaoObraGaleria.style.display = "block";
+    telaGaleria.style.pointerEvents = "none";
+    telaGaleria.style.transition = "opacity 0.5s linear";
+    telaGaleria.style.opacity = "1";
+    void imagemApresentacaoGaleria.offsetWidth;
+
+    const duracao = Math.max(0.01, Number(configuracao.velocidadeDeslizamentoFinal) || 0.5);
+    const tamanhoFinal = 200 * (Number(configuracao.escalaFinalArte) || 100) / 100;
+    const centroX = window.innerWidth * (Number(configuracao.posicaoFinalArte) || 0) / 100;
+    await desenharObraReveladaNaGaleria(obra);
+
+    telaGaleria.style.opacity = "0";
+    detalhesApresentacaoGaleria.style.opacity = "1";
+    detalhesApresentacaoGaleria.style.pointerEvents = "auto";
+    botaoContinuarApresentacaoGaleria.style.opacity = "1";
+    const centroFinalY = window.innerHeight / 2;
+    const animacaoObra = imagemApresentacaoGaleria.animate([
+        {
+            left: (retanguloInicial.left + retanguloInicial.width / 2) + "px",
+            top: (retanguloInicial.top + retanguloInicial.height / 2) + "px",
+            width: retanguloInicial.width + "px",
+            height: retanguloInicial.height + "px"
+        },
+        {
+            left: centroX + "px",
+            top: centroFinalY + "px",
+            width: tamanhoFinal + "px",
+            height: tamanhoFinal + "px"
+        }
+    ], {
+        duration: duracao * 1000,
+        easing: "ease-in-out",
+        fill: "forwards"
+    });
+
+    const espera = Math.max(duracao, Number(configuracao.velocidadeFadeOut) || 0.5) * 1000;
+    await Promise.all([
+        animacaoObra.finished,
+        new Promise(resolve => setTimeout(resolve, espera))
+    ]);
+    imagemApresentacaoGaleria.style.left = centroX + "px";
+    imagemApresentacaoGaleria.style.top = centroFinalY + "px";
+    imagemApresentacaoGaleria.style.width = tamanhoFinal + "px";
+    imagemApresentacaoGaleria.style.height = tamanhoFinal + "px";
+    animacaoObra.cancel();
+    telaGaleria.style.display = "none";
+    apresentacaoObraGaleria.classList.add("ativa");
+    botaoContinuarApresentacaoGaleria.disabled = false;
+}
+
+function voltarParaGradeGaleria() {
+    if (!obraApresentacaoGaleriaAtiva) return;
+    botaoContinuarApresentacaoGaleria.disabled = true;
+    botaoContinuarApresentacaoGaleria.style.opacity = "0";
+    detalhesApresentacaoGaleria.style.opacity = "0";
+    detalhesApresentacaoGaleria.style.pointerEvents = "none";
+    telaGaleria.style.display = "block";
+    telaGaleria.style.opacity = "0";
+    void telaGaleria.offsetWidth;
+    const duracao = Math.max(0.01, Number(configuracao.velocidadeFadeTextoFinal) || 0.5);
+    imagemApresentacaoGaleria.style.transition = `opacity ${duracao}s linear`;
+    telaGaleria.style.opacity = "1";
+    imagemApresentacaoGaleria.style.opacity = "0";
+    setTimeout(() => {
+        apresentacaoObraGaleria.style.display = "none";
+        apresentacaoObraGaleria.classList.remove("ativa");
+        const contexto = imagemApresentacaoGaleria.getContext("2d");
+        contexto.clearRect(0, 0, 20, 20);
+        imagemApresentacaoGaleria.style.opacity = "1";
+        obraApresentacaoGaleriaAtiva = false;
+        botaoContinuarApresentacaoGaleria.disabled = false;
+        telaGaleria.style.pointerEvents = "auto";
+    }, duracao * 1000);
+}
+
+function continuarDaMensagemSegunda() {
+    if (!mensagemSegundaImagem.classList.contains("visivel")) return;
+    clearTimeout(temporizadorMensagemSegunda);
+    temporizadorMensagemSegunda = null;
+    botaoSegundaPressionado = false;
+    mensagemSegundaImagem.classList.remove("visivel");
+    botaoContinuarSegunda.style.display = "none";
+    aguardandoContinuarSegundaImagem = false;
+    if (imagemConcluida()) iniciarMovimentoFinal();
+}
+
+botaoContinuarSegunda.addEventListener("pointerdown", function() {
+    botaoSegundaPressionado = true;
+    cliqueSegundaIniciadoAposTextoCompleto = textoSegundaImagemCompleto;
+});
+function liberarBotaoSegunda() { botaoSegundaPressionado = false; }
+botaoContinuarSegunda.addEventListener("pointerup", liberarBotaoSegunda);
+botaoContinuarSegunda.addEventListener("pointercancel", liberarBotaoSegunda);
+window.addEventListener("pointerup", liberarBotaoSegunda);
+
+botaoContinuarSegunda.addEventListener("click", function(evento) {
+    evento.stopPropagation();
+    if (!textoSegundaImagemCompleto || (!cliqueSegundaIniciadoAposTextoCompleto && evento.detail !== 0)) return;
+    cliqueSegundaIniciadoAposTextoCompleto = false;
+    const dialogos = obterDialogosComGif("dialogosSegundaImagem", "gifsDialogosSegundaImagem", "tamanhosGifsDialogosSegundaImagem");
+    const proximaMensagem = dialogos[etapaMensagemSegunda + 1];
+    if (proximaMensagem) {
+        etapaMensagemSegunda++;
+        atualizarImagemPersonagemDialogo(personagemSegundaImagem, proximaMensagem.gif, proximaMensagem.tamanho);
+        digitarMensagemSegunda(proximaMensagem.texto);
+        return;
+    }
+    botaoGaleria.style.display = "block";
+    if (!galeriaJaPressionada) botaoGaleria.classList.add("pulsando");
+    continuarDaMensagemSegunda();
+    return;
+
+    if (!textoSegundaImagemCompleto) return;
+
+    clearInterval(temporizadorMensagemSegunda);
+    temporizadorMensagemSegunda = null;
+    mensagemSegundaImagem.classList.remove("visivel");
+    botaoContinuarSegunda.style.display = "none";
+    aguardandoContinuarSegundaImagem = false;
+
+    // Se a imagem já estiver completa, libera o movimento final.
+    if (imagemConcluida()) {
+        iniciarMovimentoFinal();
+    }
+});
+
+function pararPulsoGaleria() {
+    if (galeriaJaPressionada) return;
+    galeriaJaPressionada = true;
+    botaoGaleria.classList.remove("pulsando");
+}
+
+botaoGaleria.addEventListener("pointerdown", pararPulsoGaleria);
+botaoGaleria.addEventListener("click", pararPulsoGaleria);
+function abrirGaleria(evento) {
+    evento.stopPropagation();
+    telaGaleria.style.display = "block";
+
+    if (galeriaVisitada) {
+        mostrarGradeGaleria();
+        return;
+    }
+
+    galeriaVisitada = true;
+    botaoVoltarGaleria.style.display = "none";
+    cabecalhoGaleria.style.display = "block";
+    gradeGaleria.style.display = "grid";
+    gradeGaleria.style.pointerEvents = "none";
+    gradeGaleria.style.setProperty("--gallery-item-size", (Number(configuracao.tamanhoObraGaleria) || 180) + "px");
+    gradeGaleria.style.setProperty("--gallery-item-gap", (Number(configuracao.espacamentoObrasGaleria) || 0) + "px");
+    atualizarGradeGaleria();
+    dialogoPrimeiraGaleria.style.display = "block";
+    textoIntroGaleria.textContent = "";
+    introGaleriaPressionada = false;
+    cliqueIntroGaleriaIniciadoCompleto = false;
+
+    const dialogos = obterDialogosComGif("dialogosGaleriaPrimeiraVisita", "gifsDialogosGaleriaPrimeiraVisita", "tamanhosGifsDialogosGaleriaPrimeiraVisita");
+    if (dialogos.length === 0) {
+        mostrarGradeGaleria();
+        return;
+    }
+
+    indiceDialogoGaleria = 0;
+    atualizarImagemPersonagemDialogo(personagemFalandoGaleria, dialogos[0].gif, dialogos[0].tamanho);
+    digitarIntroGaleria(dialogos[0].texto);
+    botaoAvancarIntroGaleria.style.display = "flex";
+}
+
+function digitarIntroGaleria(fala) {
+    textoIntroGaleria.textContent = "";
+    introGaleriaCompleta = false;
+    const caracteres = Array.from(fala);
+    let indice = 0;
+    clearTimeout(temporizadorIntroGaleria);
+    function revelarCaractereIntro() {
+        if (indice >= caracteres.length) {
+            temporizadorIntroGaleria = null;
+            introGaleriaCompleta = true;
+            return;
+        }
+        textoIntroGaleria.textContent += caracteres[indice++];
+        temporizadorIntroGaleria = setTimeout(
+            revelarCaractereIntro,
+            introGaleriaPressionada ? 5 : 35
+        );
+    }
+    temporizadorIntroGaleria = setTimeout(revelarCaractereIntro, 35);
+}
+
+botaoGaleria.addEventListener("click", abrirGaleria);
+botaoVoltarGaleria.addEventListener("click", function(evento) {
+    evento.stopPropagation();
+    telaGaleria.style.display = "none";
+    restaurarElementosJogoDaGaleria();
+});
+
+botaoContinuarApresentacaoGaleria.addEventListener("click", function(evento) {
+    evento.stopPropagation();
+    voltarParaGradeGaleria();
+});
+
+botaoAvancarIntroGaleria.addEventListener("pointerdown", function() {
+    introGaleriaPressionada = true;
+    cliqueIntroGaleriaIniciadoCompleto = introGaleriaCompleta;
+});
+function liberarBotaoIntroGaleria() { introGaleriaPressionada = false; }
+botaoAvancarIntroGaleria.addEventListener("pointerup", liberarBotaoIntroGaleria);
+botaoAvancarIntroGaleria.addEventListener("pointercancel", liberarBotaoIntroGaleria);
+window.addEventListener("pointerup", liberarBotaoIntroGaleria);
+botaoAvancarIntroGaleria.addEventListener("click", function(evento) {
+    evento.stopPropagation();
+    if (!introGaleriaCompleta || (!cliqueIntroGaleriaIniciadoCompleto && evento.detail !== 0)) return;
+    cliqueIntroGaleriaIniciadoCompleto = false;
+    const dialogos = obterDialogosComGif("dialogosGaleriaPrimeiraVisita", "gifsDialogosGaleriaPrimeiraVisita", "tamanhosGifsDialogosGaleriaPrimeiraVisita");
+    const proximaFala = dialogos[indiceDialogoGaleria + 1];
+    if (proximaFala) {
+        indiceDialogoGaleria++;
+        atualizarImagemPersonagemDialogo(personagemFalandoGaleria, proximaFala.gif, proximaFala.tamanho);
+        digitarIntroGaleria(proximaFala.texto);
+        return;
+    }
+    mostrarGradeGaleria();
+});
+
 botaoContinuar.addEventListener("click", function(evento) {
     evento.stopPropagation();
     reiniciarParaNovaImagem();
@@ -638,7 +1747,7 @@ botaoContinuar.addEventListener("click", function(evento) {
 
 container.addEventListener("click", function(evento) {
     evento.stopPropagation();
-
+    if (aguardandoContinuarSegundaImagem) return;
     if (imagemConcluida()) {
         iniciarMovimentoFinal();
         return;
@@ -650,6 +1759,7 @@ container.addEventListener("click", function(evento) {
 });
 
 document.addEventListener("click", function(evento) {
+    if (aguardandoContinuarSegundaImagem) return;
     if (evento.target.closest("#botao-editor, #botao-continuar")) {
         return;
     }
@@ -659,13 +1769,61 @@ document.addEventListener("click", function(evento) {
     }
 });
 
+// Atualiza o jogo automaticamente quando o editor salva uma alteração em outra aba.
+window.addEventListener("storage", function(evento) {
+    if (!MODO_DESENVOLVIMENTO || evento.key !== CHAVE_CONFIG_PESSOAL || !evento.newValue) return;
+
+    try {
+        const novaConfiguracao = JSON.parse(evento.newValue);
+        if (!novaConfiguracao || typeof novaConfiguracao !== "object" || Array.isArray(novaConfiguracao)) return;
+
+        const imagemAtual = imagemAtualDataURL || configuracao.imagem;
+        configuracao = { ...configuracaoPadrao, ...novaConfiguracao };
+        normalizarColecaoImagens();
+
+        // Atualiza os textos da arte que já está na tela, sem reiniciar seu progresso.
+        const versaoAtualizada = configuracao.imagensColecao.find(
+            item => item && item.imagem === imagemAtual
+        );
+        if (versaoAtualizada) {
+            conteudoImagemAtual = versaoAtualizada;
+        } else if (imagemAtual !== configuracao.imagem) {
+            const primeira = configuracao.imagensColecao.find(item => item && item.imagem);
+            conteudoImagemAtual = primeira || configuracao;
+            carregarImagem(primeira ? primeira.imagem : configuracao.imagem, jaDeslizou);
+        } else {
+            conteudoImagemAtual = configuracao.imagensColecao[0] || configuracao;
+        }
+        aplicarConfiguracao();
+    } catch (erro) {
+        console.warn("Não foi possível aplicar a atualização ao vivo do editor.", erro);
+    }
+});
+
 carregarConfiguracao().then(function() {
     if (!Array.isArray(configuracao.imagensColecao)) configuracao.imagensColecao = [];
-    conteudoImagemAtual = configuracao;
     sorteiosRealizados = 0;
     indicesJaSorteados = [];
     aplicarConfiguracao();
-    carregarImagem(configuracao.imagem);
+
+    const colecaoInicial = configuracao.imagensColecao.filter(
+    item => item && item.imagem
+);
+
+const primeira = colecaoInicial[0];
+
+if (primeira) {
+    conteudoImagemAtual = primeira;
+
+    // Registra a primeira imagem como já sorteada.
+    indicesJaSorteados = [0];
+    ultimoIndiceSorteado = 0;
+
+    carregarImagem(primeira.imagem);
+    } else {
+        conteudoImagemAtual = configuracao;
+        carregarImagem(configuracao.imagem);
+    }
 });
 </script>
 
