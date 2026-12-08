@@ -30,7 +30,7 @@
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAGpJREFUOI1jYBjsgBGf5P////+jKGZkxKseL0A3DJcYOmAix2CKDCQVsBByDanhhuFCRigg04GYsYzsSnSDKYp1YiKDpAgjVjHVDSU1WeHVgDVVUGIoRVkR2WB8rqZtTsEF8BUUFHt76AMAV1BP5DZDahEAAAAASUVORK5CYII=",
-      "titulo": "No tempo dos imbu",
+      "titulo": "Imbu",
       "corpo": "Nunca vi imbu ser tão gostoso.",
       "credito": "- Ilustracella"
     },
@@ -68,6 +68,36 @@
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAFtJREFUOI3NlEEKACAIBLX//3m7RERYlsbS3IxlLItEfke9AAD0sKqbP5ZZdUp2Ki3hjizhlsgMubdsST14O0RjlI5r17KbOt1gB/cdyjS/Z7JVbcE7cvS3eU4FdD9jtF5x+c4AAAAASUVORK5CYII=",
       "titulo": "Boneco palito",
       "corpo": "Famoso pela sua atuação em diversas animações em Flash ",
+      "credito": "- Grydüz"
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAGhJREFUOI3tk7EKACEMQxO5///l3uKBeGnN4OBgNjF5hZQCV8eJ1WdEBACQ5PiWoO55XNgcnH2lomuL7zgYRxNERwr2gwwZWfAKquBfpqlJ1uaSwS0zudAlMIOqRcg+q2nupbidX3l6ARbVb9cggkohAAAAAElFTkSuQmCC",
+      "titulo": "<3",
+      "corpo": "Por anos, matemáticos debateram se existe algum número menor que três. Por mais incrível que pareça, a resposta é: sim.",
+      "credito": "- Grydüz"
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAD5JREFUOI1j/P///38GKgIWYhUyMjIyElLz/////0wUOwkNjBo4aiAZgIWBhERLjIGD38ujBo4EAxmpXQUAANEgECM4qBTBAAAAAElFTkSuQmCC",
+      "titulo": "Tabuleiro",
+      "corpo": "É um tabuleiro de xadrez para principiantes.",
+      "credito": "- Grydüz"
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJFJREFUOI3tk7sWgDAMQsX//2dcTI1IYhePDmZs4ebVLsvXA90lSVoTUPrsRYAqX+RxYIiwBc2AcQdKptBfxpDBIMkOpIlIRkUWvOqBtlEko+oj1jDoxV455DyS6OxHJ6heB4DRXhZEu5XnNEMVKbSCZf/Ycgd17VlYnoVuu/gkNlHa/EMP2wj78o4q5zL/8W5sprqOAEccSjQAAAAASUVORK5CYII=",
+      "titulo": "Olho",
+      "corpo": "É a janela da alma.",
+      "credito": "- Grydüz"
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJNJREFUOI2dkzkOwDAIBAHl/1/eNImEEcthqsTgYXyJDAMAJnW6BalqOYcmK6MKahtYZ5caZrAIAgAGt1h4Y5UabmHMMt3DG7MDuL0aLZDB8AWbnOWMTfDj01ciImLeaLrUqpl5kE/eNKLdJ0v0dYcIK/b/naG/kw8riqc9Aa8CLlieGrJn1R3e2rAy/7/pHk4jWr9n15fqctfXEwAAAABJRU5ErkJggg==",
+      "titulo": "Fatia de pizza",
+      "corpo": "Juntando 8 fatias, você ganha o direito de fazer um pedido!",
+      "credito": "- Grydüz"
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAI9JREFUOI2tlVEOgDAIQ+3i/a9cf2aCCJRN+XM82pItEUdRJBmdA0A2EzYyoY7w66Arlok+PkjyBpSw5azoiMRWE1rz0MWaVOk8CwAjGvhSUKv6lIptJcSsVsTqNqOe4k8FrYaQK9vhjjFW00lB5ewvQ7H/v8PKOXsqFTv8wVaqapazlEiXa8FVv1xz5xdwAY4/j+NbYUgkAAAAAElFTkSuQmCC",
+      "titulo": "Radioatividade",
+      "corpo": "O consumo de alimentos com esse símbolo deve ser evitado.",
       "credito": "- Grydüz"
     }
   ],
