@@ -255,6 +255,7 @@ body {
     transform: translateX(-50%);
     width: min(80vw, 900px);
     display: flex;
+    z-index: 5;
     align-items: center;
     color: #fff;
     font-family: "Press Start 2P", cursive;
@@ -278,7 +279,9 @@ body {
     overflow: hidden;
     width: 100%;
     padding-left: 120px;
+    padding: 10px 10px 10px 120px;
     margin: 0;
+    background: #000;
     font-size: var(--body-font-size, 24px);
     line-height: 1.5;
     text-align: left;
@@ -466,6 +469,7 @@ body {
     opacity: 0;
     pointer-events: none;
     z-index: 5;
+    background: #000;
     transition: opacity var(--text-fade-duration, 0.5s) linear;
 }
 
@@ -483,6 +487,8 @@ body {
     overflow-wrap: break-word;
     width: 100%;
     padding-left: 120px;
+    padding: 10px 10px 10px 120px;
+    background: #000;
 }
 
 #personagem-segunda-imagem {
