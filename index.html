@@ -546,19 +546,18 @@ body {
         font-size: 9px;
     }
 
-    /* Keep the click square centered below the smaller forming art. */
+    #container, #arte-container {
+        width: min(200px, 58vw);
+        height: min(200px, 58vw);
+    }
     #container {
         left: 50% !important;
         top: 76%;
-        width: min(72px, 18vw);
-        height: min(72px, 18vw);
         z-index: 0;
     }
     #arte-container {
         left: 50% !important;
-        top: 23%;
-        width: min(160px, 42vw);
-        height: min(160px, 42vw);
+        top: 27%;
         z-index: 2;
     }
     #arte { position: relative; z-index: 2; }
@@ -1131,9 +1130,9 @@ function obterEscalaResponsiva(escalaPercentual) {
     const escala = (Number(escalaPercentual) || 100) / 100;
     if (!window.matchMedia("(max-width: 640px)").matches) return escala;
     // Limita a arte ao espaço superior reservado no layout mobile.
-    const tamanhoBase = Math.min(160, window.innerWidth * 0.42);
-    const larguraMaxima = (window.innerWidth * 0.34) / tamanhoBase;
-    const alturaMaxima = (window.innerHeight * 0.16) / tamanhoBase;
+    const tamanhoBase = Math.min(200, window.innerWidth * 0.58);
+    const larguraMaxima = (window.innerWidth * 0.58) / tamanhoBase;
+    const alturaMaxima = (window.innerHeight * 0.3) / tamanhoBase;
     return Math.min(escala, larguraMaxima, alturaMaxima);
 }
 
