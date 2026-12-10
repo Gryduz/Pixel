@@ -2875,9 +2875,12 @@ function mostrarOfertaCompraMercado() {
     );
     const ofertasDisponiveis = itens
         .map((item, indice) => ({ item, indice }))
-        .filter(({ item }) => item.itemInicial || Boolean(
-            item.desbloqueiaApos && itensCompradosMercado.has(item.desbloqueiaApos)
-        ));
+        .filter(({ item }) =>
+            !itensCompradosMercado.has(item.id) &&
+            (item.itemInicial || Boolean(
+                item.desbloqueiaApos && itensCompradosMercado.has(item.desbloqueiaApos)
+            ))
+        );
     listaOfertasCompraMercado.replaceChildren();
 
     if (ofertasDisponiveis.length === 0) {
