@@ -1441,7 +1441,7 @@ function atualizarGradeGaleria() {
         const quadro = document.createElement("button");
         quadro.type = "button";
         const idObra = identificadorObra(obra.imagem);
-        const deveBrilhar = brilhoObrasGaleriaAtivo && !obrasGaleriaSemBrilho.has(idObra);
+        const deveBrilhar = brilhoObrasGaleriaAtivo && !obrasGaleriaRecompensadas.has(idObra);
         quadro.className = "obra-galeria" + (deveBrilhar ? " brilho-galeria" : "");
         quadro.setAttribute("aria-label", obra.titulo || "Pixel art descoberta");
         const miniatura = document.createElement("canvas");
@@ -1462,12 +1462,7 @@ function atualizarGradeGaleria() {
         quadro.addEventListener("click", function(evento) {
             evento.stopPropagation();
             const idObra = identificadorObra(obra.imagem);
-            const oferecerRecompensa = brilhoObrasGaleriaAtivo && !obrasGaleriaJaClicadas.has(idObra);
-            if (brilhoObrasGaleriaAtivo) {
-                obrasGaleriaJaClicadas.add(idObra);
-                obrasGaleriaSemBrilho.add(idObra);
-                quadro.classList.remove("brilho-galeria");
-            }
+            const oferecerRecompensa = brilhoObrasGaleriaAtivo && !obrasGaleriaRecompensadas.has(idObra);
             apresentarObraDaGaleria(obra, quadro.getBoundingClientRect(), oferecerRecompensa);
         });
         gradeGaleria.appendChild(quadro);
@@ -1475,7 +1470,7 @@ function atualizarGradeGaleria() {
 }
 
 function mostrarGradeGaleria() {
-    if (tipoDialogoGaleria === "aposMercado" && !brilhoObrasGaleriaAtivo) {
+    if (mercadoJaAberto && !brilhoObrasGaleriaAtivo) {
         brilhoObrasGaleriaAtivo = true;
         obrasGaleriaSemBrilho.clear();
     }
@@ -2622,6 +2617,7 @@ function voltarParaGradeGaleria() {
         obraApresentacaoGaleriaAtiva = false;
         botaoContinuarApresentacaoGaleria.disabled = false;
         telaGaleria.style.pointerEvents = "auto";
+        atualizarGradeGaleria();
         salvarProgressoJogo();
     }, duracao * 1000);
 }
