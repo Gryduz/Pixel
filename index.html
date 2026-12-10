@@ -1305,6 +1305,7 @@ function restaurarProgressoJogo() {
             botaoMercado.style.display = "block";
             botaoMercado.style.opacity = "1";
         }
+        posicionarBotaoMercado();
         atualizarPulsacaoBotoesNavegacao();
 
         const imagemAtual = imagemDoId(salvo.imagemAtualId);
@@ -2686,7 +2687,7 @@ botaoGaleria.addEventListener("pointerdown", pararPulsoGaleria);
 botaoGaleria.addEventListener("click", pararPulsoGaleria);
 
 function posicionarBotaoMercado() {
-    if (!botaoMercado || botaoMercado.style.display === "none" || !botaoGaleria) return;
+    if (!botaoMercado || getComputedStyle(botaoMercado).display === "none" || !botaoGaleria) return;
     const retanguloGaleria = botaoGaleria.getBoundingClientRect();
     const larguraMercado = botaoMercado.getBoundingClientRect().width;
     const espacamento = 10;
