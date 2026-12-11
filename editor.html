@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -69,11 +69,12 @@ const translationDefaults={
  'É o Gato Primordial, é primordial pois vem primeiro.':'This is the Primordial Cat. It is primordial because it came first.',
  'Gato Primordial':'Primordial Cat','Sr. Sorrisa':'Mr. Smiles','Astro-rei':'Star King','Pirâmide':'Pyramid','Lua':'Moon','Cachorro':'Dog','Estrelas':'Stars',
  'Boneco palito':'Stick Figure','Tabuleiro':'Chessboard','Olho':'Eye','Fatia de pizza':'Pizza Slice','Radioatividade':'Radioactivity','Gêmeos':'Twins','Cubo':'Cube',
- 'Carlos Antônio Garibaldi':'Carlos Antônio Garibaldi','Imbu':'Imbu','Clique poderoso':'Powerful Click','Clique poderoso II':'Powerful Click II','Clique poderoso III':'Powerful Click III',
+ 'Carlos Antônio Garibaldi':'Carlos Antônio Garibaldi','Imbu':'Imbu','Clique poderoso':'Powerful Click',
  'Revela 1 pixel extra a cada clique.':'Reveals 1 extra pixel per click.',
- 'Revela 1 pixel automaticamente a cada 5 segundos.':'Automatically reveals 1 pixel every 5 seconds.',
+ 'Revela +1 pixel automaticamente a cada 5 segundos.':'Automatically reveals +1 pixel every 5 seconds.',
  'O primeiro item chama Clique poderoso':'The first item is called Powerful Click','<3':'<3'
 };
+const itemDescriptionTranslationDefaults=new Set(['Revela 1 pixel extra a cada clique.','Revela +1 pixel automaticamente a cada 5 segundos.']);
 const dialogueDefs=[
  {title:'Segunda imagem',text:'dialogosSegundaImagem',gifs:'gifsDialogosSegundaImagem'},
  {title:'Primeira visita à galeria',text:'dialogosGaleriaPrimeiraVisita',gifs:'gifsDialogosGaleriaPrimeiraVisita'},
@@ -100,7 +101,11 @@ function ensureArrays(){
  config.chancesCategoriasPorClique=config.chancesCategoriasPorClique||{};config.chancesCategoriasTravadasPorClique=config.chancesCategoriasTravadasPorClique||{};
  config.tempoVendaAutomaticaSegundos=Math.max(1,Math.floor(Number(config.tempoVendaAutomaticaSegundos)||20));
  config.traducoes=config.traducoes&&typeof config.traducoes==='object'?config.traducoes:{};
- for(const [original,traducao] of Object.entries(translationDefaults))if(!Object.prototype.hasOwnProperty.call(config.traducoes,original))config.traducoes[original]=traducao;
+ const descricoesAtuais=new Set(config.itensCompraMercado.map(item=>String(item?.descricao||'').trim()).filter(Boolean));
+ for(const [original,traducao] of Object.entries(translationDefaults))if((!itemDescriptionTranslationDefaults.has(original)||descricoesAtuais.has(original))&&!Object.prototype.hasOwnProperty.call(config.traducoes,original))config.traducoes[original]=traducao;
+ for(const original of itemDescriptionTranslationDefaults)if(!descricoesAtuais.has(original))delete config.traducoes[original];
+ for(const item of config.itensCompraMercado){const derivada=traducaoAutomaticaNomeNumerado(item?.nome);if(derivada)delete config.traducoes[item.nome]}
+ removerTraducoesSemFonteAtiva();
 }
 function mesclarRascunhoComArquivo(arquivo,rascunho){
  const combinado={...arquivo,...rascunho};
@@ -130,7 +135,21 @@ function descricaoVendaAutomatica(){const segundos=Math.max(1,Math.floor(Number(
 function buildTabs(){const nav=document.querySelector('#tabs');nav.replaceChildren();for(const g of groups){const b=$('button',{type:'button',role:'tab','aria-selected':String(active===g.id),text:g.label});b.addEventListener('click',()=>{active=g.id;buildTabs();render()});nav.append(b)}}
 function fileToData(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=reject;r.readAsDataURL(file)})}
 function imageUpload(value,onChange,label='Escolher imagem/GIF'){const wrap=$('div');if(value){const img=$('img',{class:'preview',src:value,alt:label});wrap.append(img)}const inp=$('input',{type:'file',accept:'image/*','aria-label':label});inp.addEventListener('change',async()=>{if(inp.files[0]){onChange(await fileToData(inp.files[0]));scheduleDraftSave()}});wrap.append(inp);if(value){const rm=$('button',{type:'button',text:'REMOVER ARQUIVO'});rm.addEventListener('click',()=>{onChange('');scheduleDraftSave()});wrap.append(rm)}return wrap}
-function textField(label,value,onChange,multiline=false){const box=$('label');box.append($('span',{text:label}));const input=$(multiline?'textarea':'input',multiline?{}:{type:'text'});if(multiline)input.rows=4;input.value=value??'';input.addEventListener('input',()=>onChange(input.value));box.append(input);return box}
+function normalizarTextoFonte(texto){return String(texto??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLocaleLowerCase('pt-BR')}
+function fonteTextoAindaUsada(texto){
+ const procurado=normalizarTextoFonte(texto);let encontrada=false;
+ const visitar=valor=>{if(encontrada||valor==null)return;if(typeof valor==='string'){if(normalizarTextoFonte(valor)===procurado)encontrada=true;return}if(Array.isArray(valor)){for(const item of valor)visitar(item);return}if(typeof valor==='object'){for(const [chave,item] of Object.entries(valor)){if(chave==='traducoes'||/^(imagem|icone|gif|src)$/i.test(chave))continue;visitar(item)}}};
+ visitar(config);return encontrada;
+}
+function removerTraducoesSemFonteAtiva(){
+ for(const original of Object.keys(config.traducoes)){
+  if(fonteTextoAindaUsada(original))continue;
+  if(Object.prototype.hasOwnProperty.call(translationDefaults,original)&&!itemDescriptionTranslationDefaults.has(original))continue;
+  delete config.traducoes[original];
+ }
+}
+function removerTraducaoSeObsoleta(texto){if(!texto||fonteTextoAindaUsada(texto))return;if(Object.prototype.hasOwnProperty.call(translationDefaults,texto)&&!itemDescriptionTranslationDefaults.has(texto))return;delete config.traducoes[texto]}
+function textField(label,value,onChange,multiline=false){const box=$('label');box.append($('span',{text:label}));const input=$(multiline?'textarea':'input',multiline?{}:{type:'text'});if(multiline)input.rows=4;input.value=value??'';let valorAnterior=input.value;input.addEventListener('input',()=>{const novoValor=input.value;onChange(novoValor);if(valorAnterior!==novoValor)removerTraducaoSeObsoleta(valorAnterior);valorAnterior=novoValor});box.append(input);return box}
 function numField(label,value,onChange,min=0,max=100000,step=1){const box=$('label');box.append($('span',{text:label}));const input=$('input',{type:'number',min,max,step});input.value=Number(value)||0;input.addEventListener('input',()=>onChange(Number(input.value)||0));box.append(input);return box}
 function renderDialogs(){
  content.replaceChildren($('h2',{class:'section-title',text:'Diálogos'}),$('p',{class:'muted',text:'Cada sequência contém mensagens em ordem. O GIF é opcional e pode variar em cada mensagem.'}));
@@ -161,23 +180,33 @@ function renderMarket(){
   const descriptionField=textField('Descrição',item.descricao,v=>{for(const peer of config.itensCompraMercado){if((peer.efeito||'pixelsPorClique')===effectKey())peer.descricao=v}for(const input of descriptionInputs.get(effectKey())||[])input.value=v},true);
   const descriptionInput=descriptionField.querySelector('textarea');if(effectKey()==='vendaAutomatica'){descriptionInput.readOnly=true;descriptionInput.dataset.descricaoVendaAutomatica='true'}if(!descriptionInputs.has(effectKey()))descriptionInputs.set(effectKey(),[]);descriptionInputs.get(effectKey()).push(descriptionInput);grid.append(descriptionField);
   grid.append(numField('Preço',item.preco,v=>item.preco=v));
-  const effect=$('label');effect.append($('span',{text:'Efeito'}));const sel=$('select');[['pixelsPorClique','Pixels por clique'],['pixelAutomatico','Revelação automática (1 pixel a cada 5 segundos)'],['vendaAutomatica','Venda automática de obras repetidas'],['nenhum','Sem efeito especial']].forEach(([v,l])=>sel.append($('option',{value:v,text:l})));sel.value=effectKey();sel.addEventListener('change',()=>{item.efeito=sel.value;const sibling=config.itensCompraMercado.find(peer=>peer!==item&&(peer.efeito||'pixelsPorClique')===sel.value);if(sibling)item.descricao=sibling.descricao;else if(sel.value==='pixelAutomatico')item.descricao='Revela 1 pixel automaticamente a cada 5 segundos.';else if(sel.value==='vendaAutomatica')item.descricao=descricaoVendaAutomatica();else if(sel.value==='pixelsPorClique')item.descricao='Revela 1 pixel extra a cada clique.';else item.descricao='';render()});effect.append(sel);grid.append(effect);
+  const effect=$('label');effect.append($('span',{text:'Efeito'}));const sel=$('select');[['pixelsPorClique','Pixels por clique'],['pixelAutomatico','Revelação automática (+1 pixel a cada 5 segundos)'],['vendaAutomatica','Venda automática de obras repetidas'],['nenhum','Sem efeito especial']].forEach(([v,l])=>sel.append($('option',{value:v,text:l})));sel.value=effectKey();sel.addEventListener('change',()=>{const descricaoAnterior=item.descricao;item.efeito=sel.value;const sibling=config.itensCompraMercado.find(peer=>peer!==item&&(peer.efeito||'pixelsPorClique')===sel.value);if(sibling)item.descricao=sibling.descricao;else if(sel.value==='pixelAutomatico')item.descricao='Revela +1 pixel automaticamente a cada 5 segundos.';else if(sel.value==='vendaAutomatica')item.descricao=descricaoVendaAutomatica();else if(sel.value==='pixelsPorClique')item.descricao='Revela 1 pixel extra a cada clique.';else item.descricao='';if(translationDefaults[item.descricao]&&!config.traducoes[item.descricao])config.traducoes[item.descricao]=translationDefaults[item.descricao];removerTraducaoSeObsoleta(descricaoAnterior);render()});effect.append(sel);grid.append(effect);
   const unlock=$('label');unlock.append($('span',{text:'Desbloquear após comprar'}));const us=$('select');us.append($('option',{value:'',text:'Sem condição'}));config.itensCompraMercado.forEach((o,j)=>{if(j!==i&&o?.id)us.append($('option',{value:o.id,text:o.nome||o.id}))});us.value=item.desbloqueiaApos||'';us.addEventListener('change',()=>item.desbloqueiaApos=us.value);unlock.append(us);grid.append(unlock);
   grid.append(imageUpload(item.icone,v=>{const familia=familiaIconeItem(item.nome);for(const peer of config.itensCompraMercado){if(familiaIconeItem(peer?.nome)===familia)peer.icone=v}render()},'Ícone do item'));grid.append(numField('Quantidade do efeito por compra',item.quantidade??1,v=>item.quantidade=v));details.append(grid);
   const del=$('button',{type:'button',text:'REMOVER ITEM'});del.addEventListener('click',()=>{config.itensCompraMercado.splice(i,1);render()});details.append(del);content.append(details)
  });const add=$('button',{type:'button',text:'+ ADICIONAR ITEM'});add.addEventListener('click',()=>{config.itensCompraMercado.push({id:'item-'+Date.now(),itemInicial:false,desbloqueiaApos:config.itensCompraMercado[0]?.id||'',nome:'Novo item',descricao:'',icone:'',preco:0,efeito:'pixelsPorClique',quantidade:1});render()});content.append(add)
 }
+function traducaoAutomaticaNomeNumerado(nome){
+ const nomeItem=config.itensCompraMercado.find(item=>String(item?.nome||'').trim()===String(nome||'').trim());
+ if(!nomeItem)return null;
+ const partes=String(nomeItem.nome).trim().match(/^(.*?)\s+(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)$/i);
+ if(!partes)return null;
+ const nomeBase=partes[1].trim();
+ if(!config.itensCompraMercado.some(item=>String(item?.nome||'').trim()===nomeBase))return null;
+ const traducaoBase=String(config.traducoes[nomeBase]??translationDefaults[nomeBase]??'').trim();
+ return traducaoBase?{base:nomeBase,texto:`${traducaoBase} ${partes[2].toUpperCase()}`}:null;
+}
 function renderTranslations(){
- content.replaceChildren($('h2',{class:'section-title',text:'Tradução'}),$('p',{class:'muted',text:'O texto original aparece à esquerda e a tradução editável à direita. As alterações são salvas com a configuração e usadas quando o jogo estiver em inglês.'}));
+ content.replaceChildren($('h2',{class:'section-title',text:'Tradução'}),$('p',{class:'muted',text:'O texto original aparece à esquerda e a tradução editável à direita. Nomes de itens com numeral romano usam automaticamente a tradução do item base.'}));
  const categorias=[['works','OBRAS'],['dialogs','DIÁLOGOS'],['buttons','BOTÕES'],['items','ITENS'],['interface','INTERFACE']];
  const entradas=new Map(categorias.map(([id])=>[id,new Set()]));
  const adicionar=(categoria,texto)=>{const original=String(texto||'').trim();if(original)entradas.get(categoria).add(original)};
  const botoes=['GALERIA','MERCADO','VOLTAR','VENDER','COMPRAR','RECOMPENSA','CONTINUAR','RECEBIDA','Continuar diálogo','Continuar para a próxima mensagem','Vender esta obra por {value} moedas','Comprar {name} por {price} moedas'];
  const dialogos=['Ei... Aqui embaixo...','Eu quero te mostrar uma coisa.','Eles queriam jogar essa obra-prima fora, mas eu peguei escondido e guardei aqui...','Vou manter outras obras que você encontrar, mas não conte para ninguém, nem para você mesmo!','Vou também te dar um prêmio para cada obra nova que você encontrar.','Tente clicar nas obras para coletar ■ como recompensa.','Descobri que tem maluco que compra suas obras repetidas, então vou guardar elas também....','Você pode vender as obras por ■ clicando nelas aqui e usar ■ para comprar cositas depois.','Vou te dar o primeiro item de graça, mas depois você que se vire!','Nunca mais você vai poder dizer que nunca te dei nada.','O primeiro item chama Clique poderoso'];
  const obras=['Gato Primordial','Sr. Sorrisa','Astro-rei','Pirâmide','Lua','Cachorro','Estrelas','Boneco palito','Tabuleiro','Olho','Fatia de pizza','Radioatividade','Gêmeos','Cubo','Carlos Antônio Garibaldi','Imbu','<3','O Sr. Sorrisa está feliz em te ver.','Nunca vi imbu ser tão gostoso.','Ele ilumina seus dias, você queira ou não, não adianta se esconder, renda-se.','A casa dos Illuminatis, eles estão de olho em nós.','Ela sempre fala a verdade.','Foi descoberto em 2024 que as estrelas, na realidade, são pequenos furos no véu celeste. São pequenas janelas para o além.','Famoso pela sua atuação em diversas animações em Flash','Por anos, matemáticos debateram se existe algum número menor que três. Por mais incrível que pareça, a resposta é: sim.','É um tabuleiro de xadrez para principiantes.','É a janela da alma.','Juntando 8 fatias, você ganha o direito de fazer um pedido!','O consumo de alimentos com esse símbolo deve ser evitado.','Em todos os casos de irmãos gêmeos, ambos foram gestados pela mesma pessoa. Uma coincidência fascinante.','Não sei dizer qual face do cubo está na frente... Eu estou com medo.','Come folhas secas e observa os humanos.','É o Gato Primordial, é primordial pois vem primeiro.'];
- const itens=['Clique poderoso','Clique poderoso II','Clique poderoso III','Revela 1 pixel extra a cada clique.','Revela 1 pixel automaticamente a cada 5 segundos.','Vende automaticamente 1 obra repetida a cada 20 segundos.'];
+ const itens=['Clique poderoso'];
  botoes.forEach(texto=>adicionar('buttons',texto));dialogos.forEach(texto=>adicionar('dialogs',texto));obras.forEach(texto=>adicionar('works',texto));itens.forEach(texto=>adicionar('items',texto));
- for(const original of Object.keys(translationDefaults))if(!categorias.some(([id])=>entradas.get(id).has(original)))adicionar('interface',original);
+ for(const original of Object.keys(translationDefaults))if(!itemDescriptionTranslationDefaults.has(original)&&!categorias.some(([id])=>entradas.get(id).has(original)))adicionar('interface',original);
  for(const d of dialogueDefs)for(const msg of config[d.text]||[])adicionar('dialogs',msg);
  for(const obra of config.imagensColecao||[])for(const campo of ['titulo','corpo'])adicionar('works',obra?.[campo]);
  for(const item of config.itensCompraMercado||[])for(const campo of ['nome','descricao'])adicionar('items',item?.[campo]);
@@ -190,7 +219,27 @@ function renderTranslations(){
  for(const obra of config.imagensColecao||[]){for(const campo of ['titulo','corpo']){const original=String(obra?.[campo]||'').trim();if(original&&entradas.get('works').has(original))obrasOrdenadas.add(original)}}
  for(const original of entradas.get('works'))obrasOrdenadas.add(original);
  entradas.set('works',obrasOrdenadas);
- for(const [id,label] of categorias){const originais=[...entradas.get(id)];if(!originais.length)continue;const section=$('details',{class:'card translation-category'});const sectionSummary=$('summary');section.append(sectionSummary);const atualizarPendencias=()=>{const faltantes=originais.filter(original=>!String(config.traducoes[original]??'').trim()).length;sectionSummary.textContent=`${label} (${originais.length})${faltantes?` — ${faltantes} SEM TRADUÇÃO`:''}`};atualizarPendencias();for(const original of originais){const card=$('details',{class:'card translation-row'});const rowSummary=$('summary');const badge=$('span',{class:'translation-badge',text:'SEM TRADUÇÃO'});const sourceLabel=$('span',{text:original});rowSummary.append(badge,sourceLabel);const atualizarBadge=()=>{const preenchida=!!String(config.traducoes[original]??'').trim();badge.hidden=preenchida;badge.style.display=preenchida?'none':'inline-block'};atualizarBadge();const fields=$('div',{class:'translation-fields'});const source=$('label');source.append($('span',{text:'ORIGINAL'}));const sourceArea=$('textarea',{readonly:'',rows:'3'});sourceArea.value=original;source.append(sourceArea);const field=$('label');field.append($('span',{text:'TRADUÇÃO'}));const area=$('textarea',{rows:'3','aria-label':'Tradução de: '+original});area.value=config.traducoes[original]??'';area.addEventListener('input',()=>{config.traducoes[original]=area.value;atualizarBadge();atualizarPendencias()});field.append(area);fields.append(source,field);card.append(rowSummary,fields);section.append(card)}content.append(section)}
+
+ const linhasUI=new Map();
+ const atualizarContagens=[];
+ const traducaoAtual=original=>traducaoAutomaticaNomeNumerado(original)?.texto??String(config.traducoes[original]??'');
+ for(const [id,label] of categorias){
+  const originais=[...entradas.get(id)];if(!originais.length)continue;
+  const section=$('details',{class:'card translation-category'});const sectionSummary=$('summary');section.append(sectionSummary);
+  const atualizarPendencias=()=>{const faltantes=originais.filter(original=>!traducaoAtual(original).trim()).length;sectionSummary.textContent=`${label} (${originais.length})${faltantes?` — ${faltantes} SEM TRADUÇÃO`:''}`};
+  atualizarContagens.push(atualizarPendencias);atualizarPendencias();
+  for(const original of originais){
+   const card=$('details',{class:'card translation-row'});const rowSummary=$('summary');
+   const badge=$('span',{class:'translation-badge'});const sourceLabel=$('span',{text:original});rowSummary.append(badge,sourceLabel);
+   const fields=$('div',{class:'translation-fields'});const source=$('label');source.append($('span',{text:'ORIGINAL'}));const sourceArea=$('textarea',{readonly:'',rows:'3'});sourceArea.value=original;source.append(sourceArea);
+   const field=$('label');const translationLabel=$('span');field.append(translationLabel);const area=$('textarea',{rows:'3','aria-label':'Tradução de: '+original});
+   const atualizarLinha=()=>{const derivada=traducaoAutomaticaNomeNumerado(original);const valor=derivada?.texto??String(config.traducoes[original]??'');area.value=valor;area.readOnly=!!derivada;translationLabel.textContent=derivada?'TRADUÇÃO AUTOMÁTICA':'TRADUÇÃO';badge.textContent=derivada?'AUTOMÁTICA':'SEM TRADUÇÃO';badge.hidden=derivada||!!valor.trim();badge.style.display=badge.hidden?'none':'inline-block'};
+   linhasUI.set(original,{area,atualizarLinha});atualizarLinha();
+   area.addEventListener('input',()=>{config.traducoes[original]=area.value;for(const [nomeItem,linha] of linhasUI){if(traducaoAutomaticaNomeNumerado(nomeItem)?.base===original)linha.atualizarLinha()}for(const atualizar of atualizarContagens)atualizar()});
+   field.append(area);fields.append(source,field);card.append(rowSummary,fields);section.append(card);
+  }
+  content.append(section);
+ }
 }
 async function contarPixelsValidos(src){
  return new Promise(resolve=>{const img=new Image();img.onload=()=>{try{const canvas=document.createElement('canvas');canvas.width=20;canvas.height=20;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,20,20);const data=ctx.getImageData(0,0,20,20).data;let validos=0;for(let p=0;p<data.length;p+=4){const brilho=(data[p]+data[p+1]+data[p+2])/3;if(data[p+3]>0&&brilho>127)validos++}resolve(validos)}catch{resolve(0)}};img.onerror=()=>resolve(0);img.src=src})
