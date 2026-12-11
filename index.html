@@ -323,13 +323,43 @@ body {
     text-align: center;
     cursor: pointer;
     overflow: hidden;
+    position: relative;
+    isolation: isolate;
 }
 
 .obra-repetida-mercado:hover { border-color: #fff; background: #000; }
-.obra-repetida-mercado:disabled { cursor: wait; opacity: 0.65; }
+.obra-repetida-mercado:disabled { cursor: wait; opacity: 1; }
 .obra-repetida-mercado { transition: opacity 0.35s ease; }
 .obra-repetida-mercado.vendendo,
 .obra-repetida-mercado.vendendo:hover { opacity: 0; }
+
+.obra-repetida-quadro {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.obra-repetida-quadro > img { grid-area: 1 / 1; }
+
+.carregamento-venda-automatica {
+    position: absolute;
+    z-index: 2;
+    inset: 2px;
+    display: block;
+    overflow: hidden;
+    background: #fff;
+    mix-blend-mode: difference;
+    clip-path: inset(100% 0 0);
+    animation: progresso-venda-automatica 20s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes progresso-venda-automatica {
+    to { clip-path: inset(0); }
+}
 
 .obra-repetida-mercado img {
     display: block;
@@ -1034,6 +1064,141 @@ body {
 <button id="botao-continuar-segunda" class="botao-base botao-avanco-dialogo botao-quadrado" type="button" aria-label="Continuar para a prÃ³xima mensagem">&gt;</button>
 
 <script>
+const idiomasPreferidos = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || "pt-BR"];
+const idiomaForcado = new URLSearchParams(location.search).get("idioma");
+const idiomaJogo = ["pt", "en"].includes(idiomaForcado)
+    ? idiomaForcado
+    : (idiomasPreferidos.find(idioma => /^(pt|en)(-|$)/i.test(idioma)) || "en-US").slice(0, 2).toLowerCase();
+const localidadeJogo = idiomaJogo === "en" ? "en-US" : "pt-BR";
+let traducoesConfiguradas = {};
+const textosInterface = {
+    gallery: "GALLERY", market: "MARKET", back: "BACK", sell: "SELL", buy: "BUY",
+    revealed: "Artworks revealed", availableCoins: "Available coins", buyOffers: "Offers to buy",
+    purchasedIcons: "Purchased item icons", noRepeatedArt: "No duplicate artworks available to sell.",
+    noBuyOffers: "There are no offers to buy yet.", reward: "REWARD", continue: "CONTINUE",
+    received: "RECEIVED", selectedArtwork: "Selected artwork", galleryWorks: "Gallery artworks",
+    continueDialog: "Continue dialogue", nextMessage: "Continue to the next message",
+    discoveredPixelArt: "Discovered pixel art", sellThisArtwork: "Sell this artwork for {value} coins",
+    buyThisItem: "Buy {name} for {price} coins", pixelPerClick: "Pixels per click",
+    automaticPixels: "Automatic pixels", automaticSales: "Automatic sales",
+    perFiveSeconds: "per 5 s", coinLabel: "coins", itemIcon: "Icon of {name}"
+};
+function textoUI(chave) {
+    const textoOriginal = ({
+        gallery: "GALERIA", market: "MERCADO", back: "VOLTAR", sell: "VENDER", buy: "COMPRAR",
+        revealed: "Obras reveladas", availableCoins: "Moedas disponíveis", buyOffers: "Ofertas para comprar",
+        purchasedIcons: "Ícones dos itens comprados", noRepeatedArt: "Nenhuma obra repetida disponível para venda.",
+        noBuyOffers: "Ainda não há ofertas para comprar.", reward: "RECOMPENSA", continue: "CONTINUAR",
+        received: "RECEBIDA", selectedArtwork: "Obra selecionada", galleryWorks: "Obras da galeria",
+        continueDialog: "Continuar diálogo", nextMessage: "Continuar para a próxima mensagem",
+        discoveredPixelArt: "Pixel art descoberta", sellThisArtwork: "Vender esta obra por {value} moedas",
+        buyThisItem: "Comprar {name} por {price} moedas", pixelPerClick: "Pixel por clique",
+        automaticPixels: "Pixels automáticos", automaticSales: "Vendas automáticas",
+        perFiveSeconds: "a cada 5 s", coinLabel: "moedas", itemIcon: "Ícone de {name}"
+    })[chave] || chave;
+    if (idiomaJogo !== "en") return textoOriginal;
+    return traducoesConfiguradas[textoOriginal] || textosInterface[chave] || chave;
+}
+function chaveTextoTraduzivel(texto) {
+    let valor = String(texto ?? "").trim();
+    if (/[ÃÂ]/.test(valor)) {
+        try {
+            const caracteresEspeciales = [];
+            valor = Array.from(valor, caractere => {
+                if (caractere.charCodeAt(0) <= 255) return caractere;
+                const marcador = `__CARACTERE_${caracteresEspeciales.length}__`;
+                caracteresEspeciales.push([marcador, caractere]);
+                return marcador;
+            }).join("");
+            const bytes = Uint8Array.from(Array.from(valor, caractere => caractere.charCodeAt(0)));
+            valor = new TextDecoder("utf-8").decode(bytes);
+            for (const [marcador, caractere] of caracteresEspeciales) valor = valor.replaceAll(marcador, caractere);
+        } catch { /* conteúdo que não está codificado como mojibake */ }
+    }
+    return valor.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("en-US").replace(/\s+/g, " ").trim();
+}
+const conteudoPadraoIngles = new Map([
+    ["Ei... Aqui embaixo...", "Hey... Down here..."],
+    ["Eu quero te mostrar uma coisa.", "I want to show you something."],
+    ["Eles queriam jogar essa obra-prima fora, mas eu peguei escondido e guardei aqui...", "They wanted to throw this masterpiece away, but I secretly took it and kept it here..."],
+    ["Vou manter outras obras que você encontrar, mas não conte para ninguém, nem para você mesmo!", "I'll keep the other artworks you find, too. Don't tell anyone—not even yourself!"],
+    ["Vou também te dar um prêmio para cada obra nova que você encontrar.", "I'll also give you a reward for every new artwork you find."],
+    ["Tente clicar nas obras para coletar ■ como recompensa.", "Click the artworks to collect ■ as a reward."],
+    ["Descobri que tem maluco que compra suas obras repetidas, então vou guardar elas também....", "I found out that some crazy people buy your duplicate artworks, so I'll keep them too..."],
+    ["Você pode vender as obras por ■ clicando nelas aqui e usar ■ para comprar cositas depois.", "You can sell artworks here by clicking them, then use ■ to buy things."],
+    ["Vou te dar o primeiro item de graça, mas depois você que se vire!", "I'll give you the first item for free, but after that, you're on your own!"],
+    ["Nunca mais você vai poder dizer que nunca te dei nada.", "Now you can never say I didn't give you anything."],
+    ["O Sr. Sorrisa está feliz em te ver.", "Mr. Smiles is happy to see you."],
+    ["Nunca vi imbu ser tão gostoso.", "I've never seen an imbu taste so good."],
+    ["Ele ilumina seus dias, você queira ou não, não adianta se esconder, renda-se.", "He brightens your days whether you like it or not. There's no point hiding; give in."],
+    ["A casa dos Illuminatis, eles estão de olho em nós.", "The Illuminati's home. They're watching us."],
+    ["Ela sempre fala a verdade.", "She always tells the truth."],
+    ["Foi descoberto em 2024 que as estrelas, na realidade, são pequenos furos no véu celeste. São pequenas janelas para o além.", "In 2024, it was discovered that stars are actually tiny holes in the celestial veil. They are little windows to the afterlife."],
+    ["Famoso pela sua atuação em diversas animações em Flash", "Famous for appearing in many Flash animations."],
+    ["Por anos, matemáticos debateram se existe algum número menor que três. Por mais incrível que pareça, a resposta é: sim.", "For years, mathematicians debated whether any number is smaller than three. As incredible as it may seem, the answer is: yes."],
+    ["É um tabuleiro de xadrez para principiantes.", "It's a chessboard for beginners."],
+    ["É a janela da alma.", "It's the window to the soul."],
+    ["Juntando 8 fatias, você ganha o direito de fazer um pedido!", "Put 8 slices together and you earn the right to make a wish!"],
+    ["O consumo de alimentos com esse símbolo deve ser evitado.", "Avoid eating food marked with this symbol."],
+    ["Em todos os casos de irmãos gêmeos, ambos foram gestados pela mesma pessoa. Uma coincidência fascinante.", "In every case of twins, both were carried by the same person. A fascinating coincidence."],
+    ["Não sei dizer qual face do cubo está na frente... Eu estou com medo.", "I can't tell which face of the cube is in front... I'm scared."],
+    ["Come folhas secas e observa os humanos.", "It eats dry leaves and watches humans."],
+    ["É o Gato Primordial, é primordial pois vem primeiro.", "This is the Primordial Cat. It is primordial because it came first."],
+    ["Gato Primordial", "Primordial Cat"], ["Sr. Sorrisa", "Mr. Smiles"], ["Astro-rei", "Star King"],
+    ["Pirâmide", "Pyramid"], ["Lua", "Moon"], ["Cachorro", "Dog"], ["Estrelas", "Stars"],
+    ["Boneco palito", "Stick Figure"], ["Tabuleiro", "Chessboard"], ["Olho", "Eye"],
+    ["Fatia de pizza", "Pizza Slice"], ["Radioatividade", "Radioactivity"], ["Gêmeos", "Twins"],
+    ["Cubo", "Cube"], ["Carlos Antônio Garibaldi", "Carlos Antônio Garibaldi"], ["Imbu", "Imbu"], ["<3", "<3"],
+    ["Clique poderoso", "Powerful Click"], ["Clique poderoso II", "Powerful Click II"], ["Clique poderoso III", "Powerful Click III"],
+    ["Revela 1 pixel extra a cada clique.", "Reveals 1 extra pixel per click."],
+    ["Revela 1 pixel automaticamente a cada 5 segundos.", "Automatically reveals 1 pixel every 5 seconds."],
+    ["\"Dê a um cachorro um osso e ele ficará feliz por alguns minutos. Dê a um cachorro o monopólio da propriedade da mídia e ele influenciará a política nacional.\"", "\"Give a dog a bone and it will be happy for a few minutes. Give a dog a monopoly over the media and it will influence national politics.\""],
+    ["O primeiro item chama Clique poderoso", "The first item is called Powerful Click"]
+].map(([portugues, ingles]) => [chaveTextoTraduzivel(portugues), ingles]));
+function traduzirConteudo(texto) {
+    if (idiomaJogo !== "en") return texto;
+    const chave = chaveTextoTraduzivel(texto);
+    const traducaoConfigurada = Object.entries(traducoesConfiguradas).find(([original]) => chaveTextoTraduzivel(original) === chave)?.[1];
+    if (typeof traducaoConfigurada === "string" && traducaoConfigurada.trim()) return traducaoConfigurada;
+    if (conteudoPadraoIngles.has(chave)) return conteudoPadraoIngles.get(chave);
+    if (chave.startsWith("tente clicar nas obras para coletar")) return "Click the artworks to collect ■ as a reward.";
+    if (chave.startsWith("voce pode vender as obras por")) return "You can sell artworks here by clicking them, then use ■ to buy things.";
+    if (chave.startsWith("e o gato primordial")) return "This is the Primordial Cat. It is primordial because it came first.";
+    return texto;
+}
+function aplicarIdiomaInterface() {
+    document.documentElement.lang = idiomaJogo === "en" ? "en" : "pt-BR";
+    if (idiomaJogo !== "en") return;
+    const textos = {
+        "#botao-galeria": "gallery", "#botao-mercado": "market",
+        "#cabecalho-mercado": "market",
+        "#botao-voltar-galeria": "back", "#botao-voltar-mercado": "back",
+        "#botao-vender": "sell", "#botao-comprar": "buy",
+        "#botao-recompensa-apresentacao-galeria": "reward",
+        "#botao-continuar-apresentacao-galeria": "continue", "#botao-continuar": "continue",
+        "#mensagem-comprar-mercado": "noBuyOffers"
+    };
+    for (const [seletor, chave] of Object.entries(textos)) {
+        const elemento = document.querySelector(seletor);
+        if (elemento) elemento.textContent = textoUI(chave);
+    }
+    const cabecalhoGaleria = document.getElementById("cabecalho-galeria");
+    if (cabecalhoGaleria?.firstChild) cabecalhoGaleria.firstChild.textContent = textoUI("gallery");
+    const contagem = document.getElementById("contagem-galeria");
+    if (contagem) contagem.textContent = `${textoUI("revealed")}: 0 / 0`;
+    const rotulos = [
+        ["#tela-galeria", "gallery"], ["#tela-mercado", "market"], ["#saldo-mercado", "availableCoins"],
+        ["#grade-galeria", "galleryWorks"], ["#lista-ofertas-compra-mercado", "buyOffers"],
+        ["#itens-comprados-mercado", "purchasedIcons"], ["#imagem-apresentacao-galeria", "selectedArtwork"],
+        ["#botao-avancar-intro-galeria", "continue"], ["#botao-avancar-dialogo-mercado", "continueDialog"],
+        ["#botao-continuar-segunda", "nextMessage"]
+    ];
+    for (const [seletor, chave] of rotulos) document.querySelector(seletor)?.setAttribute("aria-label", textoUI(chave));
+}
+aplicarIdiomaInterface();
+
 const configuracaoPadrao = {
     posicao: 0,
     posicaoArte: 75,
@@ -1049,6 +1214,7 @@ const configuracaoPadrao = {
     espacamentoObrasGaleria: 10,
     velocidadeClique: 0.15,
     intensidadeClique: 10,
+    tempoVendaAutomaticaSegundos: 20,
     velocidadeFade: 0.5,
     pixelsPorClique: 1,
     chancesCategoriasPorClique: {},
@@ -1074,9 +1240,9 @@ const configuracaoPadrao = {
     dialogosMercadoPrimeiraVisita: ["Bem-vindo ao mercado! Venda obras repetidas para ganhar moedas."],
     gifsDialogosMercadoPrimeiraVisita: [""],
     tamanhosGifsDialogosMercadoPrimeiraVisita: [96],
-    dialogosComprarPrimeiraVisita: ["Na aba COMPRAR, vocÃª encontra itens que podem ajudar durante o jogo."],
-    gifsDialogosComprarPrimeiraVisita: [""],
-    tamanhosGifsDialogosComprarPrimeiraVisita: [96],
+    dialogosComprarPrimeiraVisita: [],
+    gifsDialogosComprarPrimeiraVisita: [],
+    tamanhosGifsDialogosComprarPrimeiraVisita: [],
     itensCompraMercado: [{ nome: "Clique poderoso", descricao: "Revela 1 pixel extra a cada clique.", icone: "", preco: 100, efeito: "pixelsPorClique", quantidade: 1 }],
     gifsPersonagensGaleria: [],
     gifSegundaImagem: "",
@@ -1098,7 +1264,7 @@ const configuracaoPadrao = {
 };
 
 const CONFIGURACAO_FIXA = {"posicao":30,"posicaoArte":70,"posicaoFinalArte":30,"escalaArte":125,"escalaFinalArte":200,"velocidadeDeslizamento":1.805,"velocidadeDeslizamentoFinal":1.064,"velocidadeFadeOut":0.7909999999999999,"velocidadeFadeImagemRepetida":1.0055,"tamanhoObraGaleria":200,"espacamentoObrasGaleria":50,"velocidadeClique":0.4025,"intensidadeClique":2,"velocidadeFade":0.8495000000000001,"tamanhosGifsDialogosSegundaImagem":[96,96],"tamanhosGifsDialogosGaleriaPrimeiraVisita":[96,96],"tamanhosGifsDialogosGaleriaAposMercado":[96,96],"tamanhosGifsDialogosMercadoPrimeiraVisita":[96,96],"tamanhosGifsDialogosComprarPrimeiraVisita":[96,96],"gifsPersonagensGaleria":[],"textoSegundaImagem":"Ei... Aqui embaixo...","textoProximaEtapa":"Eu quero te mostrar uma coisa.","textoExplicacaoGaleria":"Eles queriam jogar essa obra-prima fora, mas eu peguei escondido e guardei aqui...","posicaoHorizontalBotaoSegundaImagem":85,"posicaoVerticalBotaoSegundaImagem":90,"posicaoHorizontalBotaoGaleria":5,"posicaoVerticalBotaoGaleria":5,"tamanhoBotaoGaleria":105,"tituloTextoFinal":"Gato Primordial","corpoTextoFinal":"É o Gato Primordial, é primordial pois vem primeiro.","creditoTextoFinal":"- Grydüz","tamanhoTituloTextoFinal":36,"tamanhoCorpoTextoFinal":20,"tamanhoCreditoTextoFinal":14,"textoFinal":"Gato Primordial\n\nÉ o Gato Primordial, é primordial pois vem primeiro.","posicaoHorizontalTextoFinal":70,"posicaoVerticalTextoFinal":50,"larguraCaixaTextoFinal":40,"alturaCaixaTextoFinal":40,"velocidadeFadeTextoFinal":0.5,"esperaBotaoFinal":1,"tamanhoTextoFinal":40,"posicaoFinal":30,"velocidadeFinal":1,"escalaFinal":2,"versaoEfeitosMercado":1,"pixelsPorClique":1};
-const CONFIGURACAO_EDITAVEL = ["dialogosSegundaImagem","gifsDialogosSegundaImagem","dialogosGaleriaPrimeiraVisita","gifsDialogosGaleriaPrimeiraVisita","dialogosGaleriaAposMercado","gifsDialogosGaleriaAposMercado","dialogosMercadoPrimeiraVisita","gifsDialogosMercadoPrimeiraVisita","dialogosComprarPrimeiraVisita","gifsDialogosComprarPrimeiraVisita","itensCompraMercado","imagem","imagensColecao","chancesCategoriasPorClique","chancesCategoriasTravadasPorClique"];
+const CONFIGURACAO_EDITAVEL = ["dialogosSegundaImagem","gifsDialogosSegundaImagem","dialogosGaleriaPrimeiraVisita","gifsDialogosGaleriaPrimeiraVisita","dialogosGaleriaAposMercado","gifsDialogosGaleriaAposMercado","dialogosMercadoPrimeiraVisita","gifsDialogosMercadoPrimeiraVisita","dialogosComprarPrimeiraVisita","gifsDialogosComprarPrimeiraVisita","itensCompraMercado","imagem","imagensColecao","chancesCategoriasPorClique","chancesCategoriasTravadasPorClique","tempoVendaAutomaticaSegundos","traducoes"];
 
 let configuracao = { ...configuracaoPadrao };
 let conteudoImagemAtual = null;
@@ -1114,6 +1280,9 @@ let moedasMercado = 0;
 let bonusPixelsPorClique = 0;
 let itensCompradosMercado = new Set();
 let historicoItensCompradosMercado = [];
+let temporizadorRevelacaoAutomatica = null;
+const vendasAutomaticasEmAndamento = new Map();
+const obrasSendoVendidas = new Set();
 let imagemAtualDataURL = null;
 let temporizadorProximaImagem = null;
 let etapaImagemAtual = "revelando";
@@ -1195,6 +1364,7 @@ function identificadorObra(imagem) {
 }
 
 const CHAVE_PROGRESSO_JOGO = "pixelmaniaProgressoJogo";
+const CHAVE_CONFIGURACAO_EDITOR_LOCAL = "pixelmania_config_editor_local";
 
 function persistenciaHabilitada() {
     return !new URLSearchParams(location.search).has("teste");
@@ -1295,7 +1465,7 @@ function restaurarProgressoJogo() {
         }
         telaMercadoAtual = salvo.telaMercadoAtual === "comprar" ? "comprar" : "vender";
         abaComprarVisitada = Boolean(salvo.abaComprarVisitada);
-        saldoMoedasMercado.textContent = moedasMercado.toLocaleString("pt-BR");
+        saldoMoedasMercado.textContent = moedasMercado.toLocaleString(localidadeJogo);
 
         if (salvo.botaoGaleriaDisponivel) {
             botaoGaleria.style.display = "block";
@@ -1326,6 +1496,7 @@ function registrarObraDescoberta(imagem) {
 function registrarRepeticaoParaVenda(imagem) {
     if (!imagem) return;
     obrasRepetidasMercado.push({ imagem });
+    iniciarVendaAutomaticaSeNecessario();
 }
 
 function obterValorObraMercado(src) {
@@ -1349,7 +1520,8 @@ function obterValorObraMercado(src) {
                 }
 
                 const mediaDimensoes = ((imagem.naturalWidth + imagem.naturalHeight) / 2) / 20;
-                resolve(mediaDimensoes * pixelsValidos);
+                const fatorPixelsValidos = pixelsValidos / 2;
+                resolve(mediaDimensoes * fatorPixelsValidos);
             } catch (erro) {
                 console.warn("NÃ£o foi possÃ­vel calcular o valor da obra.", erro);
                 resolve(0);
@@ -1364,44 +1536,164 @@ function obterValorObraMercado(src) {
 }
 
 function formatarValorObraMercado(valor) {
-    return Math.round(valor).toLocaleString("pt-BR");
+    return Math.round(valor).toLocaleString(localidadeJogo);
+}
+
+function obterTempoVendaAutomaticaSegundos() {
+    return Math.max(1, Math.floor(Number(configuracao.tempoVendaAutomaticaSegundos) || 20));
+}
+
+function descricaoVendaAutomatica() {
+    const segundos = obterTempoVendaAutomaticaSegundos();
+    if (idiomaJogo === "en") return `Automatically sells 1 duplicate artwork every ${segundos} ${segundos === 1 ? "second" : "seconds"}.`;
+    return `Vende automaticamente 1 obra repetida a cada ${segundos} ${segundos === 1 ? "segundo" : "segundos"}.`;
 }
 
 function venderObraRepetida(obra, valor, item) {
     const indice = obrasRepetidasMercado.indexOf(obra);
-    if (indice < 0 || item.classList.contains("vendendo")) return;
-    item.disabled = true;
-    item.classList.add("vendendo");
+    if (indice < 0 || obrasSendoVendidas.has(obra) || item?.classList.contains("vendendo")) return;
+    const vendaAutomatica = vendasAutomaticasEmAndamento.get(obra);
+    if (vendaAutomatica) {
+        if (vendaAutomatica.temporizador) window.clearTimeout(vendaAutomatica.temporizador);
+        vendasAutomaticasEmAndamento.delete(obra);
+    }
+    obra.sendoVendida = true;
+    obrasSendoVendidas.add(obra);
+    if (item) {
+        item.disabled = true;
+        item.classList.add("vendendo");
+    }
     setTimeout(function() {
         const indiceAtual = obrasRepetidasMercado.indexOf(obra);
-        if (indiceAtual < 0) return;
+        if (indiceAtual < 0) {
+            obrasSendoVendidas.delete(obra);
+            return;
+        }
         obrasRepetidasMercado.splice(indiceAtual, 1);
+        obrasSendoVendidas.delete(obra);
         moedasMercado += valor;
-        saldoMoedasMercado.textContent = moedasMercado.toLocaleString("pt-BR");
+        saldoMoedasMercado.textContent = moedasMercado.toLocaleString(localidadeJogo);
         mostrarObrasRepetidasParaVenda();
         salvarProgressoJogo();
+        iniciarVendaAutomaticaSeNecessario();
     }, 350);
+}
+
+function quantidadeVendasAutomaticasCompradas() {
+    return historicoItensCompradosMercado.reduce((total, item) => {
+        if (item?.efeito !== "vendaAutomatica") return total;
+        return total + Math.max(1, Math.floor(Number(item.quantidade) || 1));
+    }, 0);
+}
+
+function iniciarVendaAutomaticaSeNecessario() {
+    const capacidade = quantidadeVendasAutomaticasCompradas();
+    if (!capacidade || obrasRepetidasMercado.length === 0 || obrasSendoVendidas.size > 0) return;
+
+    for (const [obra, venda] of vendasAutomaticasEmAndamento) {
+        if (obrasRepetidasMercado.includes(obra) && !obra.sendoVendida) continue;
+        if (venda.temporizador) window.clearTimeout(venda.temporizador);
+        vendasAutomaticasEmAndamento.delete(obra);
+    }
+
+    const capacidadeDisponivel = Math.min(capacidade, obrasRepetidasMercado.filter(obra => !obra.sendoVendida).length);
+    const candidatas = [...obrasRepetidasMercado].reverse();
+    for (const obra of candidatas) {
+        if (vendasAutomaticasEmAndamento.size >= capacidadeDisponivel) break;
+        if (obra.sendoVendida || vendasAutomaticasEmAndamento.has(obra)) continue;
+
+        const venda = { iniciouEm: Date.now(), temporizador: null };
+        vendasAutomaticasEmAndamento.set(obra, venda);
+        const indice = obrasRepetidasMercado.indexOf(obra);
+        const botaoObra = listaObrasRepetidas.querySelector(`[data-obra-repetida="${indice}"]`);
+        if (botaoObra) {
+            botaoObra.classList.add("carregando-venda-automatica-ativa");
+            adicionarCamadaVendaAutomatica(botaoObra, venda);
+        }
+
+        agendarVendaAutomatica(obra, venda);
+    }
+}
+
+function agendarVendaAutomatica(obra, venda) {
+    venda.temporizador = window.setTimeout(async () => {
+        venda.temporizador = null;
+        const valor = Math.round(await obterValorObraMercado(obra.imagem));
+        if (vendasAutomaticasEmAndamento.get(obra) !== venda) return;
+        if (!obrasRepetidasMercado.includes(obra) || obra.sendoVendida) {
+            vendasAutomaticasEmAndamento.delete(obra);
+            iniciarVendaAutomaticaSeNecessario();
+            return;
+        }
+        const indiceAtual = obrasRepetidasMercado.indexOf(obra);
+        const botaoAtual = indiceAtual >= 0 ? listaObrasRepetidas.querySelector(`[data-obra-repetida="${indiceAtual}"]`) : null;
+        venderObraRepetida(obra, valor, botaoAtual);
+    }, obterTempoVendaAutomaticaSegundos() * 1000);
+}
+
+function reiniciarCarregamentosVendaAutomatica() {
+    for (const [obra, venda] of vendasAutomaticasEmAndamento) {
+        if (venda.temporizador) window.clearTimeout(venda.temporizador);
+        venda.iniciouEm = Date.now();
+        const indice = obrasRepetidasMercado.indexOf(obra);
+        const botaoObra = indice >= 0 ? listaObrasRepetidas.querySelector(`[data-obra-repetida="${indice}"]`) : null;
+        botaoObra?.querySelector(".carregamento-venda-automatica")?.remove();
+        if (botaoObra) adicionarCamadaVendaAutomatica(botaoObra, venda);
+        agendarVendaAutomatica(obra, venda);
+    }
+}
+
+function atualizarCarregamentoVendaAutomatica() {
+    listaObrasRepetidas.querySelectorAll(".obra-repetida-mercado").forEach(item => {
+        const indice = Number(item.dataset.obraRepetida);
+        const obra = obrasRepetidasMercado[indice];
+        const venda = vendasAutomaticasEmAndamento.get(obra);
+        if (!venda) return;
+        item.classList.add("carregando-venda-automatica-ativa");
+        adicionarCamadaVendaAutomatica(item, venda);
+        item.disabled = false;
+    });
+}
+
+function adicionarCamadaVendaAutomatica(item, venda = null) {
+    const quadro = item.querySelector(".obra-repetida-quadro");
+    const preco = item.querySelector(".preco-obra-mercado");
+    if (!quadro || !preco || item.querySelector(".carregamento-venda-automatica")) return;
+    const camada = document.createElement("span");
+    camada.className = "carregamento-venda-automatica";
+    camada.setAttribute("aria-hidden", "true");
+    const vendaAtiva = venda || vendasAutomaticasEmAndamento.get(obrasRepetidasMercado[Number(item.dataset.obraRepetida)]);
+    const segundos = obterTempoVendaAutomaticaSegundos();
+    camada.style.animationDuration = `${segundos}s`;
+    camada.style.animationDelay = `-${Math.min(segundos, (Date.now() - (vendaAtiva?.iniciouEm || Date.now())) / 1000)}s`;
+    item.appendChild(camada);
 }
 
 function mostrarObrasRepetidasParaVenda() {
     listaObrasRepetidas.replaceChildren();
-    const obras = obrasRepetidasMercado;
+    const obras = obrasRepetidasMercado
+        .map((obra, indice) => ({ obra, indice }))
+        .reverse();
 
     if (obras.length === 0) {
         const vazio = document.createElement("p");
         vazio.className = "mensagem-vazia-mercado";
-        vazio.textContent = "Nenhuma obra repetida disponível para venda.";
+        vazio.textContent = textoUI("noRepeatedArt");
         vazio.style.gridColumn = "1 / -1";
         listaObrasRepetidas.appendChild(vazio);
     } else {
-        obras.forEach(obra => {
+        obras.forEach(({ obra, indice }, indiceExibicao) => {
             const item = document.createElement("button");
             item.type = "button";
             item.className = "obra-repetida-mercado";
+            item.dataset.obraRepetida = String(indice);
             item.disabled = true;
             const imagem = document.createElement("img");
             imagem.src = obra.imagem;
             imagem.alt = "";
+            const quadro = document.createElement("span");
+            quadro.className = "obra-repetida-quadro";
+            quadro.appendChild(imagem);
             const preco = document.createElement("div");
             preco.className = "preco-obra-mercado";
             const valor = document.createElement("span");
@@ -1410,19 +1702,25 @@ function mostrarObrasRepetidasParaVenda() {
             moeda.className = "icone-moeda-mercado";
             moeda.setAttribute("aria-hidden", "true");
             preco.append(valor, moeda);
-            item.append(imagem, preco);
+            item.append(quadro, preco);
             listaObrasRepetidas.appendChild(item);
             obterValorObraMercado(obra.imagem).then(precoCalculado => {
                 const valorInteiro = Math.round(precoCalculado);
                 valor.textContent = formatarValorObraMercado(valorInteiro);
-                item.setAttribute("aria-label", `Vender esta obra por ${formatarValorObraMercado(valorInteiro)} moedas`);
+                item.setAttribute("aria-label", textoUI("sellThisArtwork").replace("{value}", formatarValorObraMercado(valorInteiro)));
                 item.disabled = false;
+                const vendaAutomatica = vendasAutomaticasEmAndamento.get(obra);
+                if (vendaAutomatica) {
+                    item.classList.add("carregando-venda-automatica-ativa");
+                    adicionarCamadaVendaAutomatica(item, vendaAutomatica);
+                }
                 item.addEventListener("click", () => venderObraRepetida(obra, valorInteiro, item));
             });
         });
     }
 
-    listaObrasRepetidas.style.display = "grid";
+    listaObrasRepetidas.style.display = telaMercadoAtual === "vender" ? "grid" : "none";
+    atualizarCarregamentoVendaAutomatica();
 }
 
 function atualizarGradeGaleria() {
@@ -1436,7 +1734,7 @@ function atualizarGradeGaleria() {
         .map(identificador => obrasConfiguradas.get(identificador))
         .filter(Boolean);
     const obras = obrasReveladas;
-    contagemGaleria.textContent = `Obras reveladas: ${obrasReveladas.length} / ${obrasConfiguradas.size}`;
+    contagemGaleria.textContent = `${textoUI("revealed")}: ${obrasReveladas.length} / ${obrasConfiguradas.size}`;
 
     for (const obra of obras) {
         const quadro = document.createElement("button");
@@ -1444,7 +1742,7 @@ function atualizarGradeGaleria() {
         const idObra = identificadorObra(obra.imagem);
         const deveBrilhar = brilhoObrasGaleriaAtivo && !obrasGaleriaRecompensadas.has(idObra);
         quadro.className = "obra-galeria" + (deveBrilhar ? " brilho-galeria" : "");
-        quadro.setAttribute("aria-label", obra.titulo || "Pixel art descoberta");
+        quadro.setAttribute("aria-label", traduzirConteudo(obra.titulo) || textoUI("discoveredPixelArt"));
         const miniatura = document.createElement("canvas");
         miniatura.width = 80;
         miniatura.height = 80;
@@ -1657,14 +1955,15 @@ function normalizarItensCompraMercado() {
         itens[0] = { ...itens[0], nome: legadoNome, icone: itens[0].icone || legadoIcone };
     }
 
-    const migrandoEfeitosAntigos = Number(configuracao.versaoEfeitosMercado) !== 1;
+    const migrandoEfeitosAntigos = Number(configuracao.versaoEfeitosMercado) < 2;
     const idsUsados = new Set();
     configuracao.itensCompraMercado = itens.map((item, indice) => {
         const nome = String(item?.nome || "Novo item");
         const correspondeCliquePoderoso = /^Clique poderoso(?:\s+[IVXLCDM]+)?$/i.test(nome.trim());
-        const efeito = migrandoEfeitosAntigos
-            ? (correspondeCliquePoderoso ? "pixelsPorClique" : "nenhum")
-            : (item?.efeito === "pixelsPorClique" ? "pixelsPorClique" : "nenhum");
+        const efeitosConhecidos = ["pixelsPorClique", "pixelAutomatico", "vendaAutomatica"];
+        const efeito = efeitosConhecidos.includes(item?.efeito)
+            ? item.efeito
+            : (migrandoEfeitosAntigos && correspondeCliquePoderoso ? "pixelsPorClique" : "nenhum");
         let id = String(item?.id || "");
         while (!id || idsUsados.has(id)) id = criarIdItemMercado();
         idsUsados.add(id);
@@ -1673,13 +1972,19 @@ function normalizarItensCompraMercado() {
             itemInicial: indice === 0 || Boolean(item?.itemInicial),
             desbloqueiaApos: String(item?.desbloqueiaApos || ""),
             nome,
-            descricao: item?.descricao == null
-                ? (efeito === "pixelsPorClique" ? "Revela 1 pixel extra a cada clique." : "")
-                : String(item.descricao),
+            descricao: efeito === "vendaAutomatica"
+                ? descricaoVendaAutomatica()
+                : (item?.descricao == null
+                ? (efeito === "pixelsPorClique"
+                    ? "Revela 1 pixel extra a cada clique."
+                    : (efeito === "pixelAutomatico" ? "Revela 1 pixel automaticamente a cada 5 segundos." : ""))
+                : String(item.descricao)),
             icone: String(item?.icone || ""),
             preco: Math.max(0, Math.floor(Number(item?.preco) || 0)),
             efeito,
-            quantidade: 1
+            quantidade: efeito === "vendaAutomatica"
+                ? Math.max(1, Math.floor(Number(item?.quantidade) || 1))
+                : 1
         };
     });
     const idsItens = new Set(configuracao.itensCompraMercado.map(item => item.id));
@@ -1696,7 +2001,7 @@ function normalizarItensCompraMercado() {
         if (descricoesPorEfeito.has(item.efeito)) item.descricao = descricoesPorEfeito.get(item.efeito);
         else descricoesPorEfeito.set(item.efeito, item.descricao);
     });
-    configuracao.versaoEfeitosMercado = 1;
+    configuracao.versaoEfeitosMercado = 2;
     delete configuracao.textoOfertaCompraMercado;
     delete configuracao.iconeOfertaCompraMercado;
 }
@@ -1734,9 +2039,10 @@ function atualizarImagemPersonagemDialogo(elemento, gif, tamanho = 96) {
 
 async function carregarConfiguracao() {
     const parametros = new URLSearchParams(location.search);
-    if (parametros.get("configLocal") === "1") {
+    const servidorLocal = ["localhost", "127.0.0.1", "::1"].includes(location.hostname);
+    if (parametros.get("configLocal") === "1" || servidorLocal) {
         try {
-            const dadosLocais = JSON.parse(localStorage.getItem("pixelmania_config_editor_local") || "null");
+            const dadosLocais = JSON.parse(localStorage.getItem(CHAVE_CONFIGURACAO_EDITOR_LOCAL) || "null");
             if (dadosLocais && typeof dadosLocais === "object" && !Array.isArray(dadosLocais)) {
                 const dadosEditaveis = {};
                 for (const chave of CONFIGURACAO_EDITAVEL) {
@@ -1745,6 +2051,8 @@ async function carregarConfiguracao() {
                     }
                 }
                 configuracao = { ...configuracaoPadrao, ...CONFIGURACAO_FIXA, ...dadosEditaveis };
+                traducoesConfiguradas = configuracao.traducoes || {};
+                aplicarIdiomaInterface();
                 normalizarColecaoImagens();
                 return;
             }
@@ -1768,6 +2076,8 @@ async function carregarConfiguracao() {
         console.error("Não foi possível carregar config.json.", erro);
         configuracao = { ...configuracaoPadrao, ...CONFIGURACAO_FIXA };
     }
+    traducoesConfiguradas = configuracao.traducoes || {};
+    aplicarIdiomaInterface();
     normalizarColecaoImagens();
 }
 function aplicarConfiguracao() {
@@ -1848,7 +2158,7 @@ function atualizarTextoFinal() {
         if (!conteudo || !conteudo.trim()) return;
         const elemento = document.createElement("div");
         elemento.className = classe;
-        elemento.textContent = conteudo;
+        elemento.textContent = id === "creditoTextoFinal" ? conteudo : traduzirConteudo(conteudo);
         textoFinal.appendChild(elemento);
     });
 
@@ -2105,6 +2415,7 @@ function adicionarCaractereDialogo(elemento, caractere) {
 }
 
 function digitarMensagemSegunda(mensagem) {
+    mensagem = traduzirConteudo(mensagem);
     textoMensagemSegunda.textContent = "";
     const caracteres = Array.from(mensagem);
     let indiceCaractere = 0;
@@ -2149,13 +2460,13 @@ function mostrarMensagemSegundaImagem() {
     console.log("Mensagem intermediÃ¡ria da segunda imagem exibida.");
 }
 
-function revelarPixels() {
+function revelarPixels(quantidadeForcada = null) {
     if (!imagemCarregada) return;
 
-    const quantidadePorClique = Math.max(
-        1,
-        Math.floor(Number(configuracao.pixelsPorClique) || 1) + bonusPixelsPorClique
-    );
+    const quantidadePorClique = quantidadeForcada == null
+        ? Math.max(1, Math.floor(Number(configuracao.pixelsPorClique) || 1) + bonusPixelsPorClique)
+        : Math.max(0, Math.floor(Number(quantidadeForcada) || 0));
+    if (quantidadePorClique === 0) return;
 
     const restantes = pixelsBrancos.length - quantidadeRevelada;
 
@@ -2197,6 +2508,30 @@ function revelarPixels() {
 function imagemConcluida() {
     return imagemCarregada &&
         quantidadeRevelada >= pixelsBrancos.length;
+}
+
+function quantidadePixelsAutomaticosComprados() {
+    return historicoItensCompradosMercado.reduce((total, item) => {
+        if (item?.efeito !== "pixelAutomatico") return total;
+        return total + Math.max(1, Math.floor(Number(item.quantidade) || 1));
+    }, 0);
+}
+
+function iniciarTemporizadorRevelacaoAutomatica() {
+    if (temporizadorRevelacaoAutomatica || quantidadePixelsAutomaticosComprados() === 0) return;
+    temporizadorRevelacaoAutomatica = window.setInterval(() => {
+        if (
+            !imagemCarregada ||
+            etapaImagemAtual !== "revelando" ||
+            imagemConcluida() ||
+            mensagemSegundaImagem.classList.contains("visivel") ||
+            getComputedStyle(telaGaleria).display !== "none" ||
+            getComputedStyle(telaMercado).display !== "none" ||
+            getComputedStyle(apresentacaoObraGaleria).display !== "none"
+        ) return;
+
+        revelarPixels(quantidadePixelsAutomaticosComprados());
+    }, 5000);
 }
 
 
@@ -2467,8 +2802,8 @@ function restaurarElementosJogoDaGaleria() {
 }
 
 function preencherDetalhesDaObraGaleria(obra) {
-    tituloApresentacaoGaleria.textContent = obra.titulo || "";
-    corpoApresentacaoGaleria.textContent = obra.corpo || "";
+    tituloApresentacaoGaleria.textContent = traduzirConteudo(obra.titulo || "");
+    corpoApresentacaoGaleria.textContent = traduzirConteudo(obra.corpo || "");
     creditoApresentacaoGaleria.textContent = obra.credito || "";
     tituloApresentacaoGaleria.style.display = obra.titulo ? "block" : "none";
     corpoApresentacaoGaleria.style.display = obra.corpo ? "block" : "none";
@@ -2519,7 +2854,7 @@ async function apresentarObraDaGaleria(obra, retanguloInicial, oferecerRecompens
     botaoRecompensaApresentacaoGaleria.disabled = true;
     botaoRecompensaApresentacaoGaleria.style.display = oferecerRecompensa ? "inline-flex" : "none";
     botaoRecompensaApresentacaoGaleria.classList.remove("recompensa-recebida");
-    botaoRecompensaApresentacaoGaleria.textContent = "RECOMPENSA";
+    botaoRecompensaApresentacaoGaleria.textContent = textoUI("reward");
     acoesApresentacaoGaleria.style.opacity = "0";
     preencherDetalhesDaObraGaleria(obra);
     ocultarElementosJogoParaGaleria();
@@ -2778,6 +3113,7 @@ function iniciarDialogoPrimeiraCompra() {
 }
 
 function digitarDialogoMercado(fala) {
+    fala = traduzirConteudo(fala);
     textoDialogoMercado.textContent = "";
     dialogoMercadoCompleto = false;
     const caracteres = Array.from(fala);
@@ -2827,13 +3163,13 @@ function atualizarFaixaItensCompradosMercado() {
     itensComIcone.forEach(item => {
         const icone = document.createElement("img");
         icone.src = item.icone;
-        icone.alt = item.nome;
-        icone.title = item.nome;
+        icone.alt = traduzirConteudo(item.nome);
+        icone.title = traduzirConteudo(item.nome);
         icone.tabIndex = 0;
         icone.setAttribute("aria-describedby", "tooltip-item-comprado");
         const mostrarTooltip = () => {
-            nomeTooltipItemComprado.textContent = item.nome;
-            descricaoTooltipItemComprado.textContent = item.descricao || "";
+            nomeTooltipItemComprado.textContent = traduzirConteudo(item.nome);
+            descricaoTooltipItemComprado.textContent = traduzirConteudo(item.descricao || "");
             descricaoTooltipItemComprado.style.display = item.descricao ? "block" : "none";
             tooltipItemComprado.style.display = "block";
             const areaIcone = icone.getBoundingClientRect();
@@ -2880,6 +3216,19 @@ function mostrarOfertaCompraMercado() {
             (item.itemInicial || Boolean(
                 item.desbloqueiaApos && itensCompradosMercado.has(item.desbloqueiaApos)
             ))
+        )
+        .map(oferta => {
+            if (oferta.item.itemInicial) return { ...oferta, ordemDesbloqueio: -1 };
+            const compraHistorica = historicoItensCompradosMercado.findIndex(item => item?.id === oferta.item.desbloqueiaApos);
+            const ordemDesbloqueio = compraHistorica >= 0
+                ? compraHistorica
+                : [...itensCompradosMercado].indexOf(oferta.item.desbloqueiaApos);
+            return { ...oferta, ordemDesbloqueio };
+        })
+        .sort((a, b) =>
+            b.ordemDesbloqueio - a.ordemDesbloqueio ||
+            (Number(a.item.preco) || 0) - (Number(b.item.preco) || 0) ||
+            a.indice - b.indice
         );
     listaOfertasCompraMercado.replaceChildren();
 
@@ -2897,17 +3246,17 @@ function mostrarOfertaCompraMercado() {
         if (item.icone) {
             const imagem = document.createElement("img");
             imagem.src = item.icone;
-            imagem.alt = "Ãcone de " + item.nome;
+            imagem.alt = textoUI("itemIcon").replace("{name}", traduzirConteudo(item.nome));
             oferta.appendChild(imagem);
         }
         const detalhes = document.createElement("div");
         detalhes.className = "detalhes-oferta-compra";
         const nome = document.createElement("p");
         nome.className = "nome-oferta-compra";
-        nome.textContent = item.nome;
+        nome.textContent = traduzirConteudo(item.nome);
         const descricao = document.createElement("p");
         descricao.className = "descricao-oferta-compra";
-        descricao.textContent = item.descricao || "";
+        descricao.textContent = traduzirConteudo(item.descricao || "");
         detalhes.append(nome);
         if (item.descricao) detalhes.append(descricao);
         if (item.efeito === "pixelsPorClique") {
@@ -2917,15 +3266,29 @@ function mostrarOfertaCompraMercado() {
                 1,
                 Math.floor(Number(configuracao.pixelsPorClique) || 1) + bonusPixelsPorClique
             );
-            efeito.textContent = `Pixel por clique: ${pixelsPorCliqueAtual} > ${pixelsPorCliqueAtual + 1}`;
+            efeito.textContent = `${idiomaJogo === "en" ? "Pixels per click" : "Pixel por clique"}: ${pixelsPorCliqueAtual} > ${pixelsPorCliqueAtual + 1}`;
+            detalhes.append(efeito);
+        } else if (item.efeito === "pixelAutomatico") {
+            const pixelsAutomaticosAtuais = quantidadePixelsAutomaticosComprados();
+            const quantidadeDoItem = Math.max(1, Math.floor(Number(item.quantidade) || 1));
+            const efeito = document.createElement("span");
+            efeito.className = "efeito-oferta-compra";
+            efeito.textContent = `${textoUI("automaticPixels")}: ${pixelsAutomaticosAtuais} > ${pixelsAutomaticosAtuais + quantidadeDoItem} ${textoUI("perFiveSeconds")}`;
+            detalhes.append(efeito);
+        } else if (item.efeito === "vendaAutomatica") {
+            const vendasAtuais = quantidadeVendasAutomaticasCompradas();
+            const quantidadeDoItem = Math.max(1, Math.floor(Number(item.quantidade) || 1));
+            const efeito = document.createElement("span");
+            efeito.className = "efeito-oferta-compra";
+            efeito.textContent = `${textoUI("automaticSales")}: ${vendasAtuais} > ${vendasAtuais + quantidadeDoItem}`;
             detalhes.append(efeito);
         }
         const comprar = document.createElement("button");
         comprar.type = "button";
         comprar.className = "botao-comprar-oferta botao-base";
-        comprar.disabled = moedasMercado < item.preco || item.efeito !== "pixelsPorClique";
-        comprar.setAttribute("aria-label", "Comprar " + item.nome + " por " + item.preco + " moedas");
-        comprar.append(document.createTextNode("COMPRAR " + item.preco));
+        comprar.disabled = moedasMercado < item.preco || !["pixelsPorClique", "pixelAutomatico", "vendaAutomatica"].includes(item.efeito);
+        comprar.setAttribute("aria-label", textoUI("buyThisItem").replace("{name}", traduzirConteudo(item.nome)).replace("{price}", item.preco.toLocaleString(localidadeJogo)));
+        comprar.append(document.createTextNode(`${textoUI("buy").toUpperCase()} ${item.preco.toLocaleString(localidadeJogo)}`));
         const iconeMoeda = document.createElement("span");
         iconeMoeda.className = "icone-moeda-mercado";
         iconeMoeda.setAttribute("aria-hidden", "true");
@@ -2947,6 +3310,35 @@ function mostrarOfertaCompraMercado() {
     mensagemComprarMercado.style.display = "none";
 }
 
+window.addEventListener("storage", evento => {
+    if (evento.key !== CHAVE_CONFIGURACAO_EDITOR_LOCAL || !evento.newValue) return;
+    const servidorLocal = ["localhost", "127.0.0.1", "::1"].includes(location.hostname);
+    if (!servidorLocal && new URLSearchParams(location.search).get("configLocal") !== "1") return;
+
+    try {
+        const dadosLocais = JSON.parse(evento.newValue);
+        if (!Array.isArray(dadosLocais?.itensCompraMercado)) return;
+        configuracao.itensCompraMercado = dadosLocais.itensCompraMercado;
+        const tempoAnterior = obterTempoVendaAutomaticaSegundos();
+        configuracao.tempoVendaAutomaticaSegundos = Math.max(
+            1,
+            Math.floor(Number(dadosLocais.tempoVendaAutomaticaSegundos) || 20)
+        );
+        normalizarItensCompraMercado();
+        if (tempoAnterior !== obterTempoVendaAutomaticaSegundos()) reiniciarCarregamentosVendaAutomatica();
+
+        if (
+            telaMercado.style.display === "block" &&
+            telaMercadoAtual === "comprar" &&
+            !telaMercado.classList.contains("dialogo-mercado-ativo")
+        ) {
+            mostrarOfertaCompraMercado();
+        }
+    } catch (erro) {
+        console.warn("Não foi possível atualizar os itens do editor.", erro);
+    }
+});
+
 function comprarItemMercado(item, indice) {
     const itens = configuracao.itensCompraMercado;
     if (itens[indice] !== item || moedasMercado < item.preco) return;
@@ -2957,9 +3349,13 @@ function comprarItemMercado(item, indice) {
     moedasMercado -= item.preco;
     if (item.efeito === "pixelsPorClique") {
         bonusPixelsPorClique += 1;
+    } else if (item.efeito === "pixelAutomatico") {
+        iniciarTemporizadorRevelacaoAutomatica();
+    } else if (item.efeito === "vendaAutomatica") {
+        iniciarVendaAutomaticaSeNecessario();
     }
     itens.splice(indice, 1);
-    saldoMoedasMercado.textContent = moedasMercado.toLocaleString("pt-BR");
+    saldoMoedasMercado.textContent = moedasMercado.toLocaleString(localidadeJogo);
     mostrarOfertaCompraMercado();
     salvarProgressoJogo();
 }
@@ -3095,6 +3491,7 @@ function obterDialogosAtuaisGaleria() {
 }
 
 function digitarIntroGaleria(fala) {
+    fala = traduzirConteudo(fala);
     textoIntroGaleria.textContent = "";
     introGaleriaCompleta = false;
     const caracteres = Array.from(fala);
@@ -3146,8 +3543,8 @@ botaoRecompensaApresentacaoGaleria.addEventListener("click", async function(even
     const valorTotal = Math.round(await obterValorObraMercado(obra.imagem));
     const recompensa = Math.round(valorTotal / 2);
     moedasMercado += recompensa;
-    saldoMoedasMercado.textContent = moedasMercado.toLocaleString("pt-BR");
-    botaoRecompensaApresentacaoGaleria.textContent = `RECEBIDA +${recompensa} \u25A0`;
+    saldoMoedasMercado.textContent = moedasMercado.toLocaleString(localidadeJogo);
+    botaoRecompensaApresentacaoGaleria.textContent = `${textoUI("received").toUpperCase()} +${recompensa.toLocaleString(localidadeJogo)} \u25A0`;
     botaoRecompensaApresentacaoGaleria.classList.add("recompensa-recebida");
     salvarProgressoJogo();
 });
@@ -3249,6 +3646,14 @@ carregarConfiguracao().then(async function() {
     sorteiosRealizados = 0;
     indicesJaSorteados = [];
     ultimoIndiceSorteado = -1;
+    const parametrosAtalhoTeste = new URLSearchParams(location.search);
+    const modoTeste = parametrosAtalhoTeste.get("teste");
+    if (modoTeste) {
+        const pixelsAtalho = Number(parametrosAtalhoTeste.get("pixelsPorClique"));
+        if (Number.isFinite(pixelsAtalho) && pixelsAtalho >= 1 && pixelsAtalho <= 100) {
+            configuracao.pixelsPorClique = Math.floor(pixelsAtalho);
+        }
+    }
     aplicarConfiguracao();
     await prepararCategoriasColecao();
 
@@ -3258,8 +3663,9 @@ carregarConfiguracao().then(async function() {
 
 const primeira = colecaoInicial[0];
 
-const modoTeste = new URLSearchParams(location.search).get("teste");
 const progressoSalvo = modoTeste ? null : restaurarProgressoJogo();
+iniciarTemporizadorRevelacaoAutomatica();
+iniciarVendaAutomaticaSeNecessario();
 
 if (modoTeste === "inicio") {
     // O atalho sempre inicia uma sessão limpa, independentemente do save real.
@@ -3321,6 +3727,14 @@ if (modoTeste === "inicio") {
     botaoGaleria.style.display = "block";
     botaoGaleria.classList.add("pulsando");
     exibirBotaoMercado();
+}
+
+if (modoTeste) {
+    const dinheiroInicialAtalho = Number(parametrosAtalhoTeste.get("dinheiroInicial"));
+    if (Number.isFinite(dinheiroInicialAtalho) && dinheiroInicialAtalho >= 0) {
+        moedasMercado = Math.floor(dinheiroInicialAtalho);
+        saldoMoedasMercado.textContent = moedasMercado.toLocaleString(localidadeJogo);
+    }
 }
 
 if (progressoSalvo) {
