@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1152,14 +1152,41 @@ const conteudoPadraoIngles = new Map([
     ["Boneco palito", "Stick Figure"], ["Tabuleiro", "Chessboard"], ["Olho", "Eye"],
     ["Fatia de pizza", "Pizza Slice"], ["Radioatividade", "Radioactivity"], ["Gêmeos", "Twins"],
     ["Cubo", "Cube"], ["Carlos Antônio Garibaldi", "Carlos Antônio Garibaldi"], ["Imbu", "Imbu"], ["<3", "<3"],
-    ["Clique poderoso", "Powerful Click"], ["Clique poderoso II", "Powerful Click II"], ["Clique poderoso III", "Powerful Click III"],
+    ["Clique poderoso", "Powerful Click"],
     ["Revela 1 pixel extra a cada clique.", "Reveals 1 extra pixel per click."],
-    ["Revela 1 pixel automaticamente a cada 5 segundos.", "Automatically reveals 1 pixel every 5 seconds."],
+    ["Revela +1 pixel automaticamente a cada 5 segundos.", "Automatically reveals +1 pixel every 5 seconds."],
     ["\"Dê a um cachorro um osso e ele ficará feliz por alguns minutos. Dê a um cachorro o monopólio da propriedade da mídia e ele influenciará a política nacional.\"", "\"Give a dog a bone and it will be happy for a few minutes. Give a dog a monopoly over the media and it will influence national politics.\""],
     ["O primeiro item chama Clique poderoso", "The first item is called Powerful Click"]
 ].map(([portugues, ingles]) => [chaveTextoTraduzivel(portugues), ingles]));
+function traduzirNomeNumeradoItem(texto) {
+    const nomeOriginal = String(texto ?? "").trim();
+    const itemConfigurado = (configuracao.itensCompraMercado || []).find(
+        item => chaveTextoTraduzivel(item?.nome) === chaveTextoTraduzivel(nomeOriginal)
+    );
+    if (!itemConfigurado) return "";
+
+    const partes = String(itemConfigurado.nome).trim().match(/^(.*?)\s+(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)$/i);
+    if (!partes) return "";
+
+    const nomeBase = partes[1].trim();
+    const itemBaseExiste = (configuracao.itensCompraMercado || []).some(
+        item => chaveTextoTraduzivel(item?.nome) === chaveTextoTraduzivel(nomeBase)
+    );
+    if (!itemBaseExiste) return "";
+
+    const chaveBase = chaveTextoTraduzivel(nomeBase);
+    const traducaoBaseConfigurada = Object.entries(traducoesConfiguradas).find(
+        ([original]) => chaveTextoTraduzivel(original) === chaveBase
+    )?.[1];
+    const traducaoBase = typeof traducaoBaseConfigurada === "string" && traducaoBaseConfigurada.trim()
+        ? traducaoBaseConfigurada.trim()
+        : conteudoPadraoIngles.get(chaveBase);
+    return traducaoBase ? `${traducaoBase} ${partes[2].toUpperCase()}` : "";
+}
 function traduzirConteudo(texto) {
     if (idiomaJogo !== "en") return texto;
+    const traducaoAutomaticaItem = traduzirNomeNumeradoItem(texto);
+    if (traducaoAutomaticaItem) return traducaoAutomaticaItem;
     const chave = chaveTextoTraduzivel(texto);
     const traducaoConfigurada = Object.entries(traducoesConfiguradas).find(([original]) => chaveTextoTraduzivel(original) === chave)?.[1];
     if (typeof traducaoConfigurada === "string" && traducaoConfigurada.trim()) return traducaoConfigurada;
@@ -1991,7 +2018,7 @@ function normalizarItensCompraMercado() {
                 : (item?.descricao == null
                 ? (efeito === "pixelsPorClique"
                     ? "Revela 1 pixel extra a cada clique."
-                    : (efeito === "pixelAutomatico" ? "Revela 1 pixel automaticamente a cada 5 segundos." : ""))
+                    : (efeito === "pixelAutomatico" ? "Revela +1 pixel automaticamente a cada 5 segundos." : ""))
                 : String(item.descricao)),
             icone: String(item?.icone || ""),
             preco: Math.max(0, Math.floor(Number(item?.preco) || 0)),
