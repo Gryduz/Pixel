@@ -2545,6 +2545,31 @@ function iniciarTemporizadorRevelacaoAutomatica() {
         ) return;
 
         revelarPixels(quantidadePixelsAutomaticosComprados());
+
+        const imagemRepetidaConcluida = imagemConcluida() &&
+            imagensJaApresentadas.has(imagemAtualDataURL);
+        if (
+            imagemRepetidaConcluida &&
+            !mensagemSegundaImagem.classList.contains("visivel")
+        ) {
+            const aguardarFadeFinal = () => {
+                if (
+                    !imagemConcluida() ||
+                    etapaImagemAtual !== "revelando" ||
+                    !imagensJaApresentadas.has(imagemAtualDataURL) ||
+                    mensagemSegundaImagem.classList.contains("visivel")
+                ) return;
+
+                if (animacaoFadeAtiva) {
+                    requestAnimationFrame(aguardarFadeFinal);
+                    return;
+                }
+
+                iniciarMovimentoFinal();
+            };
+
+            requestAnimationFrame(aguardarFadeFinal);
+        }
     }, 5000);
 }
 
